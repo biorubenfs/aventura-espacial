@@ -304,6 +304,8 @@ func _parse_cmdline() -> void:
 		_demo_steps = args["demo"].split(",", false)
 		GameState.save_enabled = false
 		Dialogue.speed = 8.0
+	if args.has("flags") or args.has("items") or args.has("shot"):
+		GameState.save_enabled = false  # las pruebas no pisan la partida guardada
 	for f in String(args.get("flags", "")).split(",", false):
 		GameState.set_flag(f)
 	for it in String(args.get("items", "")).split(",", false):
