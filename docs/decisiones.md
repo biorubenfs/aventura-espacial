@@ -1,0 +1,27 @@
+# Registro de decisiones
+
+Cada decisión: fecha, qué se decide y por qué. Las más recientes, abajo.
+
+| Fecha | Decisión | Motivo |
+|---|---|---|
+| 2026-12-23 | Motor **Godot 4.8**, GDScript, renderizador **GL Compatibility** | 2D sólido, editor visual, exporta a Linux/Windows/Android/web; Compatibility rinde bien en la GPU integrada del equipo objetivo |
+| 2026-12-23 | Estética de chatarra espacial dibujada a mano, inspirada en Machinarium sin copiarlo | Preferencia del usuario; validada con el prototipo |
+| 2026-12-23 | Prototipo validado: 60 FPS y ~200 MB de RAM en Intel UHD G1 | Medido con `--print-fps` |
+| 2026-12-23 | Protagonista: **niña astronauta de pelo rubio rizado** | Decisión del usuario |
+| 2026-12-23 | Estructura: **4 partes × ~3 escenarios × 2–3 puzles** | Decisión del usuario; los detalles se definen durante el desarrollo |
+| 2026-12-23 | Valores: naturaleza, ayudar, amistad, compartir, perseverancia, respeto a lo diferente | Decisión del usuario (valores habituales a esta edad) |
+| 2026-12-23 | **Voz + subtítulos** en todas las frases | Jugable sin leer y, a la vez, motivar a aprender a leer (petición del usuario) |
+| 2026-12-23 | Uso automático del inventario (sin arrastrar ni seleccionar) | Motricidad y comprensión de niños de 5 años |
+| 2026-12-23 | Sistema de diálogo propio, sin plugins (p. ej. Dialogic) | Necesidades sencillas y control total sobre subtítulos y voz; menos dependencias |
+| 2026-12-23 | Identificadores de código en inglés; documentación, comentarios y assets en español | Coherencia con la API de Godot y con el idioma del proyecto |
+| 2026-12-23 | Subtítulos con **mayúsculas y minúsculas** normales; **sin resaltado** palabra a palabra de momento (se descartan el modo MAYÚSCULAS y el karaoke propuestos) | Decisión del usuario. El resaltado queda como posible mejora futura |
+| 2026-12-23 | Longitud de las frases libre, siempre que la estructura sea sencilla | Decisión del usuario |
+| 2026-12-23 | Premisa **«Blub vuelve a casa»**: llevar a Blub (la criatura del tarro) de vuelta con su familia; partes: La nave, El cinturón de asteroides, El planeta de Blub, La familia | Decisión del usuario entre tres propuestas |
+| 2026-12-23 | Protagonista **Duna**; compañero el robot **Tuerca** | Decisión del usuario |
+| 2026-12-23 | Parte 1 «La nave» aprobada: P1E1 puente de mando, P1E2 sala de máquinas, P1E3 invernadero y escotilla (7 puzles) | Decisión del usuario |
+| 2026-12-23 | Blub fue rescatado por Duna; caracteres de Duna y Tuerca aprobados; una estrella del mapa se enciende al acabar cada parte | Decisión del usuario |
+| 2026-12-23 | Parte 2 «El cinturón de asteroides» aprobada: P2E1 faro (Abuela Caracola), P2E2 mina (topos y Topi), P2E3 paso de las grandes rocas (7 puzles) | Decisión del usuario |
+| 2026-12-23 | Parte 3 «El planeta de Blub» aprobada: P3E1 playa de chatarra (Pato-medusa), P3E2 río y nave abandonada, P3E3 bosque dormido (7 puzles) | Decisión del usuario |
+| 2026-12-23 | Reciclaje con los colores de contenedores de España; sin culpables en la nave abandonada | Decisión del usuario (adaptar el reciclaje si algún día se traduce) |
+| 2026-12-23 | Parte 4 «La familia» y final aprobados: P4E1 claro de los ojitos, P4E2 aldea de las burbujas, P4E3 gran fiesta y despedida (7 puzles). Argumento completo: 12 escenarios, 28 puzles | Decisión del usuario |
+| 2026-12-23 | El código de colores de P1 es el saludo de la especie de Blub; el casco de pecera permite bucear; álbum de la nave con un dibujo por logro; regalo final: semilla que brilla | Decisión del usuario |

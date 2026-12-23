@@ -1,0 +1,44 @@
+# Flujo de trabajo
+
+## Ciclo de una tarea
+
+1. Leer los documentos que afectan (ver tabla en `CLAUDE.md`) y `docs/decisiones.md`.
+2. Si la tarea crea contenido de historia, comprobar que coincide con `docs/historia.md`;
+   si no existe aún, proponerlo al usuario antes de implementarlo.
+3. Implementar en pasos pequeños.
+4. **Verificar** (abajo). No dar nada por terminado sin haberlo visto funcionar.
+5. Actualizar la documentación afectada y, si se ha tomado una decisión, `docs/decisiones.md`.
+
+## Verificación
+
+| Qué | Cómo |
+|---|---|
+| El proyecto importa sin errores | `.tools/godot --headless --import --path . 2>&1 \| grep -iE "error\|warn"` |
+| Lógica | `.tools/godot --headless --path . --script res://tests/test_runner.gd` |
+| El escenario se resuelve | `./jugar.sh -- --demo=<pasos> 2>&1 \| grep -E "ERROR\|SCRIPT\|DEMO"` (debe imprimir `DEMO_OK`) |
+| Se ve bien | `./jugar.sh -- --demo=<pasos> --shot=<scratchpad>/x.png --shot-delay=<s>` y **mirar la imagen** |
+| Rendimiento | `./jugar.sh --print-fps -- --demo=<pasos>`: 60 FPS estables |
+
+Notas:
+- Las capturas y la demo abren una ventana real (no hay modo sin gráficos para renderizar).
+  Se cierran solas al terminar `--shot`.
+- Guardar capturas y temporales en el directorio temporal de la sesión, no en el proyecto.
+- Para comprobar un detalle pequeño, recortar y ampliar la captura (`convert x.png -crop WxH+X+Y +repage -resize 300% y.png`).
+
+## Lista de comprobación de un escenario terminado
+
+- [ ] Se puede resolver de principio a fin con `--demo`.
+- [ ] Ningún paso requiere leer; cada frase tiene clave en `textos.csv` (y voz o aviso de que falta).
+- [ ] Hay al menos 2 objetos "de juguete" que reaccionan sin ser necesarios.
+- [ ] Pistas escalonadas definidas para cada puzle.
+- [ ] Cargar la partida a mitad del escenario reconstruye bien el estado.
+- [ ] Zonas táctiles ≥ 90×90 px; nada interactivo tapado por el primer plano.
+- [ ] 60 FPS en el equipo objetivo.
+- [ ] Captura revisada: la estética respeta `docs/estilo-visual.md`.
+
+## Control de versiones
+
+- Git con commits pequeños, mensaje en español y en imperativo ("Añade el escenario de la nave").
+- Commit solo cuando el usuario lo pida. No se versionan `.godot/`, `.tools/` ni exportaciones.
+- Los assets generados (`assets/art`, `assets/sfx`) sí se versionan, para que el juego funcione sin
+  ejecutar los generadores.

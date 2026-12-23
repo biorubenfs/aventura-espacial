@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(./jugar.sh:*)",
+      "Bash(.tools/godot:*)",
+      "Bash(./.tools/godot:*)",
+      "Bash(python3 tools/generar_arte.py)",
+      "Bash(python3 tools/generar_sonidos.py)"
+    ],
+    "deny": [
+      "Bash(sudo:*)",
+      "Bash(apt:*)",
+      "Bash(apt-get:*)",
+      "Bash(pip install:*)"
+    ]
+  }
+}
