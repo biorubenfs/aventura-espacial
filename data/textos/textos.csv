@@ -1,2 +1,42 @@
 keys,es
-COMUN_PRUEBA,¡Hola! Esto es una prueba.
+COMUN_TITULO,Blub vuelve a casa
+COMUN_CONTINUARA,"¡Continuará!
+¡Gracias por jugar!"
+COMUN_OPCIONES,Opciones
+COMUN_VOLUMEN_MUSICA,Música
+COMUN_VOLUMEN_VOZ,Voces
+COMUN_VOLUMEN_EFECTOS,Efectos
+COMUN_VOLUMEN_AMBIENTE,Ambiente
+COMUN_SUBTITULOS,Subtítulos
+COMUN_NUEVA_PARTIDA,Borrar partida
+COMUN_PARTIDA_BORRADA,Partida borrada
+COMUN_VOLVER,Volver
+OBJETO_TRAPO,Un trapo para limpiar.
+P1_PUENTE_BUENOS_DIAS,"¡Buenos días, Blub! ¿Jugamos?"
+P1_PUENTE_BLUB_TRISTE,"¿Qué te pasa, Blub? Estás muy callado."
+P1_PUENTE_QUE_MIRA,¿Qué estás mirando por la ventana?
+P1_PUENTE_BLUB_NO_JUEGA,Blub no quiere jugar. Solo mira por la ventana.
+P1_PUENTE_TRAPO,¡Un trapo! Me lo llevo.
+P1_PUENTE_BUFANDA,Mi bufanda de rayas. ¡Qué calentita!
+P1_PUENTE_TELESCOPIO_SUCIO,¡Uy! No se ve nada. El cristal está sucio.
+P1_PUENTE_LIMPIO,¡Limpio y brillante! Vamos a mirar.
+P1_PUENTE_REVELACION,¡Hay criaturas como tú! ¡Ese es tu planeta!
+P1_PUENTE_ECHA_DE_MENOS,"Echas de menos a tu familia, ¿verdad?"
+P1_PUENTE_DECISION,¡Ya sé! Te llevaré a casa. ¡Prometido!
+P1_PUENTE_TELESCOPIO_OTRA,"Ahí está tu casa, Blub. Ya queda menos."
+P1_PUENTE_PLANETA_LEJOS,"Allí, muy lejos, está la casa de Blub."
+P1_PUENTE_COMETA,¡Un cometa! ¡Qué rápido va!
+P1_PUENTE_CODIGO,¿Me enseñas el camino con tus colores?
+P1_PUENTE_CONSOLA,Con esta consola se pilota la nave.
+P1_PUENTE_CODIGO_MAL,"Mmm… No era así. ¿Me lo enseñas otra vez, Blub?"
+P1_PUENTE_RUTA,"¡Mira, Blub! ¡El camino hasta tu casa!"
+P1_PUENTE_SIN_ENERGIA,"¡Oh, no! Se ha ido la luz. Necesitamos energía."
+P1_PUENTE_BUSCAR_TUERCA,Tuerca sabe mucho de motores. ¡Voy a buscarle!
+P1_PUENTE_AUN_NO,Antes quiero saber qué le pasa a Blub.
+P1_PUENTE_RADIO,¡Música! ¡A bailar!
+P1_PUENTE_PISTA_TRAPO,Necesito algo para limpiar el cristal.
+P1_PUENTE_PISTA_LIMPIAR,Con el trapo puedo limpiar el telescopio.
+P1_PUENTE_PISTA_MIRAR,¿Y si miro por el telescopio?
+P1_PUENTE_PISTA_CODIGO,Blub quiere enseñarme algo con sus colores.
+P1_PUENTE_PISTA_CONSOLA,Tengo que pulsar los colores de Blub en la consola.
+P1_PUENTE_AUN_NO_RUMBO,Primero tengo que poner rumbo a la casa de Blub.

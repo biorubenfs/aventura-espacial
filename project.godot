@@ -4,10 +4,23 @@ config_version=5
 
 [application]
 
-config/name="Aventura Espacial (prototipo)"
-config/description="Prototipo de aventura gráfica point-and-click para peques"
-run/main_scene="res://scenes/main.tscn"
+config/name="Blub vuelve a casa"
+config/description="Aventura gráfica point-and-click para peques"
+run/main_scene="res://scenes/menu/menu.tscn"
 config/features=PackedStringArray("4.8", "GL Compatibility")
+
+[audio]
+
+buses/default_bus_layout="res://default_bus_layout.tres"
+
+[autoload]
+
+GameState="*res://scripts/autoload/game_state.gd"
+Settings="*res://scripts/autoload/settings.gd"
+Audio="*res://scripts/autoload/audio.gd"
+Dialogue="*res://scripts/autoload/dialogue.gd"
+Scenes="*res://scripts/autoload/scenes.gd"
+Hints="*res://scripts/autoload/hints.gd"
 
 [display]
 
@@ -18,8 +31,13 @@ window/size/window_height_override=900
 window/stretch/mode="canvas_items"
 window/stretch/aspect="keep"
 
+[gui]
+
+theme/custom="res://assets/tema.tres"
+
 [internationalization]
 
+locale/translations=PackedStringArray("res://data/textos/textos.es.translation")
 locale/fallback="es"
 
 [rendering]

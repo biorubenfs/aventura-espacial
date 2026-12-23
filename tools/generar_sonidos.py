@@ -87,7 +87,7 @@ def main():
     step = mix_at(step, [x * math.exp(-80 * i / SR) for i, x in enumerate(lowpass(noise(0.05), 0.3))], 0, .5)
     save("step", step, .45)
 
-    notes = [523.25, 659.25, 783.99, 1046.5]
+    notes = [523.25, 659.25, 783.99, 1046.5, 1174.66]
     for i, f in enumerate(notes, 1):
         save(f"beep{i}", synth(0.16, f, adsr(.16, .005, .07), ((1, 1), (3, .25), (5, .08))), .55)
 
@@ -148,6 +148,49 @@ def main():
 
     save("bubble", synth(.07, lambda t: 420 + 3200 * t, expdec(38)), .45)
     save("tap", synth(.06, 880, expdec(60), ((1, 1), (2, .3))), .35)
+
+    # error amable: dos notas graves que bajan ("uh-oh")
+    save("error", synth(.16, 392, adsr(.16, .01, .05), ((1, 1), (2, .4), (3, .2))) +
+         synth(.26, lambda t: 330 - 40 * t, adsr(.26, .01, .1), ((1, 1), (2, .4), (3, .2))), .5)
+
+    # apagón: "piuuu" descendente
+    save("apagon", synth(1.1, lambda t: 900 * math.exp(-2.6 * t) + 60, adsr(1.1, .01, .4),
+                         ((1, 1), (2, .3), (3, .15)), vib=.02, vibf=9), .55)
+
+    # suspiro de Blub: burbujitas lentas que bajan
+    sigh = [0.0] * int(1.0 * SR)
+    for i in range(5):
+        sigh = mix_at(sigh, synth(.12, lambda t, b=700 - i * 80: b - 600 * t, expdec(18)), .12 + i * .16, 1 - i * .12)
+    save("suspiro", sigh, .4)
+
+    # puerta: golpe metálico grave + siseo
+    door = synth(.5, lambda t: 110 - 40 * t, expdec(7), ((1, 1), (2.7, .5), (5.1, .25)))
+    door = mix_at(door, [x * math.exp(-10 * i / SR) for i, x in enumerate(lowpass(noise(.4), .2))], 0, .5)
+    save("puerta", door, .6)
+
+    # revelación: arpegio mágico
+    magic = [0.0] * int(1.6 * SR)
+    for i, f in enumerate([784, 988, 1175, 1568, 1976, 2349]):
+        magic = mix_at(magic, synth(.9, f, expdec(4), ((1, 1), (2, .2))), i * .11, .6)
+    save("magia", magic, .5)
+
+    # cancioncilla de la radio (bucle de 8 compases a 120 ppm, 16 s)
+    beat = .5
+    melody = [523, 659, 784, 659, 698, 880, 784, 0, 587, 698, 880, 698, 659, 784, 523, 0,
+              523, 659, 784, 1047, 988, 784, 880, 0, 784, 698, 659, 587, 523, 587, 523, 0]
+    bass = [131, 196, 147, 196, 175, 220, 196, 165]
+    song = [0.0] * int(len(melody) * beat * SR)
+    for i, f in enumerate(melody):
+        if f:
+            song = mix_at(song, synth(beat * .9, f, adsr(beat * .9, .01, .12), ((1, 1), (2, .35), (3, .1))), i * beat, .5)
+    for i, f in enumerate(bass):
+        for k in range(4):
+            song = mix_at(song, synth(beat * .6, f, expdec(6), ((1, 1), (2, .5))), (i * 4 + k) * beat, .45)
+    for i in range(len(melody) * 2):
+        tick = [x * math.exp(-60 * j / SR) for j, x in enumerate(noise(.05))]
+        song = mix_at(song, tick, i * beat / 2, .12 if i % 2 else .25)
+    save("radio", song[: int(len(melody) * beat * SR)], .6)
+
     print("Sonidos generados en", os.path.normpath(OUT))
 
 

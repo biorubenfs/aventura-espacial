@@ -1,0 +1,131 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://scripts/componentes/character.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/art/personajes/duna/pierna.svg" id="2"]
+[ext_resource type="Texture2D" path="res://assets/art/personajes/duna/brazo.svg" id="3"]
+[ext_resource type="Texture2D" path="res://assets/art/personajes/duna/cuerpo.svg" id="4"]
+[ext_resource type="Texture2D" path="res://assets/art/personajes/duna/pelo_atras.svg" id="5"]
+[ext_resource type="Texture2D" path="res://assets/art/personajes/duna/cabeza.svg" id="6"]
+[ext_resource type="Texture2D" path="res://assets/art/personajes/duna/ojos.svg" id="7"]
+[ext_resource type="Texture2D" path="res://assets/art/personajes/duna/pupilas.svg" id="8"]
+[ext_resource type="Texture2D" path="res://assets/art/personajes/duna/boca_cerrada.svg" id="9"]
+[ext_resource type="Texture2D" path="res://assets/art/personajes/duna/boca_abierta.svg" id="10"]
+[ext_resource type="Texture2D" path="res://assets/art/personajes/duna/boca_o.svg" id="11"]
+[ext_resource type="Texture2D" path="res://assets/art/personajes/duna/rizo.svg" id="12"]
+[ext_resource type="Texture2D" path="res://assets/art/personajes/duna/pelo_delante.svg" id="13"]
+[ext_resource type="Texture2D" path="res://assets/art/personajes/duna/casco.svg" id="14"]
+[ext_resource type="Texture2D" path="res://assets/art/comun/brillo.svg" id="15"]
+
+[node name="Duna" type="Node2D"]
+script = ExtResource("1")
+mouth_textures = Array[Texture2D]([ExtResource("9"), ExtResource("10"), ExtResource("11")])
+
+[node name="Sombra" type="Sprite2D" parent="."]
+modulate = Color(0, 0, 0, 0.35)
+position = Vector2(4, -2)
+scale = Vector2(2.6, 0.5)
+texture = ExtResource("15")
+
+[node name="Rig" type="Node2D" parent="."]
+unique_name_in_owner = true
+
+[node name="LegBack" type="Sprite2D" parent="Rig"]
+unique_name_in_owner = true
+modulate = Color(0.78, 0.75, 0.72, 1)
+position = Vector2(-14, -118)
+texture = ExtResource("2")
+centered = false
+offset = Vector2(-32, -8)
+
+[node name="LegFront" type="Sprite2D" parent="Rig"]
+unique_name_in_owner = true
+position = Vector2(14, -118)
+texture = ExtResource("2")
+centered = false
+offset = Vector2(-32, -8)
+
+[node name="Torso" type="Node2D" parent="Rig"]
+unique_name_in_owner = true
+position = Vector2(0, -112)
+
+[node name="ArmBack" type="Sprite2D" parent="Rig/Torso"]
+unique_name_in_owner = true
+modulate = Color(0.78, 0.75, 0.72, 1)
+position = Vector2(-52, -100)
+texture = ExtResource("3")
+centered = false
+offset = Vector2(-22, -10)
+
+[node name="Body" type="Sprite2D" parent="Rig/Torso"]
+texture = ExtResource("4")
+centered = false
+offset = Vector2(-75, -142)
+
+[node name="Head" type="Node2D" parent="Rig/Torso"]
+unique_name_in_owner = true
+position = Vector2(0, -118)
+
+[node name="HairBack" type="Sprite2D" parent="Rig/Torso/Head"]
+texture = ExtResource("5")
+centered = false
+offset = Vector2(-120, -272)
+
+[node name="Face" type="Sprite2D" parent="Rig/Torso/Head"]
+texture = ExtResource("6")
+centered = false
+offset = Vector2(-120, -272)
+
+[node name="Eyes" type="Node2D" parent="Rig/Torso/Head"]
+unique_name_in_owner = true
+position = Vector2(0, -114)
+
+[node name="Whites" type="Sprite2D" parent="Rig/Torso/Head/Eyes"]
+texture = ExtResource("7")
+
+[node name="Pupils" type="Sprite2D" parent="Rig/Torso/Head/Eyes"]
+unique_name_in_owner = true
+position = Vector2(4, 1)
+texture = ExtResource("8")
+
+[node name="Mouth" type="Sprite2D" parent="Rig/Torso/Head"]
+unique_name_in_owner = true
+position = Vector2(0, -70)
+texture = ExtResource("9")
+
+[node name="Curls" type="Node2D" parent="Rig/Torso/Head"]
+unique_name_in_owner = true
+
+[node name="CurlL" type="Sprite2D" parent="Rig/Torso/Head/Curls"]
+position = Vector2(-56, -122)
+texture = ExtResource("12")
+centered = false
+offset = Vector2(-25, -6)
+
+[node name="CurlR" type="Sprite2D" parent="Rig/Torso/Head/Curls"]
+position = Vector2(56, -122)
+texture = ExtResource("12")
+centered = false
+offset = Vector2(-25, -6)
+
+[node name="HairFront" type="Sprite2D" parent="Rig/Torso/Head"]
+texture = ExtResource("13")
+centered = false
+offset = Vector2(-120, -272)
+
+[node name="Helmet" type="Sprite2D" parent="Rig/Torso/Head"]
+texture = ExtResource("14")
+centered = false
+offset = Vector2(-120, -272)
+
+[node name="ArmFront" type="Sprite2D" parent="Rig/Torso"]
+unique_name_in_owner = true
+position = Vector2(52, -100)
+texture = ExtResource("3")
+centered = false
+offset = Vector2(-22, -10)
+
+[node name="Hand" type="Sprite2D" parent="Rig/Torso/ArmFront"]
+unique_name_in_owner = true
+visible = false
+position = Vector2(0, 92)
+scale = Vector2(0.8, 0.8)

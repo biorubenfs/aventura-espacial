@@ -6,3 +6,4 @@ export/
 .tools/
 # Ajustes locales de la IA
 .claude/settings.local.json
+__pycache__/
