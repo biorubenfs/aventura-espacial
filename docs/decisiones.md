@@ -25,3 +25,7 @@ Cada decisión: fecha, qué se decide y por qué. Las más recientes, abajo.
 | 2026-12-23 | Reciclaje con los colores de contenedores de España; sin culpables en la nave abandonada | Decisión del usuario (adaptar el reciclaje si algún día se traduce) |
 | 2026-12-23 | Parte 4 «La familia» y final aprobados: P4E1 claro de los ojitos, P4E2 aldea de las burbujas, P4E3 gran fiesta y despedida (7 puzles). Argumento completo: 12 escenarios, 28 puzles | Decisión del usuario |
 | 2026-12-23 | El código de colores de P1 es el saludo de la especie de Blub; el casco de pecera permite bucear; álbum de la nave con un dibujo por logro; regalo final: semilla que brilla | Decisión del usuario |
+| 2026-12-23 | Animación de personajes **procedural por código** (tweens) en lugar de `AnimationPlayer` | Rápida de ajustar para todas las piezas; se puede añadir `AnimationPlayer` para gestos especiales |
+| 2026-12-23 | Suelo con `Polygon2D` y camino en línea recta, sin `NavigationRegion2D` de momento | Las salas no tienen obstáculos en el suelo; menos complejidad |
+| 2026-12-23 | Código de colores de Blub: rojo ●, amarillo ★, azul ■ | Tres colores fáciles de nombrar, cada uno con forma y nota distintas (no depende solo del color) |
+| 2026-12-23 | Rebanada vertical P1E1 jugable de principio a fin, 60 FPS en el equipo objetivo | Verificado con `--demo` y `--print-fps` |

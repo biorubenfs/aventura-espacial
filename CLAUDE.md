@@ -23,7 +23,7 @@ Lee el documento que corresponda **antes** de tocar esa parte:
 .tools/godot -e --path .                     # editor
 .tools/godot --headless --import --path .    # reimportar recursos (tras añadir/cambiar assets)
 .tools/godot --headless --path . --script res://tests/test_runner.gd   # pruebas de lógica
-./jugar.sh -- --demo=wrench,pipe --shot=/ruta.png --shot-delay=8   # demo + captura
+./jugar.sh res://scenes/parte1/puente.tscn -- --demo=Perchero,Telescopio --shot=/ruta.png --shot-delay=20  # demo + captura
 ./jugar.sh --print-fps                       # rendimiento
 python3 tools/generar_arte.py                # arte provisional (SVG)
 python3 tools/generar_sonidos.py             # sonidos provisionales (WAV)
@@ -60,7 +60,11 @@ python3 tools/generar_sonidos.py             # sonidos provisionales (WAV)
 
 ## Estado actual
 
-Existe un **prototipo** (`scripts/main.gd`, `scripts/robot.gd`) que monta una sala por código para
-validar estética y rendimiento. Su protagonista es Tuerca (el robot). **No es la arquitectura final**:
-al empezar el desarrollo real hay que migrarlo a la estructura de `docs/arquitectura.md`
-(escenas `.tscn`, autoloads, componentes reutilizables), con Duna como protagonista y Tuerca como compañero.
+**Rebanada vertical jugable**: menú → P1E1 (puente de mando, 2 puzles, juguetes, pistas, guardado
+automático) → pantalla «¡Continuará!». Arquitectura definitiva en marcha (autoloads, `Hotspot`,
+`Character`, `Scenario`, `InventoryBar`); Duna por piezas con animación procedural.
+El código de referencia para nuevos escenarios es `scripts/parte1/puente.gd`.
+
+Pendiente: voces (grabadas o sintetizadas, por decidir con el usuario), álbum de la nave,
+P1E2 (sala de máquinas, aparece Tuerca) y P1E3. Arte y sonidos siguen siendo provisionales
+(generados por `tools/`).

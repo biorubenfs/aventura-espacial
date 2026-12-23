@@ -15,13 +15,17 @@
 |---|---|
 | El proyecto importa sin errores | `.tools/godot --headless --import --path . 2>&1 \| grep -iE "error\|warn"` |
 | Lógica | `.tools/godot --headless --path . --script res://tests/test_runner.gd` |
-| El escenario se resuelve | `./jugar.sh -- --demo=<pasos> 2>&1 \| grep -E "ERROR\|SCRIPT\|DEMO"` (debe imprimir `DEMO_OK`) |
+| El escenario se resuelve | `./jugar.sh <escena.tscn> -- --demo=<pasos> --shot=<png> --shot-delay=<s> > log 2>&1` y buscar `ERROR`, `SCRIPT` y `DEMO_OK` en el log |
+| Pistas | `./jugar.sh <escena.tscn> -- --hints-fast --shot=<png> --shot-delay=20` |
 | Se ve bien | `./jugar.sh -- --demo=<pasos> --shot=<scratchpad>/x.png --shot-delay=<s>` y **mirar la imagen** |
 | Rendimiento | `./jugar.sh --print-fps -- --demo=<pasos>`: 60 FPS estables |
 
 Notas:
 - Las capturas y la demo abren una ventana real (no hay modo sin gráficos para renderizar).
-  Se cierran solas al terminar `--shot`.
+  Se cierran solas al terminar `--shot`; **sin `--shot` no se cierran** (usar `timeout`).
+- Redirigir la salida a un archivo: por una tubería Godot no la vuelca hasta salir.
+- Ejemplo, P1E1 completo:
+  `./jugar.sh res://scenes/parte1/puente.tscn -- --demo=Perchero,Telescopio,Blub,consola:0-1-3 --shot=/tmp/x.png --shot-delay=50`
 - Guardar capturas y temporales en el directorio temporal de la sesión, no en el proyecto.
 - Para comprobar un detalle pequeño, recortar y ampliar la captura (`convert x.png -crop WxH+X+Y +repage -resize 300% y.png`).
 

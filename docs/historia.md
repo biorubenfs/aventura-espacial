@@ -116,7 +116,8 @@ o Tuerca reaccionan con una pista de qué falta.
      · Pistas: (1) brilla el telescopio; (2) Duna piensa en el trapo; (3) Blub señala el trapo con
      las antenas y hace burbujas. · Recompensa: escena corta de la revelación.
   2. **Poner rumbo** · Tocar a Blub: brilla en una secuencia de 3 colores (cada color con su forma
-     y su nota). Repetirla en los botones de la consola. Si se falla, Blub la repite despacio.
+     y su nota): **rojo ● → amarillo ★ → azul ■**. La consola tiene 5 botones (rojo ●, amarillo ★,
+     verde ▲, azul ■, morado ♥). Repetirla en los botones de la consola. Si se falla, Blub la repite despacio.
      · Pistas: (1) Blub parpadea suave; (2) Duna piensa en Blub con colores; (3) Blub vuelve a
      mostrar la secuencia más despacio. · Recompensa: la ruta se dibuja en el mapa de la pared…
      y la consola se apaga con un «piuuu»: no hay energía.

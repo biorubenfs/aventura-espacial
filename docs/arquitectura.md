@@ -48,32 +48,52 @@ docs/
 
 ## Componentes
 
-- **`Hotspot`** (`Area2D` con forma de colisión): `display_name_key`, `stand_point` (`Marker2D`),
-  `facing`, `required_item`, señal `activated`. Gestiona resaltado y cursor.
-  Los escenarios conectan la señal y escriben su lógica con `await`.
-- **`Character`**: personaje por piezas recortadas (`Skeleton2D` o jerarquía de `Sprite2D`) con
-  `AnimationPlayer` para animaciones dibujadas en el editor (caminar, coger, celebrar, pensar...)
-  y API `await walk_to(punto)`, `await play(&"coger")`, `look_at_point()`.
-- **Navegación**: `NavigationRegion2D` con el polígono del suelo de cada escenario; caminar con
-  `NavigationAgent2D`. Escala por profundidad según `y`.
+- **`Hotspot`** (`scripts/componentes/hotspot.gd`, `Area2D` con `CollisionShape2D` o
+  `CollisionPolygon2D`): `highlight` (nodo que se resalta), `stand` (hijo `Marker2D` donde se coloca
+  la protagonista), `facing`, `pick_priority` (si se solapan gana el mayor) e `instant` (juguetes que
+  responden sin caminar). La detección es geométrica (`contains()`), sin físicas. `pulse()` lo hace
+  brillar (pistas de nivel 1).
+- **`Character`** (`scripts/componentes/character.gd`): personaje por piezas recortadas, una
+  jerarquía de `Sprite2D` con pivotes documentados en `docs/estilo-visual.md`. **Las animaciones son
+  procedurales** (tweens y senos en código: andar, respirar, parpadear, mover la boca al hablar,
+  rizos que botan). API con `await`: `walk_to()`, `reach("alto"|"medio"|"bajo")`, `lower_arms()`,
+  `rub()`, `shake_head()`, `look_up()`, `hop()`, `celebrate()`, `stretch()`, `dance()`,
+  `think(icono)` (bocadillo con dibujo) y `hold(textura)`. Escala por profundidad según `y`.
+  Escena de Duna: `scenes/comun/duna.tscn`.
+- **Suelo**: un `Polygon2D` llamado `WalkArea` por escenario; el destino de un clic se ajusta al
+  polígono y se camina en línea recta. Basta para salas sin obstáculos en el suelo; si un escenario
+  los necesita, se cambiará a `NavigationRegion2D`.
 - **Profundidad**: personajes y objetos de suelo dentro de un nodo con `y_sort_enabled`.
-- **Inventario**, **Bocadillo de pensamiento**, **Subtítulos**: escenas en `scenes/comun/`.
+- **`InventoryBar`**: arriba a la izquierda, solo huecos ocupados; `fly_in()` hace volar el objeto.
+- **Primeros planos** (consola, vista del telescopio): `CanvasLayer` que crea el propio escenario.
 
 ## Lógica de un escenario
 
-```gdscript
-extends Scenario  # escena base común: protagonista, capas, navegación, pistas
+Cada escenario es una escena `.tscn` cuya raíz usa un script que hereda de `Scenario`
+(`scripts/componentes/scenario.gd`). Necesita los nodos con nombre único `%Duna`, `%WalkArea` y
+`%Entradas` (marcadores; «Inicio» por defecto) y sobrescribe estas corrutinas:
 
-func _on_tuberia_activated() -> void:
-	if not GameState.has_item(&"llave"):
-		await player.think(&"llave")       # bocadillo con dibujo
-		await Dialogue.say(&"NINA", "P1_NAVE_TUBERIA_SIN_LLAVE")
-		return
-	await player.play(&"usar_herramienta")
-	GameState.use_item(&"llave")
-	GameState.set_flag(&"p1_tuberia_arreglada")
-	_update_visuals()
+```gdscript
+extends Scenario
+
+func update_visuals() -> void:        # aspecto según GameState (también al cargar)
+	%Trapo.visible = not GameState.has_flag("p1_trapo_cogido")
+
+func enter() -> void:                 # escena de entrada, con el escenario bloqueado
+	await say("P1_PUENTE_BUENOS_DIAS")
+
+func interact(h: Hotspot) -> void:    # la protagonista ya está junto al punto
+	match h.name:
+		"Perchero":
+			await pick_up("trapo", %Trapo)
+			GameState.set_flag("p1_trapo_cogido")
+			progress()                    # reinicia pistas y guarda
+
+func hint(level: int) -> void:        # pistas de nivel 1, 2 y 3 según el estado
+	pass
 ```
+
+Ejemplo completo: `scripts/parte1/puente.gd`.
 
 - El **estado visual de un escenario se deriva siempre de `GameState`** (`_update_visuals()`), para
   que cargar partida reconstruya la escena correctamente.
@@ -113,5 +133,9 @@ El prototipo actual usa unos 200 MB de RAM y va a 60 FPS.
 ## Pruebas
 
 - `tests/test_runner.gd`: pruebas de lógica sin gráficos (`--headless --script`).
-- Cada escenario admite `--demo=<pasos>` para recorrer su solución automáticamente y
-  `--shot=<png> --shot-delay=<s>` para capturas. Ver `docs/flujo-de-trabajo.md`.
+- Cada escenario admite `--demo=<pasos>` para recorrer su solución automáticamente (los pasos son
+  nombres de `Hotspot` o pasos propios del escenario, como `consola:0-1-3`), `--hints-fast` para
+  ver las pistas diez veces antes y `--shot=<png> --shot-delay=<s>` para capturas.
+  Ver `docs/flujo-de-trabajo.md`.
+- Las pruebas se ejecutan sin autoloads: instancian los scripts directamente
+  (`load("res://scripts/autoload/game_state.gd").new()`).
