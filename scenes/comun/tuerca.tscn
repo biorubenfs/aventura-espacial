@@ -1,0 +1,108 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/componentes/character.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/art/personajes/tuerca/pierna.svg" id="2"]
+[ext_resource type="Texture2D" path="res://assets/art/personajes/tuerca/brazo.svg" id="3"]
+[ext_resource type="Texture2D" path="res://assets/art/personajes/tuerca/cuerpo.svg" id="4"]
+[ext_resource type="Texture2D" path="res://assets/art/personajes/tuerca/cabeza.svg" id="5"]
+[ext_resource type="Texture2D" path="res://assets/art/personajes/tuerca/ojos.svg" id="6"]
+[ext_resource type="Texture2D" path="res://assets/art/personajes/tuerca/pupilas.svg" id="7"]
+[ext_resource type="Texture2D" path="res://assets/art/personajes/tuerca/casco.svg" id="8"]
+[ext_resource type="Texture2D" path="res://assets/art/comun/brillo.svg" id="9"]
+
+[sub_resource type="CanvasItemMaterial" id="add"]
+blend_mode = 1
+
+[node name="Tuerca" type="Node2D"]
+script = ExtResource("1")
+speaker_id = "TUERCA"
+speed = 280.0
+depth_scale = Vector2(0.6, 0.7)
+
+[node name="Sombra" type="Sprite2D" parent="."]
+modulate = Color(0, 0, 0, 0.35)
+position = Vector2(0, -2)
+scale = Vector2(3, 0.55)
+texture = ExtResource("9")
+
+[node name="Rig" type="Node2D" parent="."]
+unique_name_in_owner = true
+
+[node name="LegBack" type="Sprite2D" parent="Rig"]
+unique_name_in_owner = true
+modulate = Color(0.78, 0.75, 0.72, 1)
+position = Vector2(-20, -137)
+texture = ExtResource("2")
+centered = false
+offset = Vector2(-35, -8)
+
+[node name="LegFront" type="Sprite2D" parent="Rig"]
+unique_name_in_owner = true
+position = Vector2(16, -137)
+texture = ExtResource("2")
+centered = false
+offset = Vector2(-35, -8)
+
+[node name="Torso" type="Node2D" parent="Rig"]
+unique_name_in_owner = true
+position = Vector2(0, -130)
+
+[node name="ArmBack" type="Sprite2D" parent="Rig/Torso"]
+unique_name_in_owner = true
+modulate = Color(0.78, 0.75, 0.72, 1)
+position = Vector2(-64, -112)
+texture = ExtResource("3")
+centered = false
+offset = Vector2(-25, -10)
+
+[node name="Body" type="Sprite2D" parent="Rig/Torso"]
+texture = ExtResource("4")
+centered = false
+offset = Vector2(-85, -152)
+
+[node name="Chest" type="Sprite2D" parent="Rig/Torso"]
+unique_name_in_owner = true
+modulate = Color(0.45, 1, 0.9, 0.8)
+material = SubResource("add")
+position = Vector2(0, -72)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("9")
+
+[node name="Head" type="Node2D" parent="Rig/Torso"]
+unique_name_in_owner = true
+position = Vector2(0, -132)
+
+[node name="Face" type="Sprite2D" parent="Rig/Torso/Head"]
+texture = ExtResource("5")
+centered = false
+offset = Vector2(-110, -272)
+
+[node name="Eyes" type="Node2D" parent="Rig/Torso/Head"]
+unique_name_in_owner = true
+position = Vector2(0, -92)
+
+[node name="Whites" type="Sprite2D" parent="Rig/Torso/Head/Eyes"]
+texture = ExtResource("6")
+
+[node name="Pupils" type="Sprite2D" parent="Rig/Torso/Head/Eyes"]
+unique_name_in_owner = true
+position = Vector2(4, 1)
+texture = ExtResource("7")
+
+[node name="Helmet" type="Sprite2D" parent="Rig/Torso/Head"]
+texture = ExtResource("8")
+centered = false
+offset = Vector2(-110, -272)
+
+[node name="ArmFront" type="Sprite2D" parent="Rig/Torso"]
+unique_name_in_owner = true
+position = Vector2(64, -112)
+texture = ExtResource("3")
+centered = false
+offset = Vector2(-25, -10)
+
+[node name="Hand" type="Sprite2D" parent="Rig/Torso/ArmFront"]
+unique_name_in_owner = true
+visible = false
+position = Vector2(0, 112)
+scale = Vector2(0.8, 0.8)

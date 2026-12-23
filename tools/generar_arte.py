@@ -22,6 +22,8 @@ import arte_comun
 import arte_nave
 import arte_personajes
 import arte_puente
+import arte_maquinas
+import arte_invernadero
 from arte_base import BIG_PORT, SMALL_PORT, set_folder
 
 
@@ -58,12 +60,20 @@ def main():
     arte_nave.wrench()
     # puente de mando (P1E1)
     arte_puente.puerta()
+    arte_puente.puerta("puerta_puente", "estrella")
+    arte_puente.puerta("puerta_invernadero", "hoja")
     arte_puente.estante_radio()
     arte_puente.perchero_trapo()
     arte_puente.telescopio()
     arte_puente.planeta_blub()
     arte_puente.vista_telescopio()
     arte_puente.mapa_ruta()
+    # sala de máquinas (P1E2)
+    arte_nave.wall("pared_maquinas", poster=False, pegboard=False, ports=False, gauges=False, seed=21,
+                   tint=("#2e2a22", "#463c2c", "#3a3024"))
+    arte_maquinas.todo()
+    # invernadero (P1E3), trampilla del puente y despegue
+    arte_invernadero.todo()
     print("Arte generado en", os.path.normpath(arte_base.OUT))
 
 

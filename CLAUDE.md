@@ -60,11 +60,12 @@ python3 tools/generar_sonidos.py             # sonidos provisionales (WAV)
 
 ## Estado actual
 
-**Rebanada vertical jugable**: menú → P1E1 (puente de mando, 2 puzles, juguetes, pistas, guardado
-automático) → pantalla «¡Continuará!». Arquitectura definitiva en marcha (autoloads, `Hotspot`,
-`Character`, `Scenario`, `InventoryBar`); Duna por piezas con animación procedural.
-El código de referencia para nuevos escenarios es `scripts/parte1/puente.gd`.
+**Parte 1 completa y jugable**: menú → P1E1 puente → P1E2 sala de máquinas (Tuerca se une) →
+P1E3 invernadero → despegue (se enciende la primera estrella) → pantalla «¡Continuará!».
+Arquitectura definitiva (autoloads, `Hotspot`, `Character`, `Scenario` con compañero,
+`InventoryBar`). Código de referencia: `scripts/parte1/*.gd`; escenas generadas con
+`tools/escenas/*.py`.
 
-Pendiente: voces (grabadas o sintetizadas, por decidir con el usuario), álbum de la nave,
-P1E2 (sala de máquinas, aparece Tuerca) y P1E3. Arte y sonidos siguen siendo provisionales
-(generados por `tools/`).
+Siguiente: Parte 2 (`docs/historia.md`, «Parte 2 en detalle»): la nave como mapa para viajar entre
+lugares, P2E1 faro, P2E2 mina, P2E3 paso de las rocas. Pendiente también: voces sintéticas (más
+adelante, decisión del usuario) y el álbum de la nave. Arte y sonidos provisionales (`tools/`).

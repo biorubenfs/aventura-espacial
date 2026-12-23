@@ -119,18 +119,20 @@ def gauge_small(s, cx, cy, r):
     circle(s, cx, cy, 3, INK)
 
 
-def wall(name="pared_prototipo", poster=True, pegboard=True):
-    """Pared de la nave. Las salas reales quitan el mapa (va aparte) y el tablero."""
-    s = Svg(1920, 1080, seed=5)
+def wall(name="pared_prototipo", poster=True, pegboard=True, ports=True, gauges=True, seed=5,
+         tint=("#3f3928", "#5d5238", "#4a3f2b"), holes_extra=""):
+    """Pared de la nave. Las salas reales quitan el mapa (va aparte) y el tablero.
+    ports=False: sin huecos para los ojos de buey. tint: degradado de fondo de la chapa."""
+    s = Svg(1920, 1080, seed=seed)
     rng = s.rng
     streak = s.lin([(0, RUST, .7), (1, RUST, 0)])
     stain = s.rad([(0, "#2a1a10", .28), (1, "#2a1a10", 0)])
     rstain = s.rad([(0, RUST, .5), (.6, RUST_D, .25), (1, RUST, 0)])
-    m = s.mask(f'<rect width="1920" height="1080" fill="#fff"/>'
-               f'<circle cx="{BIG_PORT[0]}" cy="{BIG_PORT[1]}" r="{BIG_PORT[2] + 18}" fill="#000"/>'
-               f'<circle cx="{SMALL_PORT[0]}" cy="{SMALL_PORT[1]}" r="{SMALL_PORT[2] + 12}" fill="#000"/>')
+    holes = (f'<circle cx="{BIG_PORT[0]}" cy="{BIG_PORT[1]}" r="{BIG_PORT[2] + 18}" fill="#000"/>'
+             f'<circle cx="{SMALL_PORT[0]}" cy="{SMALL_PORT[1]}" r="{SMALL_PORT[2] + 12}" fill="#000"/>') if ports else ""
+    m = s.mask(f'<rect width="1920" height="1080" fill="#fff"/>' + holes + holes_extra)
     s.add(f'<g mask="{m}">')
-    s.add(f'<rect width="1920" height="800" fill="{s.lin([(0, "#3f3928"), (.5, "#5d5238"), (1, "#4a3f2b")])}"/>')
+    s.add(f'<rect width="1920" height="800" fill="{s.lin([(0, tint[0]), (.5, tint[1]), (1, tint[2])])}"/>')
     x = 0.0
     while x < 1920:
         w = rng.uniform(240, 340)
@@ -169,8 +171,9 @@ def wall(name="pared_prototipo", poster=True, pegboard=True):
         s.add('</g>')
 
     # relojes pequeños junto a la consola
-    gauge_small(s, 1462, 470, 18)
-    gauge_small(s, 1462, 530, 14)
+    if gauges:
+        gauge_small(s, 1462, 470, 18)
+        gauge_small(s, 1462, 530, 14)
 
     if pegboard:
         # tablero de herramientas con la silueta de la llave
@@ -206,11 +209,11 @@ def wall(name="pared_prototipo", poster=True, pegboard=True):
               f'stroke-width="6" stroke-linecap="round"/>')
         s.add(f'<path d="M{x0 + 6},96 Q{mx_},{96 + sag * 1.6} {x1 - 6},96" fill="none" stroke="#6b3a24" '
               f'stroke-width="4" stroke-linecap="round" opacity=".9"/>')
-    # cables que bajan hasta la consola
-    s.add('<path d="M1705,96 C1730,240 1650,330 1690,462" fill="none" stroke="#1a130d" '
-          'stroke-width="9" stroke-linecap="round"/>')
-    s.add('<path d="M1720,96 C1760,260 1690,340 1715,462" fill="none" stroke="#3d5a4f" '
-          'stroke-width="6" stroke-linecap="round"/>')
+    if gauges:  # cables que bajan hasta la consola
+        s.add('<path d="M1705,96 C1730,240 1650,330 1690,462" fill="none" stroke="#1a130d" '
+              'stroke-width="9" stroke-linecap="round"/>')
+        s.add('<path d="M1720,96 C1760,260 1690,340 1715,462" fill="none" stroke="#3d5a4f" '
+              'stroke-width="6" stroke-linecap="round"/>')
     s.add('</g>')
 
     # zócalo con franjas de aviso

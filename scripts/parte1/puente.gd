@@ -16,7 +16,8 @@ const COLORS := [Color("e0503a"), Color("f2c33a"), Color("5fbf4a"), Color("3f8fd
 const GLYPHS := ["circulo", "estrella", "triangulo", "cuadrado", "corazon"]
 const BLUB_FELIZ := "res://assets/art/personajes/blub/blub.svg"
 const BLUB_TRISTE := "res://assets/art/personajes/blub/blub_triste.svg"
-const FIN_DEMO := "res://scenes/comun/fin_demo.tscn"
+const MAQUINAS := "res://scenes/parte1/maquinas.tscn"
+const INVERNADERO := "res://scenes/parte1/invernadero.tscn"
 const DARK := Color(0.5, 0.55, 0.75)
 const BLUB_Y := -140.0
 
@@ -49,7 +50,15 @@ func update_visuals() -> void:
 	%Mancha.visible = not _f("p1_telescopio_limpio")
 	blub.texture = load(BLUB_FELIZ if _f("p1_revelacion") else BLUB_TRISTE)
 	%Ruta.visible = _f("p1_rumbo_puesto")
-	_set_power(not _f("p1_rumbo_puesto"), false)
+	_set_power(_has_power(), false)
+	if _f("p1_rumbo_puesto") and _has_power():
+		%PantallaOnda.visible = false
+		%PantallaFeliz.visible = true
+
+
+## Hay luz hasta que se pone rumbo (apagón) y vuelve cuando arranca el motor (P1E2).
+func _has_power() -> bool:
+	return not _f("p1_rumbo_puesto") or _f("p1_motor_en_marcha")
 
 
 func _set_power(on: bool, animate: bool) -> void:
@@ -203,6 +212,8 @@ func interact(h: Hotspot) -> void:
 			await _radio()
 		"Puerta":
 			await _puerta()
+		"Trampilla":
+			await _trampilla()
 		"OjoBuey", "OjoBueyPeque":
 			await _ojo_buey(h.name == "OjoBueyPeque")
 		"Lampara":
@@ -346,7 +357,7 @@ func _show_sequence(step: float) -> void:
 
 func _consola() -> void:
 	if _f("p1_rumbo_puesto"):
-		await say("P1_PUENTE_SIN_ENERGIA")
+		await say("P1_PUENTE_RUMBO_LISTO" if _has_power() else "P1_PUENTE_SIN_ENERGIA")
 		return
 	if not _f("p1_codigo_visto"):
 		await _say_once("P1_PUENTE_CONSOLA")
@@ -485,8 +496,26 @@ func _puerta() -> void:
 	Audio.sfx("puerta", -2.0)
 	var tw := create_tween()
 	tw.tween_property(%Puerta, "scale:x", 0.15, 0.35).set_trans(Tween.TRANS_QUAD)
+	companion_follows = false
+	if companion:
+		companion.walk_to(Vector2(280, 925))
 	await player.walk_to(Vector2(160, 905))
-	Scenes.change_to(FIN_DEMO)
+	Scenes.change_to(MAQUINAS, "DesdePuente")
+
+
+func _trampilla() -> void:
+	if not _f("p1_rumbo_puesto"):
+		await player.shake_head()
+		await say("P1_PUENTE_AUN_NO_RUMBO" if _f("p1_revelacion") else "P1_PUENTE_AUN_NO")
+		return
+	Audio.sfx("puerta", -4.0)
+	companion_follows = false
+	var tw := create_tween()
+	tw.tween_property(player, "position", Vector2(1580, 990), 0.3)
+	tw.tween_property(player, "position:y", 1120.0, 0.6).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tw.parallel().tween_property(player, "modulate:a", 0.0, 0.6)
+	await tw.finished
+	Scenes.change_to(INVERNADERO, "DesdePuente")
 
 
 # -------------------------------------------------------------- juguetes
@@ -591,7 +620,9 @@ func _hint_state() -> String:
 		return "codigo"
 	if not _f("p1_rumbo_puesto"):
 		return "consola"
-	return "puerta"
+	if not _f("p1_motor_en_marcha"):
+		return "puerta"
+	return "escotilla"
 
 
 func hint(level: int) -> void:
@@ -600,7 +631,7 @@ func hint(level: int) -> void:
 	busy = true
 	var state := _hint_state()
 	var spot: String = {"trapo": "Telescopio", "limpiar": "Telescopio", "mirar": "Telescopio",
-			"codigo": "Blub", "consola": "Consola", "puerta": "Puerta"}[state]
+			"codigo": "Blub", "consola": "Consola", "puerta": "Puerta", "escotilla": "Trampilla"}[state]
 	match level:
 		1:
 			await hotspot(spot).pulse()
@@ -610,10 +641,13 @@ func hint(level: int) -> void:
 					"mirar": load("res://assets/art/parte1/telescopio.svg"),
 					"codigo": load("res://assets/art/comun/icono_blub_colores.svg"),
 					"consola": load("res://assets/art/comun/icono_blub_colores.svg"),
-					"puerta": load("res://assets/art/personajes/tuerca/cabeza.svg")}
+					"puerta": load("res://assets/art/personajes/tuerca/cabeza.svg"),
+					"escotilla": Items.icon("frutas")}
 			var keys := {"trapo": "P1_PUENTE_PISTA_TRAPO", "limpiar": "P1_PUENTE_PISTA_LIMPIAR",
 					"mirar": "P1_PUENTE_PISTA_MIRAR", "codigo": "P1_PUENTE_PISTA_CODIGO",
-					"consola": "P1_PUENTE_PISTA_CONSOLA", "puerta": "P1_PUENTE_BUSCAR_TUERCA"}
+					"consola": "P1_PUENTE_PISTA_CONSOLA", "puerta": "P1_PUENTE_BUSCAR_TUERCA",
+					"escotilla": "P1_MAQUINAS_A_INVERNADERO" if not _f("p1_frutas_cogidas")
+							else "P1_INVERNADERO_PISTA_PALANCAS"}
 			player.think(icons[state], 4.0)
 			await say(keys[state])
 		3:
@@ -626,7 +660,12 @@ func hint(level: int) -> void:
 					await _show_sequence(1.1)
 				_:
 					hotspot(spot).pulse()
-					await _blub_points(hotspot(spot).global_position.x)
+					if companion:
+						companion_follows = false
+						await companion.point(hotspot(spot).global_position.x)
+						companion_follows = true
+					else:
+						await _blub_points(hotspot(spot).global_position.x)
 	busy = false
 
 

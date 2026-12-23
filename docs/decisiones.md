@@ -29,3 +29,9 @@ Cada decisión: fecha, qué se decide y por qué. Las más recientes, abajo.
 | 2026-12-23 | Suelo con `Polygon2D` y camino en línea recta, sin `NavigationRegion2D` de momento | Las salas no tienen obstáculos en el suelo; menos complejidad |
 | 2026-12-23 | Código de colores de Blub: rojo ●, amarillo ★, azul ■ | Tres colores fáciles de nombrar, cada uno con forma y nota distintas (no depende solo del color) |
 | 2026-12-23 | Rebanada vertical P1E1 jugable de principio a fin, 60 FPS en el equipo objetivo | Verificado con `--demo` y `--print-fps` |
+| 2026-12-23 | Rebanada P1E1 validada jugando: ritmo, dificultad, tamaños y textos adecuados | Valoración del usuario; se continúa con el resto de la historia |
+| 2026-12-23 | Las voces serán **sintéticas**; se añadirán más adelante | Decisión del usuario (método por decidir; no instalar nada sin preguntar) |
+| 2026-12-23 | El puente está encima del invernadero: se comunican por una trampilla (puente) y una escalera (invernadero) | Deja la escotilla de los amarres solo para el puzle de las palancas |
+| 2026-12-23 | Tuerca sigue a Duna automáticamente desde que se une (bandera `tuerca_acompana`, lógica en `Scenario`) | Evita repetir código en cada escenario |
+| 2026-12-23 | Pilas del motor: se coge una de la estantería y Duna prueba a meterla en el siguiente hueco libre (pequeña → grande) | Sin arrastrar ni elegir hueco; el error es un «boing» y la pila vuelve sola |
+| 2026-12-23 | Las frutas de Blub se quedan en el inventario al acabar la Parte 1 | Pueden servir más adelante (dar de comer a Blub) |

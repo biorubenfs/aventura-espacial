@@ -5,6 +5,28 @@ from arte_base import *  # noqa: F401,F403
 
 
 # ------------------------------------------------------------------- robot
+def draw_tuerca_head(s):
+    """Cabeza de Tuerca en un lienzo 220x280 (cuello en (110,272))."""
+    s.add('<g transform="translate(0 40)">')
+    shape(s, ellipse(110, 222, 64, 14), s.lin([(0, "#e0b66a"), (1, BRASS_D)]), sw=3)
+    for ex in (44, 176):
+        shape(s, ellipse(ex, 150, 14, 14), s.rad([(0, "#f0c880"), (1, BRASS_D)], fx=.35, fy=.3), sw=2.5)
+        circle(s, ex, 150, 4, INK)
+    shape(s, rrect(48, 72, 124, 145, 46),
+          s.lin([(0, "#7a4628"), (.3, "#d0a066"), (.5, "#ecc88c"), (.75, "#b8824a"), (1, "#6a3a22")], 0, 0, 1, 0),
+          sw=3.5)
+    s.add(f'<ellipse cx="146" cy="186" rx="18" ry="14" fill="{s.rad([(0, RUST, .6), (1, RUST, 0)])}"/>')
+    line(s, [(56, 108), (164, 108)], INK, 2, .45)
+    for x in range(66, 160, 22):
+        rivet(s, x, 100, 3)
+    line(s, [(64, 124), (72, 120)], INK, 1.5, .4)
+    line(s, [(150, 168), (158, 172)], INK, 1.5, .4)
+    shape(s, rrect(88, 182, 44, 18, 7), "#2a1d15", sw=2.5, sketch=False)
+    for x in range(96, 128, 8):
+        line(s, [(x, 186), (x, 196)], "#9a7a4a", 2.5)
+    s.add('</g>')
+
+
 def tuerca():
     body_grad = lambda s: s.lin([(0, "#6a3a22"), (.3, "#c08a4f"), (.5, "#e0b878"), (.75, "#a8703f"),
                                  (1, "#5a301c")], 0, 0, 1, 0)
@@ -55,24 +77,7 @@ def tuerca():
 
     # cabeza: 220x280, cuello en (110,272); todo desplazado 40px hacia abajo
     s = Svg(220, 280, seed=33)
-    s.add('<g transform="translate(0 40)">')
-    shape(s, ellipse(110, 222, 64, 14), s.lin([(0, "#e0b66a"), (1, BRASS_D)]), sw=3)
-    for ex in (44, 176):
-        shape(s, ellipse(ex, 150, 14, 14), s.rad([(0, "#f0c880"), (1, BRASS_D)], fx=.35, fy=.3), sw=2.5)
-        circle(s, ex, 150, 4, INK)
-    shape(s, rrect(48, 72, 124, 145, 46),
-          s.lin([(0, "#7a4628"), (.3, "#d0a066"), (.5, "#ecc88c"), (.75, "#b8824a"), (1, "#6a3a22")], 0, 0, 1, 0),
-          sw=3.5)
-    s.add(f'<ellipse cx="146" cy="186" rx="18" ry="14" fill="{rst(s)}"/>')
-    line(s, [(56, 108), (164, 108)], INK, 2, .45)
-    for x in range(66, 160, 22):
-        rivet(s, x, 100, 3)
-    line(s, [(64, 124), (72, 120)], INK, 1.5, .4)
-    line(s, [(150, 168), (158, 172)], INK, 1.5, .4)
-    shape(s, rrect(88, 182, 44, 18, 7), "#2a1d15", sw=2.5, sketch=False)
-    for x in range(96, 128, 8):
-        line(s, [(x, 186), (x, 196)], "#9a7a4a", 2.5)
-    s.add('</g>')
+    draw_tuerca_head(s)
     s.save("cabeza")
 
     # ojos (120x64, centrados) y pupilas
@@ -332,3 +337,16 @@ def portraits():
     s.add('</g></g>')
     portrait_ring(s, size)
     s.save("retrato_blub")
+    s = Svg(size, size, seed=62)
+    cp = portrait_frame(s, size)
+    s.add(f'<g clip-path="{cp}"><g transform="translate(-19 -76) scale(.85)">')
+    draw_tuerca_head(s)
+    s.add('<g transform="translate(50 148)">')
+    for cx in (32, 88):
+        circle(s, cx, 32, 29, s.lin([(0, "#e0b66a"), (1, BRASS_D)]), INK, 2.5)
+        circle(s, cx, 32, 23, "#f7f0dd", INK, 2.5)
+        circle(s, cx + 3, 33, 10, "#1d1410")
+        circle(s, cx + 7, 29, 3.5, "#ffffff")
+    s.add('</g></g></g>')
+    portrait_ring(s, size)
+    s.save("retrato_tuerca")

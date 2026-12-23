@@ -15,9 +15,16 @@ extends Node2D
 @export var ambient: Array[String] = ["hum"]
 
 const CURSOR := preload("res://assets/art/comun/cursor.svg")
+const COMPANION_SCENE := "res://scenes/comun/tuerca.tscn"
+## Bandera que indica que Tuerca acompaña a Duna (desde P1E2).
+const COMPANION_FLAG := "tuerca_acompana"
 const CURSOR_ACTIVE := preload("res://assets/art/comun/cursor_activo.svg")
 
 var player: Character
+## Tuerca, si está en la escena o acompaña a Duna. null si no.
+var companion: Character
+## Si es false, Tuerca no sigue a Duna (el escenario lo está dirigiendo).
+var companion_follows := true
 var inventory: InventoryBar
 var busy := false
 var demo := false
@@ -27,12 +34,14 @@ var _hovered: Hotspot
 
 
 func _ready() -> void:
+	_parse_cmdline()
 	player = %Duna
 	var area := %WalkArea as Polygon2D
 	_walk = area.global_transform * area.polygon
 	area.visible = false
 	GameState.scenario = scene_file_path
 	_place_player(Scenes.entry)
+	_setup_companion()
 	inventory = InventoryBar.new()
 	inventory.item_pressed.connect(_on_item_pressed)
 	add_child(inventory)
@@ -41,7 +50,6 @@ func _ready() -> void:
 		Audio.ambient(a, -16.0)
 	Hints.provider = hint
 	Hints.reset()
-	_parse_cmdline()
 	update_visuals()
 	GameState.save_game()
 	await get_tree().process_frame
@@ -66,6 +74,53 @@ func _place_player(entry_name: String) -> void:
 	if m:
 		player.position = m.position
 		player.set_facing(1 if m.scale.x >= 0.0 else -1)
+
+
+func _setup_companion() -> void:
+	companion = get_node_or_null("%Tuerca") as Character
+	if companion == null and GameState.has_flag(COMPANION_FLAG):
+		companion = (load(COMPANION_SCENE) as PackedScene).instantiate() as Character
+		companion.name = "Tuerca"
+		player.add_sibling(companion)
+		companion.position = clamp_to_walk(player.position + Vector2(-player.facing * 170.0, -12.0))
+		companion.set_facing(player.facing)
+	if companion and companion.get_node_or_null("Toque") == null:
+		var h := Hotspot.new()
+		h.name = "Toque"
+		h.highlight = NodePath("../Rig")
+		h.pick_priority = 3
+		h.instant = true
+		var cs := CollisionShape2D.new()
+		var rect := RectangleShape2D.new()
+		rect.size = Vector2(230, 520)
+		cs.shape = rect
+		cs.position = Vector2(0, -260)
+		h.add_child(cs)
+		companion.add_child(h)
+
+
+## Punto junto a Duna donde se coloca Tuerca.
+func companion_spot() -> Vector2:
+	return clamp_to_walk(player.position + Vector2(-player.facing * 170.0, -12.0))
+
+
+func _update_companion() -> void:
+	if companion == null or not companion_follows or companion.walking:
+		return
+	if not GameState.has_flag(COMPANION_FLAG):
+		return
+	var target := companion_spot()
+	var d := companion.position.distance_to(target)
+	if d > 160.0 and (not player.walking or d > 420.0):
+		await companion.walk_to(target)
+		if companion_follows:
+			companion.face_towards(player.position.x)
+
+
+## Tuerca reacciona cuando lo tocan (cada escenario puede cambiarlo).
+func touch_companion() -> void:
+	Audio.sfx("beep%d" % (randi() % 5 + 1), -6.0)
+	companion.hop(30.0)
 
 
 # --------------------------------------------------- para cada escenario
@@ -151,6 +206,7 @@ func _walk_center() -> Vector2:
 # -------------------------------------------------------------- entrada
 func _process(_delta: float) -> void:
 	Hints.paused = busy or Dialogue.active or Scenes.changing or demo
+	_update_companion()
 	var h: Hotspot = null if (busy or Dialogue.active) else hotspot_at(get_global_mouse_position())
 	if h != _hovered:
 		if _hovered:
@@ -175,6 +231,10 @@ func _on_click(pos: Vector2) -> void:
 	if Dialogue.active or Scenes.changing:
 		return
 	var h := hotspot_at(pos)
+	if h and h.name == "Toque" and companion and h.get_parent() == companion:
+		if not busy:
+			touch_companion()
+		return
 	if h and h.instant:
 		interact(h)
 		return
@@ -224,12 +284,17 @@ func _ripple(pos: Vector2) -> void:
 # ------------------------------------------------------- demo y capturas
 ## Argumentos tras `--` (ver docs/flujo-de-trabajo.md):
 ##   --demo=paso1,paso2   pasos = nombres de Hotspot o pasos propios (demo_step)
-##   --shot=/ruta.png --shot-delay=3    captura y sale
+##   --shot=/ruta.png --shot-delay=3    captura y sale (lo hace el autoload Scenes)
 ##   --hints-fast         pistas 10 veces más rápidas (para probarlas)
+##   --flags=a,b          activa banderas antes de empezar (probar un escenario a mitad)
+##   --items=a,b          mete objetos en el inventario
 var _demo_steps := PackedStringArray()
 
 
 func _parse_cmdline() -> void:
+	if Engine.has_meta(&"args_usados"):
+		return  # solo se aplican en el primer escenario que se carga
+	Engine.set_meta(&"args_usados", true)
 	var args := {}
 	for a in OS.get_cmdline_user_args():
 		var kv := a.trim_prefix("--").split("=", true, 1)
@@ -239,14 +304,17 @@ func _parse_cmdline() -> void:
 		_demo_steps = args["demo"].split(",", false)
 		GameState.save_enabled = false
 		Dialogue.speed = 8.0
+	for f in String(args.get("flags", "")).split(",", false):
+		GameState.set_flag(f)
+	for it in String(args.get("items", "")).split(",", false):
+		GameState.add_item(it)
 	if args.has("hints-fast"):
 		Hints.time_scale = 10.0
-	if args.has("shot"):
-		_take_shot(args["shot"], float(args.get("shot-delay", "2")))
 
 
 func _run_demo() -> void:
 	for step in _demo_steps:
+		print("DEMO paso: ", step)
 		if await demo_step(step):
 			continue
 		var h := hotspot(step)
@@ -258,9 +326,3 @@ func _run_demo() -> void:
 	print("DEMO_OK flags=%s inventario=%s" % [GameState.flags, GameState.inventory])
 	demo = false
 
-
-func _take_shot(path: String, delay: float) -> void:
-	await get_tree().create_timer(delay).timeout
-	await RenderingServer.frame_post_draw
-	get_viewport().get_texture().get_image().save_png(path)
-	get_tree().quit()

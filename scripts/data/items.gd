@@ -4,6 +4,10 @@ class_name Items
 
 const DATA := {
 	"trapo": {"icon": "res://assets/art/parte1/trapo.svg", "desc": "OBJETO_TRAPO"},
+	"aceitera": {"icon": "res://assets/art/parte1/aceitera.svg", "desc": "OBJETO_ACEITERA"},
+	"llave": {"icon": "res://assets/art/parte1/llave_inglesa.svg", "desc": "OBJETO_LLAVE"},
+	"regadera": {"icon": "res://assets/art/parte1/regadera.svg", "desc": "OBJETO_REGADERA"},
+	"frutas": {"icon": "res://assets/art/parte1/frutas.svg", "desc": "OBJETO_FRUTAS"},
 }
 
 

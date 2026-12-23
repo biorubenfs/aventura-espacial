@@ -191,7 +191,74 @@ def main():
         song = mix_at(song, tick, i * beat / 2, .12 if i % 2 else .25)
     save("radio", song[: int(len(melody) * beat * SR)], .6)
 
+    parte1_sonidos()
     print("Sonidos generados en", os.path.normpath(OUT))
+
+
+def parte1_sonidos():
+    """Sala de máquinas, invernadero y despegue (P1E2, P1E3)."""
+    # ronroneo del gato mecánico: zumbido grave que sube y baja
+    purr = synth(1.6, lambda t: 38 + 4 * math.sin(TAU * 2.2 * t), lambda t: (.55 + .45 * math.sin(TAU * 2.2 * t)) *
+                 min(1, t / .1) * min(1, (1.6 - t) / .3), [(h, 1 / h) for h in range(1, 9)])
+    save("ronroneo", purr, .5)
+    # eructo de la caldera
+    burp = synth(.7, lambda t: 70 + 30 * math.sin(TAU * 7 * t) - 25 * t, adsr(.7, .03, .25),
+                 [(h, 1 / h ** .8) for h in range(1, 10)], vib=.08, vibf=17)
+    save("eructo", burp, .6)
+    # silbato de vapor
+    wh = synth(1.0, lambda t: 1400 + 60 * min(1, t * 4), adsr(1.0, .08, .3), ((1, 1), (2, .2)), vib=.01, vibf=7)
+    air = lowpass(noise(1.0), .35)
+    save("silbato", [w * .6 + a * .35 * min(1, i / SR / .08) * min(1, (1.0 - i / SR) / .3) for i, (w, a) in
+                     enumerate(zip(wh, air))], .5)
+    # chorrito de aceite: gluglú
+    oil = [0.0] * int(.9 * SR)
+    for i in range(6):
+        oil = mix_at(oil, synth(.09, lambda t, b=300 + i * 40: b + 900 * t, expdec(25)), .05 + i * .13, .8)
+    save("chorro", oil, .45)
+    # motor que arranca: traqueteo que acelera y se asienta en un zumbido
+    eng = [0.0] * int(3.2 * SR)
+    t0, k = 0.0, 0
+    while t0 < 3.0:
+        gap = max(.07, .4 * math.exp(-1.1 * t0))
+        eng = mix_at(eng, synth(.12, 70 + k % 3 * 15, expdec(30), ((1, 1), (2.3, .6), (4.1, .3))), t0, .7)
+        t0 += gap
+        k += 1
+    eng = mix_at(eng, synth(1.8, lambda t: 50 + 10 * t, lambda t: min(1, t / .8), ((1, .6), (2, .4), (3, .2))), 1.4, .6)
+    save("motor_arranque", eng, .6)
+    # bucle del motor en marcha (3 s)
+    loop = synth(3.0, 62, lambda t: 1 + .1 * math.sin(TAU * 4 * t), ((1, .5), (2, .45), (3, .25), (5, .1)))
+    for i in range(24):
+        loop = mix_at(loop, [x * math.exp(-50 * j / SR) for j, x in enumerate(lowpass(noise(.06), .3))], i * .125, .25)
+    save("motor", seamless(loop[: int(3.0 * SR)] + loop[: int(.3 * SR)], .3), .45)
+    # agua de la regadera
+    water = lowpass(noise(1.4), lambda t: .25 + .1 * math.sin(TAU * 9 * t))
+    save("regar", [x * min(1, i / SR / .1) * min(1, (1.4 - i / SR) / .3) for i, x in enumerate(water)], .45)
+    # planta que crece: glissando que sube con brillos
+    grow = synth(1.4, lambda t: 220 * 2 ** (t * 1.8), adsr(1.4, .05, .3), ((1, 1), (2, .3)), vib=.02, vibf=8)
+    grow = mix_at(grow, synth(.8, 1760, expdec(5)), 1.0, .4)
+    save("crecer", grow, .5)
+    # flores cantoras: campanitas (do, mi, sol, la, do)
+    for i, f in enumerate([523, 659, 784, 880, 1047], 1):
+        save(f"flor{i}", synth(.9, f, expdec(4.5), ((1, 1), (2.76, .3), (5.4, .1))), .5)
+    # salpicón
+    splash = [x * math.exp(-7 * i / SR) for i, x in enumerate(lowpass(noise(.7), .5))]
+    splash = mix_at(splash, synth(.15, lambda t: 600 + 1500 * t, expdec(20)), .02, .5)
+    save("salpicar", splash, .5)
+    # palanca: chasquido + golpe
+    lever = synth(.25, lambda t: 160 - 60 * t, expdec(14), ((1, 1), (2.4, .5), (3.9, .3)))
+    lever = mix_at([x * math.exp(-80 * i / SR) for i, x in enumerate(noise(.05))], lever, .03, 1)
+    save("palanca", lever, .6)
+    # despegue: rugido que crece
+    roar = lowpass(noise(4.0), lambda t: .05 + .12 * t / 4)
+    roar = [x * min(1, i / SR / 1.5) * min(1, (4.0 - i / SR) / .6) for i, x in enumerate(roar)]
+    roar = mix_at(roar, synth(4.0, lambda t: 45 + 30 * t, lambda t: min(1, t / 2) * min(1, (4 - t) / .6),
+                              ((1, 1), (2, .4))), 0, .5)
+    save("despegue", roar, .6)
+    # estrella que se enciende en el mapa
+    star = [0.0] * int(1.8 * SR)
+    for i, f in enumerate([1047, 1319, 1568, 2093]):
+        star = mix_at(star, synth(1.2, f, expdec(3), ((1, 1), (3, .15))), i * .09, .6)
+    save("estrella", star, .45)
 
 
 if __name__ == "__main__":

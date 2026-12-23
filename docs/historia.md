@@ -188,7 +188,8 @@ o Tuerca reaccionan con una pista de qué falta.
      cuenta despacio señalando cada palanca. · Recompensa: escena de despegue: cuenta atrás,
      Blub en su tarro en la cabina, la nave sale de la estación y se enciende la primera estrella
      del mapa. **Fin de la Parte 1.**
-- **Salidas**: escotilla al puente (P1E1); pasillo a la sala de máquinas (P1E2).
+- **Salidas**: escalera al puente (P1E1; arriba sale por una trampilla del suelo del puente); pasillo
+  a la sala de máquinas (P1E2).
 - **Frases**:
   - `P1_INVERNADERO_PLANTA_MUSTIA` — Duna: «Pobre planta. Tiene sed y está a oscuras.»
   - `P1_INVERNADERO_REGAR` — Duna: «Un poco de agua…»

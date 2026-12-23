@@ -66,6 +66,11 @@ docs/
 - **Profundidad**: personajes y objetos de suelo dentro de un nodo con `y_sort_enabled`.
 - **`InventoryBar`**: arriba a la izquierda, solo huecos ocupados; `fly_in()` hace volar el objeto.
 - **Primeros planos** (consola, vista del telescopio): `CanvasLayer` que crea el propio escenario.
+- **Compañero** (Tuerca): si la escena tiene un `%Tuerca` se usa ese; si no y está activa la bandera
+  `tuerca_acompana`, `Scenario` lo crea junto a Duna. Le sigue mientras `companion_follows` sea true
+  (los escenarios lo ponen a false cuando lo dirigen) y al tocarlo llama a `touch_companion()`.
+- **Escenas nuevas**: la primera versión se genera con `tools/escenas/<escenario>.py` (ayudas en
+  `tools/tscn.py`); después se retocan en el editor y ya no se regeneran.
 
 ## Lógica de un escenario
 
@@ -137,5 +142,8 @@ El prototipo actual usa unos 200 MB de RAM y va a 60 FPS.
   nombres de `Hotspot` o pasos propios del escenario, como `consola:0-1-3`), `--hints-fast` para
   ver las pistas diez veces antes y `--shot=<png> --shot-delay=<s>` para capturas.
   Ver `docs/flujo-de-trabajo.md`.
+- **Cuidado con `await tw.finished`**: si entre crear el tween y esperarlo hay otro `await` (una
+  frase, por ejemplo), el tween puede haber terminado ya y la espera no vuelve nunca. Usar
+  `if tw.is_running(): await tw.finished`.
 - Las pruebas se ejecutan sin autoloads: instancian los scripts directamente
   (`load("res://scripts/autoload/game_state.gd").new()`).

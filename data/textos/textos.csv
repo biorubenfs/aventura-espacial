@@ -40,3 +40,80 @@ P1_PUENTE_PISTA_MIRAR,¿Y si miro por el telescopio?
 P1_PUENTE_PISTA_CODIGO,Blub quiere enseñarme algo con sus colores.
 P1_PUENTE_PISTA_CONSOLA,Tengo que pulsar los colores de Blub en la consola.
 P1_PUENTE_AUN_NO_RUMBO,Primero tengo que poner rumbo a la casa de Blub.
+OBJETO_ACEITERA,Una aceitera. El aceite ayuda a las máquinas a moverse.
+OBJETO_LLAVE,Una llave inglesa para apretar tuercas.
+P1_MAQUINAS_OSCURO,¡Qué oscuro está esto!
+P1_MAQUINAS_HOLA_TUERCA,¡Tuerca! ¿Estás bien?
+P1_MAQUINAS_TUERCA_OXIDADO,Bip… brazo… no… ñiiic.
+P1_MAQUINAS_TUERCA_NO_PUEDE,Ñiiic… no… puedo… moverme.
+P1_MAQUINAS_ACEITERA,¡Una aceitera! Esto le vendrá bien a Tuerca.
+P1_MAQUINAS_ACEITE,Un poco de aceite y estarás como nuevo.
+P1_MAQUINAS_TUERCA_GRACIAS,"¡Bip, bip! ¡Gracias, Duna!"
+P1_MAQUINAS_PLAN,Vamos a llevar a Blub a su casa. ¿Me ayudas?
+P1_MAQUINAS_TUERCA_SI,¡Sí! ¡Tuerca ayuda!
+P1_MAQUINAS_NO_SIN_TUERCA,No puedo dejar a Tuerca así. ¡Tengo que ayudarle!
+P1_MAQUINAS_CAJA_ATASCADA,La caja está atascada. ¡No puedo abrirla!
+P1_MAQUINAS_CAJA_TUERCA,"Tuerca, ¿me ayudas a abrir esta caja?"
+P1_MAQUINAS_TUERCA_FUERZA,¡Tuerca es muy fuerte! ¡Aúpa!
+P1_MAQUINAS_LLAVE,¡La llave inglesa!
+P1_MAQUINAS_VAPOR,Esta tubería pierde vapor. Hay que apretarla.
+P1_MAQUINAS_ARREGLADA,¡Ya no sale vapor!
+P1_MAQUINAS_TUERCA_APLAUDE,"¡Bip, bip! ¡Muy bien, Duna!"
+P1_MAQUINAS_MOTOR_VAPOR,"¡Uf, cuánto vapor! No puedo acercarme al motor."
+P1_MAQUINAS_MOTOR_PILAS,Al motor le faltan las pilas.
+P1_MAQUINAS_PILAS,Las pilas van de la más pequeña a la más grande.
+P1_MAQUINAS_NO_ENCAJA,¡Boing! Esta no va aquí.
+P1_MAQUINAS_MOTOR,"¡El motor funciona! ¡Bravo, Tuerca!"
+P1_MAQUINAS_COMIDA,Bip. Blub… necesita… comida para el viaje.
+P1_MAQUINAS_A_INVERNADERO,¡Vamos al invernadero a buscar comida para Blub!
+P1_MAQUINAS_CALDERA,"¡Ja, ja! ¡La caldera ha eructado!"
+P1_MAQUINAS_GATO,¡Un gato de hojalata! ¡Cómo ronronea!
+P1_MAQUINAS_BOTONES,¡Qué ruidos tan graciosos!
+P1_MAQUINAS_PISTA_ACEITE,Tuerca necesita aceite. ¿Dónde habrá?
+P1_MAQUINAS_PISTA_ACEITAR,"¡Ya tengo la aceitera! Ahora, a por Tuerca."
+P1_MAQUINAS_PISTA_CAJA,Necesito la llave inglesa. ¿Estará en la caja?
+P1_MAQUINAS_PISTA_TUBERIA,Con la llave inglesa puedo apretar la tubería.
+P1_MAQUINAS_PISTA_CONTAR,Pequeña… mediana… ¡grande!
+OBJETO_REGADERA,Una regadera llena de agua.
+OBJETO_FRUTAS,Tres frutas para Blub. ¡Son su comida favorita!
+P1_INVERNADERO_HOLA,"¡Hola, plantitas!"
+P1_INVERNADERO_PLANTA_MUSTIA,Pobre planta. Tiene sed y está a oscuras.
+P1_INVERNADERO_TUERCA_PLANTA,Bip. Es la planta de las frutas de Blub.
+P1_INVERNADERO_REGADERA,¡Una regadera!
+P1_INVERNADERO_REGAR,Un poco de agua…
+P1_INVERNADERO_FALTA_LUZ,Ya tiene agua. Ahora le falta luz.
+P1_INVERNADERO_LUZ,…y un poco de luz.
+P1_INVERNADERO_LUZ_SOLA,¡Qué luz tan bonita! Pero la planta sigue teniendo sed.
+P1_INVERNADERO_CRECIO,¡Ha crecido! ¡Y tiene frutas!
+P1_INVERNADERO_FRUTAS,¡Tres frutas para Blub! ¡Su comida favorita!
+P1_INVERNADERO_A_PALANCAS,¡Bip! Ya está todo. ¡A soltar amarras!
+P1_INVERNADERO_PLANTA_FELIZ,"Gracias, planta. ¡Qué bonita estás!"
+P1_INVERNADERO_SIN_ENERGIA,El botón no funciona. No hay energía.
+P1_INVERNADERO_VENTANA,La persiana está cerrada. No entra nada de luz.
+P1_INVERNADERO_VENTANA_ABIERTA,¡Qué estrella tan brillante! Da mucha luz.
+P1_INVERNADERO_ESCOTILLA,La escotilla de los amarres. La nave está atada a la estación.
+P1_INVERNADERO_FALTA_ALGO,Bip… falta algo.
+P1_INVERNADERO_NO_SE_MUEVE,La palanca no se mueve. Falta algo.
+P1_INVERNADERO_FALTA_RUMBO,Primero hay que poner rumbo en el puente.
+P1_INVERNADERO_FALTA_MOTOR,Primero hay que arreglar el motor.
+P1_INVERNADERO_FALTA_COMIDA,Primero hay que buscar comida para Blub.
+P1_INVERNADERO_UNO,¡Uno!
+P1_INVERNADERO_DOS,¡Dos!
+P1_INVERNADERO_TRES,¡Y tres!
+P1_INVERNADERO_OTRA_VEZ,¡Ups! Todas arriba. Empezamos otra vez: ¡uno!
+P1_INVERNADERO_DESPEGUE,"¡Agárrate, Blub! ¡Nos vamos a casa!"
+P1_INVERNADERO_TUERCA_MOJADO,"¡Bip! ¡Tuerca mojado! ¡Ja, ja!"
+P1_INVERNADERO_AGUJEROS,Esta regadera está llena de agujeros.
+P1_INVERNADERO_PISTA_AGUA,La planta tiene sed. ¿Con qué la riego?
+P1_INVERNADERO_PISTA_LUZ,La planta necesita luz. ¿Cómo se abre la persiana?
+P1_INVERNADERO_PISTA_FRUTAS,¡Qué frutas tan bonitas! Voy a cogerlas.
+P1_INVERNADERO_PISTA_PALANCAS,"Hay que bajar las palancas: uno, dos y tres."
+P1_INVERNADERO_PISTA_TUERCA_AGUA,Agua… agua…
+P1_INVERNADERO_PISTA_TUERCA_LUZ,Luz… luz…
+P1_INVERNADERO_PISTA_TUERCA_CONTAR,Uno… dos… ¡tres!
+P1_PUENTE_RUMBO_LISTO,El rumbo ya está puesto. ¡Rumbo a casa de Blub!
+P1_PUENTE_TRAMPILLA_INVERNADERO,Esta trampilla baja al invernadero.
+P1_DESPEGUE_CUENTA,Tres… dos… uno… ¡Despegue!
+P1_DESPEGUE_ADIOS,"¡Adiós, estación! ¡Allá vamos, Blub!"
+P1_DESPEGUE_ESTRELLA,¡Mira! ¡Se ha encendido la primera estrella del mapa!
+P1_DESPEGUE_FIN,¡Primera parte terminada!

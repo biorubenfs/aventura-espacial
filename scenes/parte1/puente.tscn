@@ -1,4 +1,4 @@
-[gd_scene load_steps=48 format=3]
+[gd_scene load_steps=50 format=3]
 
 [ext_resource type="Script" path="res://scripts/parte1/puente.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/comun/duna.tscn" id="2"]
@@ -34,6 +34,7 @@
 [ext_resource type="Texture2D" path="res://assets/art/comun/primer_plano_izq.svg" id="32"]
 [ext_resource type="Texture2D" path="res://assets/art/comun/primer_plano_der.svg" id="33"]
 [ext_resource type="Texture2D" path="res://assets/art/comun/vineta.svg" id="34"]
+[ext_resource type="Texture2D" path="res://assets/art/parte1/trampilla.svg" id="35"]
 
 [sub_resource type="FastNoiseLite" id="noise"]
 noise_type = 1
@@ -79,6 +80,9 @@ size = Vector2(190, 290)
 
 [sub_resource type="RectangleShape2D" id="s8"]
 size = Vector2(170, 140)
+
+[sub_resource type="RectangleShape2D" id="strampilla"]
+size = Vector2(250, 90)
 
 [node name="Puente" type="Node2D"]
 script = ExtResource("1")
@@ -200,6 +204,11 @@ texture = ExtResource("21")
 [node name="Boton4" type="Sprite2D" parent="Consola/Botones"]
 position = Vector2(1770, 598)
 texture = ExtResource("21")
+
+[node name="Trampilla" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(1580, 978)
+texture = ExtResource("35")
 
 [node name="Profundidad" type="Node2D" parent="."]
 y_sort_enabled = true
@@ -448,3 +457,21 @@ instant = true
 
 [node name="Forma" type="CollisionShape2D" parent="Puntos/Lampara"]
 shape = SubResource("s8")
+
+[node name="DesdeInvernadero" type="Marker2D" parent="Entradas"]
+position = Vector2(1560, 950)
+scale = Vector2(-1, 1)
+
+[node name="Trampilla" type="Area2D" parent="Puntos"]
+position = Vector2(1580, 978)
+script = ExtResource("3")
+highlight = NodePath("../../Trampilla")
+stand = NodePath("Espera")
+facing = -1
+pick_priority = 1
+
+[node name="Forma" type="CollisionShape2D" parent="Puntos/Trampilla"]
+shape = SubResource("strampilla")
+
+[node name="Espera" type="Marker2D" parent="Puntos/Trampilla"]
+position = Vector2(-10, -18)

@@ -28,12 +28,6 @@ func _ready() -> void:
 	var tw := create_tween().set_loops()
 	tw.tween_property(play, "scale", Vector2(1.06, 1.06), 0.8).set_trans(Tween.TRANS_SINE)
 	tw.tween_property(play, "scale", Vector2.ONE, 0.8).set_trans(Tween.TRANS_SINE)
-	for a in OS.get_cmdline_user_args():
-		if a.begins_with("--shot="):
-			await get_tree().create_timer(1.5).timeout
-			await RenderingServer.frame_post_draw
-			get_viewport().get_texture().get_image().save_png(a.trim_prefix("--shot="))
-			get_tree().quit()
 
 
 func _process(delta: float) -> void:

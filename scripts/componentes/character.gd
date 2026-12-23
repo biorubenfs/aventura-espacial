@@ -4,7 +4,8 @@ extends Node2D
 ##
 ## Nodos que espera la escena (con nombre único, %): Rig, Torso, Head, Eyes, Pupils,
 ## LegFront, LegBack, ArmFront, ArmBack. Opcionales: Mouth (bocas), Hand (objeto en la
-## mano), Curls (sus hijos se balancean al andar).
+## mano), Curls (sus hijos se balancean al andar), Chest (luz que parpadea al hablar, para
+## personajes sin boca como Tuerca).
 ## Mira a la derecha por defecto; set_facing(-1) lo voltea.
 
 ## Identificador de quien habla en Dialogue (mueve la boca cuando dice algo).
@@ -33,6 +34,7 @@ var walking := false
 @onready var mouth: Sprite2D = get_node_or_null("%Mouth")
 @onready var hand: Sprite2D = get_node_or_null("%Hand")
 @onready var curls: Node2D = get_node_or_null("%Curls")
+@onready var chest: CanvasItem = get_node_or_null("%Chest")
 
 var _torso_y := 0.0
 var _move_tween: Tween
@@ -47,10 +49,14 @@ var _last_step := 1.0
 var _talking := false
 var _mouth_in := 0.0
 var _bubble: Node2D
+var _sitting := false
+var _chest_alpha := 1.0
 
 
 func _ready() -> void:
 	_torso_y = torso.position.y
+	if chest:
+		_chest_alpha = chest.modulate.a
 	Dialogue.line_started.connect(func(sp: String, _k: String): if sp == speaker_id: _talking = true)
 	Dialogue.line_finished.connect(func(sp: String, _k: String): if sp == speaker_id: _set_talking_off())
 	_update_scale()
@@ -75,8 +81,9 @@ func _process(delta: float) -> void:
 			_last_step = signf(sw)
 			Audio.sfx("step", -12.0, 0.15)
 	else:
-		leg_front.rotation = lerpf(leg_front.rotation, 0.0, k)
-		leg_back.rotation = lerpf(leg_back.rotation, 0.0, k)
+		var leg := -1.5 if _sitting else 0.0
+		leg_front.rotation = lerpf(leg_front.rotation, leg, k)
+		leg_back.rotation = lerpf(leg_back.rotation, leg, k)
 		if not _dancing:
 			torso.position.y = lerpf(torso.position.y, _torso_y + sin(_t * 2.2) * 1.8, k)
 		if not _arms_busy:
@@ -103,6 +110,11 @@ func _update_scale() -> void:
 
 
 func _update_mouth(delta: float) -> void:
+	if chest:
+		var a := _chest_alpha * (0.45 + 0.55 * absf(sin(_t * 14.0))) if _talking else _chest_alpha
+		chest.modulate.a = lerpf(chest.modulate.a, a, 0.5)
+	if mouth == null and _talking and not _head_busy:
+		head.rotation = sin(_t * 9.0) * 0.05
 	if mouth == null or mouth_textures.size() < 3:
 		return
 	if _talking:
@@ -144,6 +156,18 @@ func walk_to(target: Vector2) -> void:
 	_move_tween.tween_property(self, "position", target, dist / speed)
 	await _move_tween.finished
 	walking = false
+
+
+## Sentado en el suelo (piernas hacia delante).
+func sit(on: bool, animate := true) -> void:
+	_sitting = on
+	var y := 118.0 if on else 0.0
+	if animate:
+		create_tween().tween_property(rig, "position:y", y, 0.4).set_trans(Tween.TRANS_QUAD)
+	else:
+		rig.position.y = y
+		leg_front.rotation = -1.5 if on else 0.0
+		leg_back.rotation = leg_front.rotation
 
 
 func stop() -> void:
@@ -191,6 +215,18 @@ func rub(times := 3) -> void:
 		tw.tween_property(arm_front, "rotation", -1.35, 0.12).set_trans(Tween.TRANS_SINE)
 		tw.tween_property(arm_front, "rotation", -1.95, 0.12).set_trans(Tween.TRANS_SINE)
 	await tw.finished
+
+
+## Señala hacia una x del mundo.
+func point(x: float, seconds := 0.9) -> void:
+	face_towards(x)
+	await reach("medio", seconds)
+	await lower_arms()
+
+
+## Mira hacia una x del mundo sin girarse (pupilas).
+func glance(x: float) -> void:
+	_look = Vector2(clampf((x - global_position.x) * float(facing) * 0.02, -6.0, 6.0), 1.0)
 
 
 func shake_head() -> void:

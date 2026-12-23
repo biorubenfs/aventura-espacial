@@ -24,6 +24,11 @@ Notas:
 - Las capturas y la demo abren una ventana real (no hay modo sin gráficos para renderizar).
   Se cierran solas al terminar `--shot`; **sin `--shot` no se cierran** (usar `timeout`).
 - Redirigir la salida a un archivo: por una tubería Godot no la vuelca hasta salir.
+- Probar un escenario a mitad de la historia: `--flags=p1_rumbo_puesto,tuerca_acompana` y
+  `--items=llave`. Los argumentos solo se aplican en el primer escenario que se carga; la captura
+  (`--shot`) la hace el autoload `Scenes`, así que funciona aunque la demo cambie de escenario.
+- La demo imprime `DEMO paso: <paso>` antes de cada paso: si no llega a `DEMO_OK`, el último paso
+  impreso es el que se ha quedado bloqueado.
 - Ejemplo, P1E1 completo:
   `./jugar.sh res://scenes/parte1/puente.tscn -- --demo=Perchero,Telescopio,Blub,consola:0-1-3 --shot=/tmp/x.png --shot-delay=50`
 - Guardar capturas y temporales en el directorio temporal de la sesión, no en el proyecto.

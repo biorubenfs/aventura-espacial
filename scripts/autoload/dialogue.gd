@@ -13,6 +13,7 @@ signal line_finished(speaker: String, key: String)
 const PORTRAITS := {
 	"DUNA": "res://assets/art/personajes/retratos/retrato_duna.svg",
 	"BLUB": "res://assets/art/personajes/retratos/retrato_blub.svg",
+	"TUERCA": "res://assets/art/personajes/retratos/retrato_tuerca.svg",
 }
 const INK := Color("2b1d15")
 

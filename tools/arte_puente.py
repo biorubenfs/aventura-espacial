@@ -17,7 +17,8 @@ GLYPHS = ("circulo", "estrella", "triangulo", "cuadrado", "corazon")
 
 
 # --------------------------------------------------------------------- objetos
-def puerta():
+def puerta(name="puerta_maquinas", icon="engranaje"):
+    """Puerta entre salas. icon: engranaje (máquinas), estrella (puente), hoja (invernadero)."""
     s = Svg(210, 390, seed=70)
     shape(s, rrect(6, 6, 198, 378, 40), s.lin([(0, "#3a3226"), (1, "#1f1912")]), sw=3.5)
     shape(s, rrect(20, 22, 170, 350, 32), s.lin([(0, "#6f7a5c"), (.6, "#55603f"), (1, "#3c4532")]), sw=3)
@@ -34,17 +35,24 @@ def puerta():
     s.add(f'<path d="{donut_d(cx, cy, 40, 30)}" fill="{s.lin([(0, "#d9604a"), (1, "#7a2a1a")])}" '
           f'fill-rule="evenodd" stroke="{INK}" stroke-width="3"/>')
     circle(s, cx, cy, 9, BRASS, INK, 2)
-    # placa con un engranaje: sala de máquinas
+    # placa con el dibujo de la sala a la que lleva
     shape(s, rrect(62, 300, 86, 50, 8), CREAM, sw=2.5)
     gx, gy = 105, 325
-    teeth = []
-    for i in range(16):
-        a = math.radians(i * 22.5)
-        r = 20 if i % 2 == 0 else 14
-        teeth.append((gx + r * math.cos(a), gy + r * math.sin(a)))
-    s.add(f'<path d="{poly_d(teeth)}" fill="#5e3420" stroke="{INK}" stroke-width="1.5"/>')
-    circle(s, gx, gy, 6, CREAM, INK, 1.5)
-    s.save("puerta_maquinas")
+    if icon == "engranaje":
+        teeth = []
+        for i in range(16):
+            a = math.radians(i * 22.5)
+            r = 20 if i % 2 == 0 else 14
+            teeth.append((gx + r * math.cos(a), gy + r * math.sin(a)))
+        s.add(f'<path d="{poly_d(teeth)}" fill="#5e3420" stroke="{INK}" stroke-width="1.5"/>')
+        circle(s, gx, gy, 6, CREAM, INK, 1.5)
+    elif icon == "estrella":
+        s.add(f'<path d="{poly_d(star4(gx, gy, 21, .3))}" fill="#d9a43a" stroke="{INK}" stroke-width="1.5"/>')
+    else:
+        s.add(f'<path d="M{gx - 18},{gy + 14} C{gx - 20},{gy - 10} {gx + 4},{gy - 20} {gx + 20},{gy - 18} '
+              f'C{gx + 20},{gy + 2} {gx + 2},{gy + 16} {gx - 18},{gy + 14}Z" fill="#6f9f45" stroke="{INK}" stroke-width="1.5"/>')
+        line(s, [(gx - 18, gy + 14), (gx + 8, gy - 6)], INK, 1.5)
+    s.save(name)
 
 
 def estante_radio():
