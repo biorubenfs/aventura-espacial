@@ -156,7 +156,10 @@ def blub():
 SKIN = "#f6cfae"
 HAIR = "#f0c75e"
 HAIR_D = "#c9973a"
-SUIT = lambda s: s.lin([(0, "#b9ad8c"), (.35, "#f4ecd6"), (.6, "#e8ddc0"), (1, "#a49878")], 0, 0, 1, 0)
+# Mono naranja de exploradora
+SUIT = lambda s: s.lin([(0, "#94451f"), (.35, "#ec9459"), (.6, "#de7c40"), (1, "#86391b")], 0, 0, 1, 0)
+SUIT_D = shade("#de7c40", -.1)    # bolsillos
+SUIT_DD = shade("#de7c40", -.2)   # solapas
 
 
 HAIR_L = "#fff0b0"
@@ -285,41 +288,90 @@ def draw_duna_helmet(s):
     s.add(f'<path d="{arc_d(120, 150, 100, 10, 50)}" fill="none" stroke="#fff" stroke-width="4" opacity=".22" stroke-linecap="round"/>')
 
 
+def fold(s, pts, op=.38, sw=1.7):
+    """Arruga de tela."""
+    line(s, pts, INK, sw, op, amp=.3, step=10)
+
+
+def star5(cx, cy, r, k=.45):
+    pts = []
+    for i in range(10):
+        a = math.radians(-90 + i * 36)
+        rr = r if i % 2 == 0 else r * k
+        pts.append((cx + rr * math.cos(a), cy + rr * math.sin(a)))
+    return pts
+
+
+def air_hose(s, pts):
+    """Tubo flexible de aire con anillos."""
+    d = smooth(pts, closed=False)
+    s.add(f'<path d="{d}" fill="none" stroke="{INK}" stroke-width="8" stroke-linecap="round"/>')
+    s.add(f'<path d="{d}" fill="none" stroke="#3d3a30" stroke-width="5.5" stroke-linecap="round"/>')
+    s.add(f'<path d="{d}" fill="none" stroke="#b8b49a" stroke-width="5.5" stroke-dasharray="1.6 3.4" opacity=".7"/>')
+
+
+def suit_pocket(s, x, y, w, h):
+    """Bolsillo con solapa y botón de latón."""
+    shape(s, rrect(x, y, w, h, 4), SUIT_D, sw=1.8, sketch=False)
+    shape(s, rrect(x - 1, y - 2, w + 2, 9, 3), SUIT_DD, sw=1.6, sketch=False)
+    circle(s, x + w / 2, y + 3, 1.9, BRASS)
+
+
 def duna():
+    # Mono naranja de exploradora: tela con cremallera, bolsillos y cinturón de herramientas.
     # pierna
     s = Svg(64, 130, seed=50)
-    shape(s, rrect(22, 4, 20, 86, 9), SUIT(s), sw=2.6)
-    shape(s, rrect(23, 46, 18, 14, 4), "#c08a4f", sw=1.8, sketch=False)
-    s.add(f'<rect x="25" y="48" width="14" height="10" rx="3" fill="none" stroke="{INK}" stroke-width="1" stroke-dasharray="2 2"/>')
-    shape(s, rrect(12, 84, 46, 38, 14), s.lin([(0, "#9a6640"), (1, "#5e3a22")]), sw=2.8)
-    shape(s, rrect(16, 84, 34, 9, 3), BRASS, sw=2, sketch=False)
-    shape(s, rrect(9, 114, 52, 12, 5), "#24190f", sw=2.4, sketch=False)
-    s.add('<ellipse cx="46" cy="100" rx="7" ry="4" fill="#ead9b0" opacity=".3"/>')
+    shape(s, [(12, 2), (52, 2), (54, 30), (52, 60), (51, 84), (13, 84), (12, 60), (10, 30)], SUIT(s), sw=2.6)
+    suit_pocket(s, 30, 32, 22, 24)
+    fold(s, [(14, 62), (24, 66), (34, 63)])
+    shape(s, rrect(10, 72, 44, 13, 5), CREAM, sw=2.2, sketch=False)
+    line(s, [(12, 78), (52, 78)], INK, 1.2, .35)
+    shape(s, rrect(11, 84, 48, 38, 14), s.lin([(0, "#5b8580"), (1, "#2a4442")]), sw=2.8)
+    for y in (90, 97, 104):
+        line(s, [(26, y), (40, y + 4)], CREAM, 1.8)
+        line(s, [(40, y), (26, y + 4)], CREAM, 1.8)
+    shape(s, rrect(8, 114, 54, 12, 5), "#24190f", sw=2.4, sketch=False)
+    s.add('<ellipse cx="48" cy="96" rx="7" ry="4" fill="#ead9b0" opacity=".35"/>')
     s.save("pierna")
 
     # brazo
     s = Svg(44, 110, seed=51)
-    shape(s, rrect(14, 12, 16, 70, 8), SUIT(s), sw=2.4)
-    line(s, [(16, 46), (28, 46)], INK, 1.2, .4)
-    shape(s, rrect(12, 76, 20, 9, 3), BRASS, sw=2, sketch=False)
-    shape(s, ellipse(28, 94, 5, 7, rot=-20), "#5b8580", sw=2, sketch=False)
-    shape(s, ellipse(22, 96, 11, 12), s.rad([(0, "#7fb0a8"), (1, "#3f6662")], fx=.4, fy=.35), sw=2.4, sketch=False)
-    circle(s, 22, 12, 12, s.rad([(0, "#f8f2e2"), (1, "#bdb091")], fx=.35, fy=.3), INK, 2.4)
+    shape(s, [(9, 6), (22, -1), (35, 6), (37, 40), (34, 76), (10, 76), (8, 40)], SUIT(s), sw=2.4)
+    circle(s, 23, 24, 8, CREAM, INK, 1.8)
+    s.add(f'<path d="{poly_d(star5(23, 24.5, 5.5))}" fill="#c0442e"/>')
+    fold(s, [(11, 46), (22, 50), (33, 45)])
+    shape(s, rrect(8, 68, 28, 13, 5), CREAM, sw=2.2, sketch=False)
+    line(s, [(10, 74), (34, 74)], INK, 1.2, .35)
+    shape(s, ellipse(31, 94, 5, 7, rot=-25), "#6e4524", sw=2, sketch=False)
+    shape(s, ellipse(22, 96, 11.5, 12.5), s.rad([(0, "#c08a55"), (1, "#6e4524")], fx=.4, fy=.35), sw=2.4,
+          sketch=False)
     s.save("brazo")
 
     # cuerpo
     s = Svg(150, 150, seed=52)
-    shape(s, rrect(4, 30, 30, 80, 10), s.lin([(0, "#2f4c4c"), (.5, "#6f9c95"), (1, "#24403f")], 0, 0, 1, 0), sw=2.6)
-    shape(s, rrect(10, 106, 18, 14, 4), BRASS_D, sw=2, sketch=False)
-    shape(s, rrect(22, 10, 106, 132, 34), SUIT(s), sw=3.2)
-    line(s, [(75, 26), (75, 100)], INK, 1.4, .35)
-    shape(s, rrect(50, 40, 50, 34, 6), "#2f4c4c", sw=2.4, sketch=False)
-    for i, c in enumerate(("#c0442e", "#e9c46a", "#7fb04a")):
-        circle(s, 62 + i * 13, 57, 4.5, c, INK, 1.4)
-    shape(s, rrect(96, 80, 22, 20, 3), "#c08a4f", sw=1.8, sketch=False)
-    s.add(f'<rect x="98" y="82" width="18" height="16" rx="2" fill="none" stroke="{INK}" stroke-width="1" stroke-dasharray="2 2"/>')
-    shape(s, rrect(22, 104, 106, 13, 4), "#6a4223", sw=2.4, sketch=False)
-    shape(s, rrect(66, 102, 18, 17, 3), BRASS, sw=2, sketch=False)
+    air_hose(s, [(19, 26), (20, 10), (36, 4), (50, 16)])
+    shape(s, rrect(5, 24, 28, 92, 14), s.lin([(0, "#2f4c4c"), (.5, "#7fb0a8"), (1, "#24403f")], 0, 0, 1, 0), sw=2.6)
+    for y in (44, 92):
+        shape(s, rrect(5, y, 28, 7, 2), BRASS, sw=1.6, sketch=False)
+    shape(s, [(30, 16), (75, 9), (120, 16), (131, 52), (129, 104), (126, 141), (24, 141), (21, 104), (19, 52)],
+          SUIT(s), sw=3.2)
+    shape(s, [(46, 14), (75, 22), (60, 36)], CREAM, sw=2, sketch=False)
+    shape(s, [(104, 14), (75, 22), (90, 36)], CREAM, sw=2, sketch=False)
+    line(s, [(75, 24), (75, 102)], INK, 2.2, .8)
+    for y in range(28, 100, 5):
+        line(s, [(72.5, y), (77.5, y)], BRASS_D, 1.4, .9)
+    shape(s, rrect(71, 36, 8, 11, 2), BRASS, sw=1.4, sketch=False)
+    for x in (38, 88):
+        suit_pocket(s, x, 46, 24, 24)
+    s.add(f'<path d="{poly_d(star5(50, 61, 6))}" fill="#e9c46a" stroke="{INK}" stroke-width="1"/>')
+    fold(s, [(30, 80), (40, 88)], .3)
+    fold(s, [(120, 80), (110, 88)], .3)
+    shape(s, rrect(20, 102, 110, 14, 5), "#6a4223", sw=2.4, sketch=False)
+    shape(s, rrect(30, 108, 18, 20, 4), OCHRE, sw=1.8, sketch=False)
+    line(s, [(30, 114), (48, 114)], INK, 1.2, .5)
+    shape(s, rrect(98, 108, 15, 18, 4), OCHRE, sw=1.8, sketch=False)
+    shape(s, rrect(67, 101, 16, 16, 3), BRASS, sw=2, sketch=False)
+    fold(s, [(60, 130), (66, 138)], .3)
     shape(s, ellipse(75, 13, 40, 9), s.lin([(0, "#e0b66a"), (1, BRASS_D)]), sw=2.6)
     s.save("cuerpo")
 

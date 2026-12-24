@@ -64,8 +64,11 @@ propio archivo con el **punto de giro documentado**:
 
 **Protagonista**: niña astronauta, pelo rubio ondulado (media melena hasta la barbilla, raya a un
 lado con flequillo en ola y una horquilla de estrella) que se ve a través de un casco de cristal
-tipo pecera, traje espacial de tela con remiendos y piezas de latón, botas grandes y mochila
-propulsora pequeña. Ojos grandes y expresivos. Altura en pantalla ≈ 300 px en primer plano.
+tipo pecera y **mono naranja de exploradora** de tela (cremallera, cuello vuelto crema, bolsillos
+con solapa, parche de estrella en el hombro, puños remangados, cinturón de herramientas y guantes
+de cuero), botella de aire verde azulada a la espalda con tubo hasta el casco y botas verdes con
+cordones. Debe parecer una astronauta, no un robot: nada de paneles de luces, rótulas ni piezas
+rígidas en el cuerpo (eso es de Tuerca). Ojos grandes y expresivos. Altura en pantalla ≈ 300 px en primer plano.
 Bocas para hablar: al menos cerrada, abierta y "o" (sincronización básica con la voz).
 
 Animaciones mínimas: reposo (respirar, parpadear), caminar, coger (alto, medio, bajo), usar
