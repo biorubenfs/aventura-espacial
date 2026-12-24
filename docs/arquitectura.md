@@ -6,6 +6,9 @@
 - Resolución lógica **1920×1080**, `stretch/mode = canvas_items`, `aspect = keep`.
 - Destino principal: **Linux x86_64** (este portátil). No cerrar la puerta a Windows, Android y web:
   nada de dependencias nativas, rutas absolutas ni APIs exclusivas de escritorio.
+- **Web**: se publica en GitHub Pages en cada push a `main` (`.github/workflows/pages.yml`, preset
+  «Web» sin hilos). Lo que solo tenga sentido en escritorio se oculta con `OS.has_feature("web")`
+  (p. ej. el botón Salir).
 - Sin plugins de terceros salvo decisión explícita registrada en `docs/decisiones.md`.
 
 ## Estructura de carpetas (objetivo)

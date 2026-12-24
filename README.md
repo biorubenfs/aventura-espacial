@@ -51,6 +51,11 @@ tools/                  Generadores de arte y sonido provisionales
 tests/                  Pruebas de lógica
 ```
 
+## Versión web
+
+Cada push a `main` exporta el juego a web y lo publica en GitHub Pages
+(`.github/workflows/pages.yml`). Funciona en navegadores de escritorio (Chrome, Firefox, Edge).
+
 ## Pruebas
 
 ```bash

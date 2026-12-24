@@ -1,0 +1,84 @@
+# Exporta el juego a web con Godot y lo publica en GitHub Pages en cada push a main.
+# Se usa la variante web SIN hilos: GitHub Pages no permite las cabeceras COOP/COEP
+# que necesitaría la variante con hilos (SharedArrayBuffer).
+name: Publicar en GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+env:
+  GODOT_VERSION: "4.8"
+  GODOT_STATUS: "stable"
+
+jobs:
+  exportar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Caché de Godot y plantillas web
+        id: cache-godot
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/godot-bin
+            ~/.local/share/godot/export_templates
+          key: godot-${{ env.GODOT_VERSION }}-${{ env.GODOT_STATUS }}-web
+
+      - name: Descargar Godot y plantillas web
+        if: steps.cache-godot.outputs.cache-hit != 'true'
+        run: |
+          tag="${GODOT_VERSION}-${GODOT_STATUS}"
+          base="https://github.com/godotengine/godot/releases/download/${tag}"
+          cd "$RUNNER_TEMP"
+          wget -q "${base}/Godot_v${tag}_linux.x86_64.zip"
+          wget -q "${base}/Godot_v${tag}_export_templates.tpz"
+          mkdir -p ~/godot-bin
+          unzip -q "Godot_v${tag}_linux.x86_64.zip" -d ~/godot-bin
+          mv ~/godot-bin/Godot_v${tag}_linux.x86_64 ~/godot-bin/godot
+          dest=~/.local/share/godot/export_templates/${GODOT_VERSION}.${GODOT_STATUS}
+          mkdir -p "$dest"
+          # solo hacen falta las plantillas web sin hilos
+          unzip -q -j "Godot_v${tag}_export_templates.tpz" \
+            'templates/web_nothreads_*' 'templates/version.txt' -d "$dest"
+          ls -la "$dest"
+
+      - name: Importar recursos
+        run: ~/godot-bin/godot --headless --import --path .
+
+      - name: Pruebas de lógica
+        run: ~/godot-bin/godot --headless --path . --script res://tests/test_runner.gd
+
+      - name: Exportar a web
+        run: |
+          mkdir -p export/web
+          ~/godot-bin/godot --headless --path . --export-release "Web" export/web/index.html
+          test -f export/web/index.html
+          ls -la export/web
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: export/web
+
+  publicar:
+    needs: exportar
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - id: despliegue
+        uses: actions/deploy-pages@v4
