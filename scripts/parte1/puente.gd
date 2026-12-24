@@ -348,10 +348,10 @@ func _show_sequence(step: float) -> void:
 		var tw := create_tween()
 		tw.tween_property(blub, "position:y", BLUB_Y - 14.0, step * 0.3).set_trans(Tween.TRANS_QUAD)
 		tw.tween_property(blub, "position:y", BLUB_Y, step * 0.3).set_trans(Tween.TRANS_QUAD)
-		await get_tree().create_timer(step).timeout
+		await get_tree().create_timer(step, false).timeout
 		glow.visible = false
 		glyph.visible = false
-		await get_tree().create_timer(step * 0.35).timeout
+		await get_tree().create_timer(step * 0.35, false).timeout
 	_blub_busy = false
 
 
@@ -459,7 +459,7 @@ func _press(i: int) -> void:
 	elif n == SEQ.size():
 		_console_result = "ok"
 	if _console_result != "":
-		await get_tree().create_timer(0.45).timeout
+		await get_tree().create_timer(0.45, false).timeout
 		_close_console()
 
 
@@ -474,11 +474,11 @@ func _rumbo_puesto() -> void:
 	_sparkles(Vector2(1665, 310))
 	player.face_towards(1665.0)
 	await say("P1_PUENTE_RUTA")
-	await get_tree().create_timer(0.3).timeout
+	await get_tree().create_timer(0.3, false).timeout
 	Audio.sfx("apagon", -2.0)
 	Audio.stop_music(0.8)
 	_set_power(false, true)
-	await get_tree().create_timer(1.3).timeout
+	await get_tree().create_timer(1.3, false).timeout
 	await say("P1_PUENTE_SIN_ENERGIA")
 	await say("P1_PUENTE_BUSCAR_TUERCA")
 	GameState.set_flag("p1_rumbo_puesto")
@@ -496,7 +496,7 @@ func _puerta() -> void:
 	Audio.sfx("puerta", -2.0)
 	var tw := create_tween()
 	tw.tween_property(%Puerta, "scale:x", 0.15, 0.35).set_trans(Tween.TRANS_QUAD)
-	companion_follows = false
+	companion_free = false
 	if companion:
 		companion.walk_to(Vector2(280, 925))
 	await player.walk_to(Vector2(160, 905))
@@ -509,7 +509,7 @@ func _trampilla() -> void:
 		await say("P1_PUENTE_AUN_NO_RUMBO" if _f("p1_revelacion") else "P1_PUENTE_AUN_NO")
 		return
 	Audio.sfx("puerta", -4.0)
-	companion_follows = false
+	companion_free = false
 	var tw := create_tween()
 	tw.tween_property(player, "position", Vector2(1580, 990), 0.3)
 	tw.tween_property(player, "position:y", 1120.0, 0.6).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
@@ -661,9 +661,9 @@ func hint(level: int) -> void:
 				_:
 					hotspot(spot).pulse()
 					if companion:
-						companion_follows = false
+						companion_free = false
 						await companion.point(hotspot(spot).global_position.x)
-						companion_follows = true
+						companion_free = true
 					else:
 						await _blub_points(hotspot(spot).global_position.x)
 	busy = false
@@ -677,12 +677,12 @@ func demo_step(step: String) -> bool:
 	activate(hotspot("Consola"))
 	while _console_layer == null:
 		await get_tree().process_frame
-	await get_tree().create_timer(0.4).timeout
+	await get_tree().create_timer(0.4, false).timeout
 	for s in step.get_slice(":", 1).split("-", false):
 		_press(int(s))
-		await get_tree().create_timer(0.35).timeout
+		await get_tree().create_timer(0.35, false).timeout
 	if step.ends_with(":"):
-		await get_tree().create_timer(30.0).timeout  # deja la consola abierta (capturas)
+		await get_tree().create_timer(30.0, false).timeout  # deja la consola abierta (capturas)
 	if _console_layer:
 		_close_console()
 	while busy:

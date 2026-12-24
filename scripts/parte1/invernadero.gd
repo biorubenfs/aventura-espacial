@@ -157,7 +157,7 @@ func _planta() -> void:
 	await player.reach("medio", 0.0)
 	Audio.sfx("regar", -4.0)
 	_drops(%Planta.global_position + Vector2(-60, -330))
-	await get_tree().create_timer(1.3).timeout
+	await get_tree().create_timer(1.3, false).timeout
 	player.hold(null)
 	GameState.remove_item("regadera")
 	await player.lower_arms()
@@ -241,7 +241,7 @@ func _crecer() -> void:
 		fr.scale = Vector2.ZERO
 		create_tween().tween_property(fr, "scale", Vector2.ONE, 0.3).set_trans(Tween.TRANS_BACK)
 		Audio.sfx("bubble", -4.0)
-		await get_tree().create_timer(0.25).timeout
+		await get_tree().create_timer(0.25, false).timeout
 	GameState.set_flag("p1_planta_crecida")
 	await player.celebrate()
 	await say("P1_INVERNADERO_CRECIO")
@@ -288,7 +288,7 @@ func _palanca(i: int) -> void:
 	if i != _levers:
 		# fuera de orden: todas vuelven arriba y Tuerca empieza a contar otra vez
 		Audio.sfx("boing", -4.0)
-		await get_tree().create_timer(0.3).timeout
+		await get_tree().create_timer(0.3, false).timeout
 		Audio.sfx("palanca", -6.0)
 		for k in 3:
 			create_tween().tween_property(get_node("%%Palanca%d" % k), "rotation", LEVER_UP, 0.3) \
@@ -316,7 +316,7 @@ func _wiggle(n: Node2D) -> void:
 
 func _despegar() -> void:
 	Audio.sfx("estrella", -4.0)
-	await get_tree().create_timer(0.4).timeout
+	await get_tree().create_timer(0.4, false).timeout
 	GameState.set_flag("p1_amarras_sueltas")
 	await say("P1_INVERNADERO_DESPEGUE")
 	Scenes.change_to(DESPEGUE)
@@ -325,7 +325,7 @@ func _despegar() -> void:
 # --------------------------------------------------------------- salidas
 func _salir(path: String, entry: String, to: Vector2) -> void:
 	Audio.sfx("puerta", -6.0)
-	companion_follows = false
+	companion_free = false
 	if companion:
 		companion.walk_to(clamp_to_walk(to + Vector2(150, 10)))
 	await player.walk_to(to)
@@ -333,7 +333,7 @@ func _salir(path: String, entry: String, to: Vector2) -> void:
 
 
 func _subir() -> void:
-	companion_follows = false
+	companion_free = false
 	player.look_up(true)
 	Audio.sfx("clank", -8.0)
 	var tw := create_tween()
@@ -364,7 +364,7 @@ func _salpicar() -> void:
 	await player.reach("medio", 0.0)
 	Audio.sfx("salpicar", -2.0)
 	_drops(player.global_position + Vector2(player.facing * 90.0, -230))
-	await get_tree().create_timer(0.6).timeout
+	await get_tree().create_timer(0.6, false).timeout
 	player.hold(null)
 	%RegaderaVieja.visible = true
 	await player.lower_arms()
@@ -391,7 +391,7 @@ func _mariquita() -> void:
 	leaf.scale = Vector2(0.6, 0.6)
 	create_tween().tween_property(leaf, "scale", Vector2.ONE, 0.2).set_trans(Tween.TRANS_BACK)
 	bug.visible = false
-	await get_tree().create_timer(1.6).timeout
+	await get_tree().create_timer(1.6, false).timeout
 	bug.visible = true
 	leaf.visible = false
 	Audio.sfx("giggle", -10.0, 0.2)
@@ -442,9 +442,9 @@ func hint(level: int) -> void:
 		3:
 			hotspot(spot).pulse()
 			if companion == null:
-				await get_tree().create_timer(0.5).timeout
+				await get_tree().create_timer(0.5, false).timeout
 			else:
-				companion_follows = false
+				companion_free = false
 				match state:
 					"regadera", "regar":
 						await say("P1_INVERNADERO_PISTA_TUERCA_AGUA", "TUERCA")
@@ -453,7 +453,7 @@ func hint(level: int) -> void:
 					"palanca":
 						await say("P1_INVERNADERO_PISTA_TUERCA_CONTAR", "TUERCA")
 				await companion.point(hotspot(spot).global_position.x)
-				companion_follows = true
+				companion_free = true
 	busy = false
 
 

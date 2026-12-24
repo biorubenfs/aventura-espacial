@@ -22,6 +22,7 @@ func reset() -> void:
 
 func clear() -> void:
 	provider = Callable()
+	_running = false  # si se sale del escenario a mitad de una pista, esa pista no termina nunca
 	reset()
 
 

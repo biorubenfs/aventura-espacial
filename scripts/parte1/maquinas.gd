@@ -41,7 +41,7 @@ func update_visuals() -> void:
 	%Aceitera.visible = not GameState.has_item("aceitera") and not freed
 	hotspot("TuercaSentado").enabled = not freed
 	companion.get_node("Toque").enabled = freed
-	companion_follows = freed
+	companion_free = freed
 	if freed:
 		companion.sit(false, false)
 		companion.position = companion_spot()
@@ -121,7 +121,7 @@ func _say_once(key: String, speaker := "DUNA") -> void:
 func enter() -> void:
 	if _f("p1_maquinas_vista"):
 		return
-	companion_follows = false
+	companion_free = false
 	await player.walk_to(Vector2(560, 940))
 	player.face_towards(companion.position.x)
 	await say("P1_MAQUINAS_OSCURO")
@@ -194,10 +194,10 @@ func _tuerca() -> void:
 	var eyes := companion.eyes as CanvasItem
 	create_tween().tween_property(eyes, "modulate", Color.WHITE, 0.4)
 	Audio.sfx("beep3", -4.0)
-	await get_tree().create_timer(0.4).timeout
+	await get_tree().create_timer(0.4, false).timeout
 	companion.sit(false)
 	Audio.sfx("clank", -6.0)
-	await get_tree().create_timer(0.5).timeout
+	await get_tree().create_timer(0.5, false).timeout
 	companion.set_facing(-1)
 	await companion.stretch()
 	await say("P1_MAQUINAS_TUERCA_GRACIAS", "TUERCA")
@@ -209,7 +209,7 @@ func _tuerca() -> void:
 	GameState.set_flag(COMPANION_FLAG)
 	hotspot("TuercaSentado").enabled = false
 	companion.get_node("Toque").enabled = true
-	companion_follows = true
+	companion_free = true
 	progress()
 
 
@@ -243,7 +243,7 @@ func _caja() -> void:
 		await say("P1_MAQUINAS_CAJA_ATASCADA")
 		return
 	# Tuerca la abre con su fuerza
-	companion_follows = false
+	companion_free = false
 	await say("P1_MAQUINAS_CAJA_TUERCA")
 	await companion.walk_to(Vector2(1110, 935))
 	companion.set_facing(-1)
@@ -260,7 +260,7 @@ func _caja() -> void:
 	companion.lower_arms()
 	await companion.hop(30.0)
 	GameState.set_flag("p1_caja_abierta")
-	companion_follows = true
+	companion_free = true
 	progress()
 
 
@@ -379,12 +379,12 @@ func _motor_arranca() -> void:
 		l.scale = Vector2.ZERO
 		create_tween().tween_property(l, "scale", Vector2.ONE, 0.25).set_trans(Tween.TRANS_BACK)
 		Audio.sfx("beep%d" % (i + 1), -6.0)
-		await get_tree().create_timer(0.5).timeout
+		await get_tree().create_timer(0.5, false).timeout
 	# concierto de ruidos
 	for sfx in ["clank", "boing", "silbato", "eructo"]:
 		Audio.sfx(sfx, -8.0, 0.1)
 		await _shake(%Motor)
-		await get_tree().create_timer(0.25).timeout
+		await get_tree().create_timer(0.25, false).timeout
 	GameState.set_flag("p1_motor_en_marcha")
 	GameState.add_album("p1_motor")
 	create_tween().tween_property(%Luz, "color", LIT, 1.5)
@@ -406,7 +406,7 @@ func _salir(path: String, entry: String, to: Vector2) -> void:
 		await say("P1_MAQUINAS_NO_SIN_TUERCA")
 		return
 	Audio.sfx("puerta", -6.0)
-	companion_follows = false
+	companion_free = false
 	companion.walk_to(clamp_to_walk(to + Vector2(-120.0 * signf(to.x - player.position.x), 10)))
 	await player.walk_to(to)
 	Scenes.change_to(path, entry)
@@ -422,7 +422,7 @@ func _caldera() -> void:
 	tw.tween_property(c, "scale", Vector2(1.06, 0.94), 0.25).set_trans(Tween.TRANS_SINE)
 	tw.tween_property(c, "scale", Vector2(0.96, 1.06), 0.12)
 	tw.tween_property(c, "scale", Vector2.ONE, 0.3).set_trans(Tween.TRANS_ELASTIC)
-	await get_tree().create_timer(0.3).timeout
+	await get_tree().create_timer(0.3, false).timeout
 	Audio.sfx("eructo", -2.0, 0.1)
 	var puff := CPUParticles2D.new()
 	puff.texture = load("res://assets/art/parte1/vapor.svg")
@@ -534,14 +534,20 @@ func hint(level: int) -> void:
 		1:
 			await hotspot(spot).pulse()
 		2:
-			var icons := {"aceitera": Items.icon("aceitera"), "aceitar": Items.icon("aceitera"),
-					"caja": Items.icon("llave"), "tuberia": Items.icon("llave"),
-					"pilas": load("res://assets/art/parte1/pila_%s.svg" % _next_size()),
-					"pasillo": load("res://assets/art/parte1/pasillo.svg")}
+			var icon: Texture2D  # solo el del estado actual (con todas las pilas puestas no hay «siguiente»)
+			match state:
+				"aceitera", "aceitar":
+					icon = Items.icon("aceitera")
+				"caja", "tuberia":
+					icon = Items.icon("llave")
+				"pilas":
+					icon = load("res://assets/art/parte1/pila_%s.svg" % _next_size())
+				"pasillo":
+					icon = load("res://assets/art/parte1/pasillo.svg")
 			var keys := {"aceitera": "P1_MAQUINAS_PISTA_ACEITE", "aceitar": "P1_MAQUINAS_PISTA_ACEITAR",
 					"caja": "P1_MAQUINAS_PISTA_CAJA", "tuberia": "P1_MAQUINAS_PISTA_TUBERIA",
 					"pilas": "P1_MAQUINAS_PILAS", "pasillo": "P1_MAQUINAS_A_INVERNADERO"}
-			player.think(icons[state], 4.0)
+			player.think(icon, 4.0)
 			await say(keys[state])
 		3:
 			# las pistas de nivel 3 las da Tuerca
@@ -552,15 +558,15 @@ func hint(level: int) -> void:
 				Audio.sfx("hmm", -4.0)
 				await _tuerca_creak()
 			elif state == "pilas":
-				companion_follows = false
+				companion_free = false
 				await say("P1_MAQUINAS_PISTA_CONTAR", "TUERCA")
 				await companion.point(x)
-				companion_follows = true
+				companion_free = true
 			else:
-				companion_follows = false
+				companion_free = false
 				Audio.sfx("beep2", -6.0)
 				await companion.point(x)
-				companion_follows = true
+				companion_free = true
 	busy = false
 
 

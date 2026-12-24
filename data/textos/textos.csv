@@ -8,9 +8,18 @@ COMUN_VOLUMEN_VOZ,Voces
 COMUN_VOLUMEN_EFECTOS,Efectos
 COMUN_VOLUMEN_AMBIENTE,Ambiente
 COMUN_SUBTITULOS,Subtítulos
-COMUN_NUEVA_PARTIDA,Borrar partida
-COMUN_PARTIDA_BORRADA,Partida borrada
 COMUN_VOLVER,Volver
+COMUN_JUGAR,Jugar
+COMUN_CONTINUAR,Continuar
+COMUN_NUEVA_PARTIDA,Nueva partida
+COMUN_SALIR,Salir
+COMUN_PAUSA,Pausa
+COMUN_SEGUIR,Seguir jugando
+COMUN_MENU_PRINCIPAL,Menú principal
+COMUN_SI,Sí
+COMUN_NO,No
+COMUN_PREGUNTA_NUEVA,¿Empezar una partida nueva? Se borrará la partida guardada.
+COMUN_PREGUNTA_SALIR,¿Salir del juego?
 OBJETO_TRAPO,Un trapo para limpiar.
 P1_PUENTE_BUENOS_DIAS,"¡Buenos días, Blub! ¿Jugamos?"
 P1_PUENTE_BLUB_TRISTE,"¿Qué te pasa, Blub? Estás muy callado."

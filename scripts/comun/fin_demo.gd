@@ -7,5 +7,5 @@ func _ready() -> void:
 	Audio.sfx("happy", -4.0)
 	$UI/Volver.pressed.connect(func(): Scenes.change_to("res://scenes/menu/menu.tscn"))
 	var duna := $Duna as Character
-	await get_tree().create_timer(0.6).timeout
+	await get_tree().create_timer(0.6, false).timeout
 	duna.celebrate()

@@ -1,8 +1,9 @@
 # Aventura Espacial — guía para la IA
 
 Aventura gráfica point-and-click para niños y niñas de ~5 años («Blub vuelve a casa»). Protagonista: Duna, niña
-astronauta de pelo rubio rizado; compañero: el robot Tuerca. Estética de chatarra espacial dibujada a mano (inspiración:
-Machinarium, sin copiarlo). Godot 4.8 + GDScript, renderizador **GL Compatibility**.
+astronauta de pelo rubio ondulado (media melena con horquilla de estrella); compañero: el robot Tuerca.
+Estética de chatarra espacial dibujada a mano (inspiración: Machinarium, sin copiarlo). Godot 4.8 +
+GDScript, renderizador **GL Compatibility**.
 
 Lee el documento que corresponda **antes** de tocar esa parte:
 
@@ -60,11 +61,12 @@ python3 tools/generar_sonidos.py             # sonidos provisionales (WAV)
 
 ## Estado actual
 
-**Parte 1 completa y jugable**: menú → P1E1 puente → P1E2 sala de máquinas (Tuerca se une) →
-P1E3 invernadero → despegue (se enciende la primera estrella) → pantalla «¡Continuará!».
+**Parte 1 completa y jugable**: menú principal (jugar/continuar, nueva partida, opciones, salir) →
+P1E1 puente → P1E2 sala de máquinas (Tuerca se une) → P1E3 invernadero → despegue (se enciende la
+primera estrella) → pantalla «¡Continuará!». Menú de pausa (`PauseMenu`) accesible en todo momento.
 Arquitectura definitiva (autoloads, `Hotspot`, `Character`, `Scenario` con compañero,
-`InventoryBar`). Código de referencia: `scripts/parte1/*.gd`; escenas generadas con
-`tools/escenas/*.py`.
+`InventoryBar`, componentes de menú). Código de referencia: `scripts/parte1/*.gd`; escenas
+generadas con `tools/escenas/*.py`.
 
 La primera versión de la Parte 2 se descartó (rama `parte2-descartada`); no continuar con ella
 sin hablarlo antes con el usuario.

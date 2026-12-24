@@ -25,7 +25,7 @@ el siguiente paso de cuidarlo: devolverlo a casa.
 
 | Personaje | Descripción | Estado |
 |---|---|---|
-| **Duna** | Protagonista. Niña astronauta de pelo rubio rizado, casco de cristal tipo pecera. Carácter: curiosa, valiente y cariñosa; habla con todo el mundo, también con las plantas y las máquinas. | Decidido |
+| **Duna** | Protagonista. Niña astronauta de pelo rubio ondulado (media melena con horquilla de estrella), casco de cristal tipo pecera. Carácter: curiosa, valiente y cariñosa; habla con todo el mundo, también con las plantas y las máquinas. | Decidido |
 | **Tuerca** | Robot compañero (el del prototipo). Torpe y entrañable, muy servicial. Habla con pitidos y palabras sueltas + subtítulo. Desde que aparece (P1E2), es quien da las pistas de nivel 3. | Decidido |
 | **Blub** | Criatura rosa de un solo ojo con antenas; vive en agua. No habla: se expresa con burbujas, colores y risitas. | Decidido |
 | Familia de Blub | Criaturas como Blub, con sus mismas manchas. Mamá, papá y hermanitos. Tímidos y asustadizos al principio. | Parte 4 |

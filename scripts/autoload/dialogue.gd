@@ -29,6 +29,8 @@ var _voice: AudioStreamPlayer
 var _skip := false
 var _restart := false
 var _warned := {}
+## Cambia con stop(): las frases que esperaban turno ya no se dicen.
+var _generation := 0
 
 
 func _ready() -> void:
@@ -83,8 +85,11 @@ func _ready() -> void:
 
 
 func say(speaker: String, key: String) -> void:
+	var gen := _generation
 	while active:  # una frase cada vez
 		await line_finished
+	if gen != _generation:
+		return
 	active = true
 	var text := tr(key)
 	_label.text = text
@@ -112,7 +117,8 @@ func say(speaker: String, key: String) -> void:
 			if voice:
 				_voice.play()
 		await get_tree().process_frame
-		t += get_process_delta_time() * speed
+		if not get_tree().paused:  # con el menú de pausa abierto la frase espera
+			t += get_process_delta_time() * speed
 		if t >= duration:
 			break
 	_voice.stop()
@@ -120,6 +126,12 @@ func say(speaker: String, key: String) -> void:
 	Audio.duck(false)
 	active = false
 	line_finished.emit(speaker, key)
+
+
+## Corta la frase actual y descarta las que esperaban (al salir al menú a mitad de escena).
+func stop() -> void:
+	_generation += 1
+	_skip = true
 
 
 func _voice_stream(key: String) -> AudioStream:

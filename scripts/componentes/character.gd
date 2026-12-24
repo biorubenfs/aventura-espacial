@@ -196,7 +196,7 @@ func reach(height := "medio", hold := 0.2) -> void:
 	tw.tween_property(arm_front, "rotation", REACH.get(height, -1.7), 0.28) \
 			.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	await tw.finished
-	await get_tree().create_timer(hold).timeout
+	await get_tree().create_timer(hold, false).timeout
 
 
 func lower_arms() -> void:
@@ -267,7 +267,7 @@ func stretch() -> void:
 	tw.tween_property(arm_back, "rotation", 2.9, 0.5).set_trans(Tween.TRANS_SINE)
 	tw.tween_property(rig, "scale:y", 1.06, 0.5).set_trans(Tween.TRANS_SINE)
 	await tw.finished
-	await get_tree().create_timer(0.4).timeout
+	await get_tree().create_timer(0.4, false).timeout
 	create_tween().tween_property(rig, "scale:y", 1.0, 0.3)
 	await lower_arms()
 
@@ -313,7 +313,7 @@ func think(icon: Texture2D, seconds := 1.8) -> void:
 	_bubble.visible = true
 	var tw := create_tween()
 	tw.tween_property(_bubble, "scale", target, 0.3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	await get_tree().create_timer(seconds).timeout
+	await get_tree().create_timer(seconds, false).timeout
 	tw = create_tween()
 	tw.tween_property(_bubble, "scale", Vector2.ZERO, 0.2).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
 	await tw.finished

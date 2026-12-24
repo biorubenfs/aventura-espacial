@@ -19,7 +19,7 @@ func _ready() -> void:
 			Dialogue.speed = 8.0
 			GameState.save_enabled = false
 	Audio.ambient("motor", -16.0)
-	await get_tree().create_timer(0.8).timeout
+	await get_tree().create_timer(0.8, false).timeout
 	await _sequence()
 
 
@@ -45,7 +45,7 @@ func _sequence() -> void:
 	tw.tween_property(nave, "rotation", -0.2, 3.0)
 	tw.tween_property(%Estacion, "scale", Vector2(0.7, 0.7), 3.0)
 	tw.tween_property(%Estacion, "position", %Estacion.position + Vector2(-420, 60), 3.0)
-	await get_tree().create_timer(1.5).timeout
+	await get_tree().create_timer(1.5, false).timeout
 	await Dialogue.say("DUNA", "P1_DESPEGUE_ADIOS")
 	if tw.is_running():
 		await tw.finished
@@ -67,7 +67,7 @@ func _sequence() -> void:
 	title.visible = true
 	title.modulate.a = 0.0
 	await create_tween().tween_property(title, "modulate:a", 1.0, 0.5).finished
-	await get_tree().create_timer(2.0).timeout
+	await get_tree().create_timer(2.0, false).timeout
 	var next := NEXT if ResourceLoader.exists(NEXT) else FIN_DEMO
 	if next == NEXT:
 		GameState.scenario = NEXT

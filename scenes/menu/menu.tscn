@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3]
+[gd_scene load_steps=19 format=3]
 
 [ext_resource type="Script" path="res://scripts/menu/menu.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/art/parte1/espacio.svg" id="2"]
@@ -11,10 +11,13 @@
 [ext_resource type="PackedScene" path="res://scenes/comun/duna.tscn" id="9"]
 [ext_resource type="Texture2D" path="res://assets/art/comun/vineta.svg" id="10"]
 [ext_resource type="Texture2D" path="res://assets/art/comun/boton_jugar.svg" id="11"]
-[ext_resource type="Texture2D" path="res://assets/art/comun/boton_opciones.svg" id="12"]
+[ext_resource type="Texture2D" path="res://assets/art/comun/menu_opciones.svg" id="12"]
 [ext_resource type="FontFile" path="res://assets/fuentes/Andika-Bold.ttf" id="13"]
 [ext_resource type="Texture2D" path="res://assets/art/parte1/planeta_blub.svg" id="14"]
 [ext_resource type="Texture2D" path="res://assets/art/parte1/ojo_buey_peque.svg" id="15"]
+[ext_resource type="Script" path="res://scripts/componentes/big_button.gd" id="16"]
+[ext_resource type="Texture2D" path="res://assets/art/comun/menu_nueva.svg" id="17"]
+[ext_resource type="Texture2D" path="res://assets/art/comun/menu_salir.svg" id="18"]
 
 [node name="Menu" type="Node2D"]
 script = ExtResource("1")
@@ -45,7 +48,7 @@ position = Vector2(1270, 290)
 texture = ExtResource("15")
 
 [node name="Tarro" type="Node2D" parent="."]
-position = Vector2(1240, 890)
+position = Vector2(1580, 890)
 
 [node name="Fondo" type="Sprite2D" parent="Tarro"]
 texture = ExtResource("6")
@@ -62,7 +65,7 @@ centered = false
 offset = Vector2(-100, -275)
 
 [node name="Duna" parent="." instance=ExtResource("9")]
-position = Vector2(560, 960)
+position = Vector2(360, 960)
 
 [node name="Vineta" type="Sprite2D" parent="."]
 position = Vector2(960, 540)
@@ -83,25 +86,52 @@ theme_override_font_sizes/font_size = 118
 text = "COMUN_TITULO"
 horizontal_alignment = 1
 
-[node name="Jugar" type="TextureButton" parent="UI"]
-offset_left = 830.0
-offset_top = 560.0
-offset_right = 1090.0
-offset_bottom = 820.0
-pivot_offset = Vector2(130, 130)
-mouse_default_cursor_shape = 2
-texture_normal = ExtResource("11")
+[node name="Principal" type="Button" parent="UI"]
+offset_left = 710.0
+offset_top = 400.0
+offset_right = 1210.0
+offset_bottom = 740.0
+script = ExtResource("16")
+picture = ExtResource("11")
+key = "COMUN_JUGAR"
+icon_size = 240
+font_size = 60
+pulse = true
 
-[node name="Opciones" type="TextureButton" parent="UI"]
-offset_left = 1770.0
-offset_top = 30.0
-offset_right = 1890.0
-offset_bottom = 150.0
-pivot_offset = Vector2(60, 60)
-texture_normal = ExtResource("12")
+[node name="Secundarios" type="HBoxContainer" parent="UI"]
+offset_left = 560.0
+offset_top = 830.0
+offset_right = 1360.0
+offset_bottom = 1050.0
+theme_override_constants/separation = 40
+alignment = 1
 
-[node name="Panel" type="PanelContainer" parent="UI"]
-offset_left = 460.0
-offset_top = 220.0
-offset_right = 1460.0
-offset_bottom = 860.0
+[node name="Nueva" type="Button" parent="UI/Secundarios"]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+size_flags_vertical = 0
+script = ExtResource("16")
+picture = ExtResource("17")
+key = "COMUN_NUEVA_PARTIDA"
+icon_size = 120
+font_size = 36
+
+[node name="Opciones" type="Button" parent="UI/Secundarios"]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+size_flags_vertical = 0
+script = ExtResource("16")
+picture = ExtResource("12")
+key = "COMUN_OPCIONES"
+icon_size = 120
+font_size = 36
+
+[node name="Salir" type="Button" parent="UI/Secundarios"]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+size_flags_vertical = 0
+script = ExtResource("16")
+picture = ExtResource("18")
+key = "COMUN_SALIR"
+icon_size = 120
+font_size = 36

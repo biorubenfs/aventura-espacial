@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cf412ocmljubt"
-path="res://.godot/imported/rizo.svg-9684c286680efda54d2540d62afcb858.ctex"
+uid="uid://duj4l63pe3su4"
+path="res://.godot/imported/menu_inicio.svg-80c2e80e4fb023fc7b040b9ddc67fea2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/personajes/duna/rizo.svg"
-dest_files=["res://.godot/imported/rizo.svg-9684c286680efda54d2540d62afcb858.ctex"]
+source_file="res://assets/art/comun/menu_inicio.svg"
+dest_files=["res://.godot/imported/menu_inicio.svg-80c2e80e4fb023fc7b040b9ddc67fea2.ctex"]
 
 [params]
 

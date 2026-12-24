@@ -152,38 +152,56 @@ def blub():
 #   cabeza, pelo_atras, pelo_delante, casco: 240x280, pivote cuello (120,272)
 #   ojos, pupilas: 120x60 centrados; en la cabeza, centro en (120,158)
 #   bocas: 60x40 centradas; en la cabeza, centro en (120,202)
-#   rizo     50x80   pivote arriba (25,6); en la cabeza, en (64,150) y (176,150)
+#   mechon   50x80   pivote arriba (25,6); en la cabeza, en (60,168) y (180,168) (el derecho en espejo)
 SKIN = "#f6cfae"
 HAIR = "#f0c75e"
 HAIR_D = "#c9973a"
 SUIT = lambda s: s.lin([(0, "#b9ad8c"), (.35, "#f4ecd6"), (.6, "#e8ddc0"), (1, "#a49878")], 0, 0, 1, 0)
 
 
-def curly_mass(s, blobs, fill=HAIR, sw=3.2):
-    """Masa de rizos: círculos con contorno común (se trazan y luego se rellenan encima)."""
-    for x, y, r in blobs:
-        circle(s, x, y, r + sw / 2, INK)
-    for x, y, r in blobs:
-        circle(s, x, y, r - sw / 2, fill)
-    for x, y, r in blobs[::2]:
-        s.add(f'<path d="{arc_d(x, y, r * .55, 200, 340)}" fill="none" stroke="{HAIR_D}" stroke-width="3" '
-              f'stroke-linecap="round" opacity=".8"/>')
-    for x, y, r in blobs[1::3]:
-        circle(s, x - r * .3, y - r * .35, r * .22, "#fff0b0", op=.8)
+HAIR_L = "#fff0b0"
 
 
-def hair_back_blobs():
-    blobs = []
-    for i in range(16):
-        a = math.radians(-200 + i * 14.5)
-        r = 26 if i % 2 else 30
-        blobs.append((120 + 76 * math.cos(a), 150 + 74 * math.sin(a), r))
-    blobs += [(84, 214, 26), (156, 214, 26), (120, 222, 22)]
-    return blobs
+# Pelo: media melena ondulada con raya a un lado, flequillo en ola y horquilla de estrella.
+# Cabe dentro del casco (círculo de radio 114 centrado en (120,150)).
+def arc_pts(cx, cy, rx, ry, a0, a1, step=12):
+    n = max(2, int(abs(a1 - a0) / step))
+    return [(cx + rx * math.cos(math.radians(a0 + (a1 - a0) * i / n)),
+             cy + ry * math.sin(math.radians(a0 + (a1 - a0) * i / n))) for i in range(n + 1)]
+
+
+def s_curve(x0, y0, x1, y1, amp, waves=1.0, n=8):
+    """Puntos de una línea ondulada de (x0,y0) a (x1,y1)."""
+    dx, dy = x1 - x0, y1 - y0
+    length = math.hypot(dx, dy) or 1
+    nx, ny = -dy / length, dx / length
+    return [(x0 + dx * t + nx * amp * math.sin(math.pi * 2 * waves * t),
+             y0 + dy * t + ny * amp * math.sin(math.pi * 2 * waves * t)) for t in (i / n for i in range(n + 1))]
+
+
+def hair_mass(s, pts, fill, sw=3.2):
+    shape(s, pts, fill, INK, sw, amp=.9, step=12)
+
+
+def hair_strand(s, pts, color=HAIR_D, sw=3.0, op=.85):
+    """Mechón dibujado (línea ondulada) que da textura al pelo."""
+    s.add(f'<path d="{smooth(pts, closed=False)}" fill="none" stroke="{color}" stroke-width="{sw}" '
+          f'stroke-linecap="round" opacity="{op}"/>')
+
+
+def hair_shine(s, pts, op=.75):
+    s.add(f'<path d="{smooth(pts, closed=False)}" fill="none" stroke="{HAIR_L}" stroke-width="5" '
+          f'stroke-linecap="round" opacity="{op}"/>')
 
 
 def draw_duna_hair_back(s):
-    curly_mass(s, hair_back_blobs(), shade(HAIR, -.08))
+    pts = arc_pts(120, 150, 84, 82, 180, 360)
+    pts += [(206, 160), (210, 186), (198, 206), (212, 224), (196, 234), (176, 226)]
+    pts += [(150, 222), (90, 222)]
+    pts += [(64, 226), (44, 234), (28, 224), (42, 206), (30, 186), (34, 160)]
+    hair_mass(s, pts, shade(HAIR, -.08))
+    for x, d in ((52, -1), (188, 1)):
+        hair_strand(s, s_curve(x, 140, x + d * 8, 218, 6, .9))
 
 
 def draw_duna_head(s):
@@ -203,9 +221,33 @@ def draw_duna_head(s):
 
 
 def draw_duna_hair_front(s):
-    blobs = [(66, 120, 20), (86, 104, 22), (110, 96, 22), (134, 96, 22), (158, 104, 22), (176, 122, 19),
-             (98, 116, 15), (124, 112, 15), (148, 116, 15)]
-    curly_mass(s, blobs)
+    top = arc_pts(120, 156, 70, 72, 186, 354)
+    edge = [(188, 148), (182, 128), (166, 112), (146, 106), (128, 112), (112, 126), (100, 112), (88, 98), (74, 108),
+            (62, 128), (54, 150)]
+    hair_mass(s, top + edge, HAIR)
+    hair_strand(s, s_curve(100, 90, 160, 104, 6, .9))
+    hair_strand(s, s_curve(108, 100, 178, 124, 5, .8), HAIR_D, 2.4, .6)
+    hair_shine(s, [(118, 92), (142, 90), (160, 98)])
+    # horquilla de estrella (a juego con la de la antena del casco)
+    s.add(f'<path d="{poly_d(star4(76, 106, 15, .42))}" fill="#e9c46a" stroke="{INK}" stroke-width="2.4" '
+          f'stroke-linejoin="round" transform="rotate(-15 76 106)"/>')
+    circle(s, 76, 106, 4, "#c0442e", INK, 1.5)
+
+
+def draw_duna_lock(s, length=58, width=12, waves=.9):
+    """Mechón ondulado que cuelga del pivote (25,6) y se balancea al andar."""
+    n = 12
+    left, right = [], []
+    for i in range(n + 1):
+        t = i / n
+        y = 6 + length * t
+        cx = 25 + 7 * math.sin(math.pi * 2 * waves * t)
+        w = width * (1 - .55 * t) + 2
+        left.append((cx - w, y))
+        right.append((cx + w, y))
+    hair_mass(s, left + right[::-1], HAIR, 2.8)
+    mid = [((a[0] + b[0]) / 2 + 3, a[1]) for a, b in zip(left, right)]
+    hair_strand(s, mid[1:-2], HAIR_D, 2.4)
 
 
 def draw_duna_eyes(s, ox=0, oy=0):
@@ -297,8 +339,8 @@ def duna():
         draw_duna_mouth(s, kind)
         s.save("boca_" + kind)
     s = Svg(50, 80, seed=54)
-    curly_mass(s, [(25, 18, 14), (22, 40, 12), (27, 60, 10)])
-    s.save("rizo")
+    draw_duna_lock(s)
+    s.save("mechon")
 
 
 def portrait_frame(s, size):

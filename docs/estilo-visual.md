@@ -57,14 +57,15 @@ propio archivo con el **punto de giro documentado**:
 |---|---|
 | cuerpo | centro de la cadera |
 | cabeza | base del cuello |
-| pelo (rizos, 2–3 piezas) | unión con la cabeza, para que boten al andar |
+| pelo (detrás, delante y 2 mechones) | mechones: unión con la cabeza, para que se balanceen al andar |
 | brazo superior / antebrazo / mano | hombro / codo / muñeca |
 | pierna / pie | cadera / tobillo |
 | ojos, pupilas, párpados, bocas | centro (para parpadear, mirar y hablar) |
 
-**Protagonista**: niña astronauta, pelo rubio rizado y voluminoso que se ve a través de un casco
-de cristal tipo pecera, traje espacial de tela con remiendos y piezas de latón, botas grandes y
-mochila propulsora pequeña. Ojos grandes y expresivos. Altura en pantalla ≈ 300 px en primer plano.
+**Protagonista**: niña astronauta, pelo rubio ondulado (media melena hasta la barbilla, raya a un
+lado con flequillo en ola y una horquilla de estrella) que se ve a través de un casco de cristal
+tipo pecera, traje espacial de tela con remiendos y piezas de latón, botas grandes y mochila
+propulsora pequeña. Ojos grandes y expresivos. Altura en pantalla ≈ 300 px en primer plano.
 Bocas para hablar: al menos cerrada, abierta y "o" (sincronización básica con la voz).
 
 Animaciones mínimas: reposo (respirar, parpadear), caminar, coger (alto, medio, bajo), usar

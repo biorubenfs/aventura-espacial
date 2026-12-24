@@ -12,6 +12,7 @@ Módulos:
   arte_personajes.py  Duna, Tuerca y Blub por piezas
   arte_nave.py        interior de la nave (paredes, muebles, objetos)
   arte_puente.py      objetos de P1E1 y piezas de interfaz nuevas
+  arte_menu.py        botones del menú principal y de pausa
 
 Uso (desde la raíz del proyecto):  python3 tools/generar_arte.py
 """
@@ -24,6 +25,7 @@ import arte_personajes
 import arte_puente
 import arte_maquinas
 import arte_invernadero
+import arte_menu
 from arte_base import BIG_PORT, SMALL_PORT, set_folder
 
 
@@ -31,6 +33,7 @@ def main():
     set_folder("comun")
     arte_comun.misc()
     arte_puente.interfaz()
+    arte_menu.todo()
 
     set_folder("personajes/duna")
     arte_personajes.duna()

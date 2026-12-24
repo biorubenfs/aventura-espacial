@@ -24,6 +24,9 @@ Notas:
 - Las capturas y la demo abren una ventana real (no hay modo sin gráficos para renderizar).
   Se cierran solas al terminar `--shot`; **sin `--shot` no se cierran** (usar `timeout`).
 - Redirigir la salida a un archivo: por una tubería Godot no la vuelca hasta salir.
+- Menús: `--abrir=pausa|opciones|salir|inicio` abre ese menú al entrar en un escenario
+  (`--abrir-tras=<s>`, 1 s por defecto; `inicio` vuelve al menú principal); en el menú principal,
+  `--abrir=opciones|nueva|salir`. Sirve para capturas y para probar la pausa a mitad de una frase.
 - Probar un escenario a mitad de la historia: `--flags=p1_rumbo_puesto,tuerca_acompana` y
   `--items=llave`. Los argumentos solo se aplican en el primer escenario que se carga; la captura
   (`--shot`) la hace el autoload `Scenes`, así que funciona aunque la demo cambie de escenario.

@@ -24,7 +24,7 @@ enseña, sin sermones, que ayudar, cuidar y cooperar hace que las cosas salgan b
 
 ## Personajes
 
-- **Protagonista**: niña astronauta de pelo rubio rizado. Casco tipo pecera para que se vean el
+- **Protagonista**: niña astronauta de pelo rubio ondulado. Casco tipo pecera para que se vean el
   pelo y la cara (expresividad). Nombre y personalidad: pendiente (`docs/historia.md`).
 - **Compañero**: propuesta, mantener al robot del prototipo como ayudante. Pendiente de decidir.
 - **Personajes secundarios**: criaturas amables y diferentes entre sí. Ningún villano malvado;
@@ -68,9 +68,17 @@ Sistema de pistas (escalonado, automático):
   inventario hace que la protagonista lo describa (voz + subtítulo).
 - **Zonas táctiles** de al menos **90×90 px** (en 1920×1080). El cursor cambia y el objeto brilla al
   pasar por encima.
-- **Sin menús de texto**: menú principal con dibujos (jugar, continuar). Las **opciones son para
-  adultos**: se abren manteniendo pulsado un botón 3 s (puerta parental).
-- **Guardado automático** al entrar en cada escenario y al resolver cada puzle. Sin partidas manuales.
+- **Menús con dibujos y palabra**: cada botón es un dibujo grande (se entiende sin leer) con su
+  palabra debajo (acompaña a quien empieza a leer y orienta a las personas adultas).
+  - **Menú principal**: Jugar / Continuar (botón grande; continúa la partida guardada si la hay),
+    Nueva partida (solo si hay partida guardada), Opciones y Salir.
+  - **Menú de pausa**: botón ‖ arriba a la derecha en todo momento durante el juego (o Esc). Para
+    el juego y ofrece Seguir jugando, Opciones, Menú principal y Salir.
+  - Lo que no se puede deshacer (**Salir** y **Nueva partida** con partida guardada) pide
+    confirmación: el dibujo de la acción, la pregunta escrita y dos botones grandes ✔ / ✖.
+  - **Opciones** (volúmenes y subtítulos) se abren directamente desde ambos menús.
+- **Guardado automático** al entrar en cada escenario y al resolver cada puzle. **Una sola ranura**,
+  sin partidas manuales. Volver al menú o salir no pierde nada importante.
 - Pantalla de carga breve con una animación, nunca en negro sin más.
 
 ## Diálogos y subtítulos

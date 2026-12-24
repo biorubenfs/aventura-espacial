@@ -22,7 +22,7 @@ assets/
 data/
   textos/textos.csv     todas las frases (clave, es, [en...])
 scenes/
-  menu/                 menú principal, opciones (adultos)
+  menu/                 menú principal
   comun/                componentes reutilizables (.tscn)
   parte1/<escenario>.tscn
 scripts/
@@ -44,6 +44,7 @@ docs/
 | `Dialogue` | `await Dialogue.say(&"NINA", "P1_NAVE_HOLA")`: reproduce la voz, muestra el subtítulo y espera a que acabe o a que se toque. |
 | `Scenes` | Cambio de escenario con transición y pantalla de carga; coloca a la protagonista en el punto de entrada. |
 | `Hints` | Temporizador de inactividad y pistas escalonadas; cada escenario registra sus pistas según su estado. |
+| `PauseMenu` | Botón de pausa (arriba a la derecha) en cualquier escena que no sea el menú principal; Esc también lo abre. Pausa el árbol (`get_tree().paused`) y ofrece seguir, opciones, menú principal y salir. Al volver al menú corta la frase en curso (`Dialogue.stop()`). |
 | `Settings` | Opciones de adultos (volúmenes, subtítulos sí/no, idioma). Guardado en `user://ajustes.cfg`. |
 
 ## Componentes
@@ -56,7 +57,7 @@ docs/
 - **`Character`** (`scripts/componentes/character.gd`): personaje por piezas recortadas, una
   jerarquía de `Sprite2D` con pivotes documentados en `docs/estilo-visual.md`. **Las animaciones son
   procedurales** (tweens y senos en código: andar, respirar, parpadear, mover la boca al hablar,
-  rizos que botan). API con `await`: `walk_to()`, `reach("alto"|"medio"|"bajo")`, `lower_arms()`,
+  mechones de pelo que se balancean). API con `await`: `walk_to()`, `reach("alto"|"medio"|"bajo")`, `lower_arms()`,
   `rub()`, `shake_head()`, `look_up()`, `hop()`, `celebrate()`, `stretch()`, `dance()`,
   `think(icono)` (bocadillo con dibujo) y `hold(textura)`. Escala por profundidad según `y`.
   Escena de Duna: `scenes/comun/duna.tscn`.
@@ -65,10 +66,19 @@ docs/
   los necesita, se cambiará a `NavigationRegion2D`.
 - **Profundidad**: personajes y objetos de suelo dentro de un nodo con `y_sort_enabled`.
 - **`InventoryBar`**: arriba a la izquierda, solo huecos ocupados; `fly_in()` hace volar el objeto.
+  La esquina superior derecha queda libre para el botón de pausa (no poner ahí puntos calientes).
+- **Menús** (`scripts/componentes/`): `BigButton` (dibujo + palabra; en escenas se fijan `picture`,
+  `key`, `icon_size` y `font_size`), `MenuOverlay` (capa que oscurece y bloquea, con panel centrado),
+  `OptionsPanel` (volúmenes y subtítulos) y `ConfirmDialog` (`await confirm.ask(dibujo, clave)` → bool).
+  Los usan el menú principal y `PauseMenu`.
 - **Primeros planos** (consola, vista del telescopio): `CanvasLayer` que crea el propio escenario.
 - **Compañero** (Tuerca): si la escena tiene un `%Tuerca` se usa ese; si no y está activa la bandera
-  `tuerca_acompana`, `Scenario` lo crea junto a Duna. Le sigue mientras `companion_follows` sea true
-  (los escenarios lo ponen a false cuando lo dirigen) y al tocarlo llama a `touch_companion()`.
+  `tuerca_acompana`, `Scenario` lo crea junto a Duna al entrar. **No la sigue por la sala** (distrae):
+  se queda quieto y solo se gira para mirarla cuando ella se para (mientras `companion_free` sea true;
+  los escenarios lo ponen a false cuando lo dirigen). Solo camina cuando el puzle o la historia lo
+  necesitan (abrir la caja, salir con Duna por una puerta); si hace falta algo de él, es Duna quien se
+  acerca. Al entrar se coloca cerca de Duna donde su cuerpo tape menos puntos calientes
+  (`companion_spot()`), para no esconder puertas ni objetos. Al tocarlo se llama a `touch_companion()`.
 - **Escenas nuevas**: la primera versión se genera con `tools/escenas/<escenario>.py` (ayudas en
   `tools/tscn.py`); después se retocan en el editor y ya no se regeneran.
 
@@ -142,6 +152,9 @@ El prototipo actual usa unos 200 MB de RAM y va a 60 FPS.
   nombres de `Hotspot` o pasos propios del escenario, como `consola:0-1-3`), `--hints-fast` para
   ver las pistas diez veces antes y `--shot=<png> --shot-delay=<s>` para capturas.
   Ver `docs/flujo-de-trabajo.md`.
+- **Pausa**: con el menú de pausa abierto el árbol está en pausa. Los temporizadores del juego se crean
+  con `get_tree().create_timer(s, false)` para que también se paren (por defecto siguen corriendo).
+  Los tweens creados con `create_tween()` desde un nodo ya se paran solos.
 - **Cuidado con `await tw.finished`**: si entre crear el tween y esperarlo hay otro `await` (una
   frase, por ejemplo), el tween puede haber terminado ya y la espera no vuelve nunca. Usar
   `if tw.is_running(): await tw.finished`.

@@ -23,8 +23,8 @@ const CURSOR_ACTIVE := preload("res://assets/art/comun/cursor_activo.svg")
 var player: Character
 ## Tuerca, si está en la escena o acompaña a Duna. null si no.
 var companion: Character
-## Si es false, Tuerca no sigue a Duna (el escenario lo está dirigiendo).
-var companion_follows := true
+## Si es false, el escenario está dirigiendo a Tuerca (y no se gira solo a mirar a Duna).
+var companion_free := true
 var inventory: InventoryBar
 var busy := false
 var demo := false
@@ -82,7 +82,7 @@ func _setup_companion() -> void:
 		companion = (load(COMPANION_SCENE) as PackedScene).instantiate() as Character
 		companion.name = "Tuerca"
 		player.add_sibling(companion)
-		companion.position = clamp_to_walk(player.position + Vector2(-player.facing * 170.0, -12.0))
+		companion.position = companion_spot()
 		companion.set_facing(player.facing)
 	if companion and companion.get_node_or_null("Toque") == null:
 		var h := Hotspot.new()
@@ -99,22 +99,48 @@ func _setup_companion() -> void:
 		companion.add_child(h)
 
 
-## Punto junto a Duna donde se coloca Tuerca.
+## Punto junto a Duna donde se coloca Tuerca al entrar. Como luego no se mueve, se busca el sitio
+## cercano donde su cuerpo tape menos puntos calientes (lo ideal, ninguno): así lo que quede detrás
+## de él se sigue pudiendo tocar por la parte que se ve.
 func companion_spot() -> Vector2:
-	return clamp_to_walk(player.position + Vector2(-player.facing * 170.0, -12.0))
+	var best := player.position
+	var best_cover := INF
+	for i in range(16):  # detrás de Duna, delante, un poco más lejos... (pasos de 60 px)
+		var dx := (170.0 + 60.0 * float(i / 2)) * (-1.0 if i % 2 == 0 else 1.0)
+		for dy in [-12.0, 60.0]:
+			var p := clamp_to_walk(player.position + Vector2(dx * player.facing, dy))
+			if p.distance_to(player.position) < 120.0:
+				continue  # el suelo se acaba: quedaría encima de Duna
+			var cover := _hotspot_cover(p)
+			if cover < best_cover:
+				best = p
+				best_cover = cover
+				if cover == 0:
+					return best
+	return best
 
 
+## Cuántos puntos de la silueta de Tuerca (de pie en p) caen sobre puntos calientes ajenos.
+func _hotspot_cover(p: Vector2) -> int:
+	var n := 0
+	for y in [-40.0, -140.0, -240.0, -340.0, -440.0]:
+		for x in [-80.0, 0.0, 80.0]:
+			var h := hotspot_at(p + Vector2(x, y))
+			if h and not (companion and companion.is_ancestor_of(h)):
+				n += 1
+	return n
+
+
+## Tuerca no sigue a Duna por la sala (distrae): se queda quieto donde entró y solo se gira
+## para mirarla cuando ella se para. Los escenarios lo mueven solo cuando hace falta.
 func _update_companion() -> void:
-	if companion == null or not companion_follows or companion.walking:
+	if companion == null or not companion_free or companion.walking or player.walking:
 		return
 	if not GameState.has_flag(COMPANION_FLAG):
 		return
-	var target := companion_spot()
-	var d := companion.position.distance_to(target)
-	if d > 160.0 and (not player.walking or d > 420.0):
-		await companion.walk_to(target)
-		if companion_follows:
-			companion.face_towards(player.position.x)
+	var dx := player.position.x - companion.position.x
+	if absf(dx) > 40.0 and signf(dx) != float(companion.facing):
+		companion.face_towards(player.position.x)
 
 
 ## Tuerca reacciona cuando lo tocan (cada escenario puede cambiarlo).
@@ -324,7 +350,7 @@ func _run_demo() -> void:
 			push_warning("Paso de demo desconocido: " + step)
 			continue
 		await activate(h)
-		await get_tree().create_timer(0.15).timeout
+		await get_tree().create_timer(0.15, false).timeout
 	print("DEMO_OK flags=%s inventario=%s" % [GameState.flags, GameState.inventory])
 	demo = false
 

@@ -21,6 +21,7 @@ Audio="*res://scripts/autoload/audio.gd"
 Dialogue="*res://scripts/autoload/dialogue.gd"
 Scenes="*res://scripts/autoload/scenes.gd"
 Hints="*res://scripts/autoload/hints.gd"
+PauseMenu="*res://scripts/autoload/pause_menu.gd"
 
 [display]
 
