@@ -35,3 +35,4 @@ Cada decisión: fecha, qué se decide y por qué. Las más recientes, abajo.
 | 2026-12-23 | Tuerca sigue a Duna automáticamente desde que se une (bandera `tuerca_acompana`, lógica en `Scenario`) | Evita repetir código en cada escenario |
 | 2026-12-23 | Pilas del motor: se coge una de la estantería y Duna prueba a meterla en el siguiente hueco libre (pequeña → grande) | Sin arrastrar ni elegir hueco; el error es un «boing» y la pila vuelve sola |
 | 2026-12-23 | Las frutas de Blub se quedan en el inventario al acabar la Parte 1 | Pueden servir más adelante (dar de comer a Blub) |
+| 2026-12-24 | Se descarta la primera implementación de la Parte 2 (faro, mina, paso); el juego se queda de momento solo con la Parte 1 | Al usuario no le convenció cómo quedó. Copia en la rama `parte2-descartada` por si se quiere recuperar algo |

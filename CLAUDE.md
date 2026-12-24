@@ -66,6 +66,9 @@ Arquitectura definitiva (autoloads, `Hotspot`, `Character`, `Scenario` con compa
 `InventoryBar`). Código de referencia: `scripts/parte1/*.gd`; escenas generadas con
 `tools/escenas/*.py`.
 
+La primera versión de la Parte 2 se descartó (rama `parte2-descartada`); no continuar con ella
+sin hablarlo antes con el usuario.
+
 Siguiente: Parte 2 (`docs/historia.md`, «Parte 2 en detalle»): la nave como mapa para viajar entre
 lugares, P2E1 faro, P2E2 mina, P2E3 paso de las rocas. Pendiente también: voces sintéticas (más
 adelante, decisión del usuario) y el álbum de la nave. Arte y sonidos provisionales (`tools/`).
