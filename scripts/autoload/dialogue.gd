@@ -3,12 +3,16 @@ extends CanvasLayer
 ##
 ##   await Dialogue.say("DUNA", "P1_PUENTE_BUENOS_DIAS")
 ##
-## Si existe assets/voz/<idioma>/<CLAVE>.ogg se reproduce y la frase dura lo que dura
-## la voz; si no, dura un tiempo proporcional a su longitud. Tocar el subtítulo repite
-## la frase; tocar en cualquier otro sitio la adelanta.
+## Si existe assets/voz/<idioma>/<CLAVE>.ogg se reproduce; si no, se calcula una duración
+## proporcional a la longitud. Con los subtítulos visibles la frase se queda en pantalla hasta
+## que se hace clic (aparece una flecha que bota cuando termina de hablar), para leer sin
+## prisa. Sin subtítulos, o en las demos (auto_advance), pasa sola al acabar la voz.
+## Tocar el retrato repite la frase; tocar en cualquier otro sitio pasa a la siguiente.
 
 signal line_started(speaker: String, key: String)
 signal line_finished(speaker: String, key: String)
+## El personaje empieza (true) o deja (false) de hablar: mueve la boca solo mientras suena.
+signal talking_changed(speaker: String, on: bool)
 
 const PORTRAITS := {
 	"DUNA": "res://assets/art/personajes/retratos/retrato_duna.svg",
@@ -17,8 +21,15 @@ const PORTRAITS := {
 }
 const INK := Color("2b1d15")
 
+## Tiempo tras aparecer una frase en el que un clic no la pasa (evita saltarla sin querer).
+const SKIP_GUARD_MS := 350
+## Sin voz, la flecha de «siguiente» aparece pasado este tiempo.
+const ARROW_DELAY := 1.0
+
 ## Multiplicador de velocidad (las demos automáticas lo suben).
 var speed := 1.0
+## Si es true las frases pasan solas al terminar (demos automáticas).
+var auto_advance := false
 var active := false
 
 var _blocker: Control
@@ -26,7 +37,9 @@ var _panel: PanelContainer
 var _portrait: TextureRect
 var _label: Label
 var _voice: AudioStreamPlayer
+var _arrow: NextArrow
 var _skip := false
+var _skip_allowed_at := 0
 var _restart := false
 var _warned := {}
 ## Cambia con stop(): las frases que esperaban turno ya no se dicen.
@@ -78,6 +91,12 @@ func _ready() -> void:
 	_label.add_theme_color_override("font_color", INK)
 	_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_child(_label)
+	_arrow = NextArrow.new()
+	_arrow.custom_minimum_size = Vector2(56, 56)
+	_arrow.size_flags_vertical = Control.SIZE_SHRINK_END
+	_arrow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_arrow.modulate.a = 0.0
+	row.add_child(_arrow)
 
 	_voice = AudioStreamPlayer.new()
 	_voice.bus = &"Voz"
@@ -106,9 +125,15 @@ func say(speaker: String, key: String) -> void:
 		duration = voice.get_length() + 0.3
 	Audio.duck(true)
 	line_started.emit(speaker, key)
+	talking_changed.emit(speaker, true)
 	_pop_in()
+	var wait_click := Settings.subtitles and not auto_advance
+	var arrow_at := duration if voice else minf(ARROW_DELAY, duration)
+	var talking := true
+	_arrow.modulate.a = 0.0
 	_skip = false
 	_restart = true
+	_skip_allowed_at = Time.get_ticks_msec() + SKIP_GUARD_MS
 	var t := 0.0
 	while not _skip:
 		if _restart:
@@ -116,12 +141,23 @@ func say(speaker: String, key: String) -> void:
 			t = 0.0
 			if voice:
 				_voice.play()
+			if not talking:
+				talking = true
+				talking_changed.emit(speaker, true)
 		await get_tree().process_frame
 		if not get_tree().paused:  # con el menú de pausa abierto la frase espera
 			t += get_process_delta_time() * speed
 		if t >= duration:
-			break
+			if not wait_click:
+				break
+			if talking:
+				talking = false
+				talking_changed.emit(speaker, false)
+		if wait_click and t >= arrow_at and _arrow.modulate.a == 0.0:
+			create_tween().tween_property(_arrow, "modulate:a", 1.0, 0.25)
 	_voice.stop()
+	if talking:
+		talking_changed.emit(speaker, false)
 	_blocker.visible = false
 	Audio.duck(false)
 	active = false
@@ -163,7 +199,24 @@ func _pop_in() -> void:
 
 func _on_blocker_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		if _panel.visible and _panel.get_global_rect().has_point(event.position):
+		if _panel.visible and _portrait.visible and _portrait.get_global_rect().has_point(event.position):
 			_restart = true
-		else:
+		elif Time.get_ticks_msec() >= _skip_allowed_at:
 			_skip = true
+
+
+## Flecha de «siguiente» que bota en la esquina del subtítulo: avisa de que se puede seguir.
+class NextArrow extends Control:
+	var _t := 0.0
+
+	func _process(delta: float) -> void:
+		_t += delta
+		queue_redraw()
+
+	func _draw() -> void:
+		var dy := -absf(sin(_t * 4.0)) * 8.0
+		var c := size / 2.0 + Vector2(0, dy)
+		var pts := PackedVector2Array([c + Vector2(-20, -12), c + Vector2(20, -12), c + Vector2(0, 15)])
+		draw_colored_polygon(pts, Color("e07a2e"))
+		pts.append(pts[0])
+		draw_polyline(pts, INK, 4.0, true)

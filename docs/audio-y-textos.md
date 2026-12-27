@@ -31,14 +31,18 @@ invita a relacionar lo que se oye con lo escrito y a querer aprender a leer.
 - **Mayúsculas y minúsculas** según la ortografía normal; sin conversión al mostrar.
 - **Sin resaltado palabra a palabra** por ahora (posible mejora futura: está en `docs/decisiones.md`).
 - Retrato pequeño del personaje que habla a la izquierda del subtítulo (identifica sin leer).
-- Tocar el subtítulo repite la frase; tocar en otro sitio la adelanta.
+- La frase espera a un clic para pasar a la siguiente; al terminar la voz (o al segundo, si no
+  hay voz) aparece una flecha naranja que bota en la esquina derecha. Un clic en los primeros
+  0,35 s se ignora para no saltar frases sin querer. Sin subtítulos o en las demos
+  (`Dialogue.auto_advance`) pasan solas.
+- Tocar el retrato repite la frase; tocar en cualquier otro sitio la adelanta.
 - Máximo 3 líneas en pantalla; si una frase no cabe, dividirla en dos claves por un punto natural.
 
 ## Voces
 
 - Un archivo por clave: `assets/voz/es/<CLAVE>.ogg` (Ogg Vorbis, mono, 44,1 kHz, normalizado a −16 LUFS).
-- Si falta el audio de una clave, el juego no falla: muestra el subtítulo durante un tiempo
-  proporcional a su longitud y avisa en la consola.
+- Si falta el audio de una clave, el juego no falla: el personaje «habla» durante un tiempo
+  proporcional a la longitud de la frase y avisa en la consola.
 - Voces provisionales: pendiente de decidir (opciones: grabar con voces reales, síntesis de voz).
   En el equipo existe `spd-say`, pero no hay motores de voz de calidad instalados.
   No instalar nada sin preguntar.

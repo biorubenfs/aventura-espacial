@@ -57,7 +57,7 @@ func _ready() -> void:
 	_torso_y = torso.position.y
 	if chest:
 		_chest_alpha = chest.modulate.a
-	Dialogue.line_started.connect(func(sp: String, _k: String): if sp == speaker_id: _talking = true)
+	Dialogue.talking_changed.connect(_on_talking_changed)
 	Dialogue.line_finished.connect(func(sp: String, _k: String): if sp == speaker_id: _set_talking_off())
 	_update_scale()
 
@@ -122,6 +122,15 @@ func _update_mouth(delta: float) -> void:
 		if _mouth_in <= 0.0:
 			_mouth_in = randf_range(0.08, 0.15)
 			mouth.texture = mouth_textures[[1, 2, 1, 0][randi() % 4]]
+
+
+func _on_talking_changed(sp: String, on: bool) -> void:
+	if sp != speaker_id:
+		return
+	if on:
+		_talking = true
+	else:
+		_set_talking_off()
 
 
 func _set_talking_off() -> void:

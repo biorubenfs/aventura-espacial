@@ -89,8 +89,11 @@ Detalle técnico en `docs/audio-y-textos.md`. Reglas de diseño:
 - Vocabulario sencillo y concreto. Humor amable y onomatopeyas.
 - **Subtítulos siempre visibles** por defecto, con **mayúsculas y minúsculas** según la ortografía
   normal. Sin resaltado palabra a palabra por ahora.
-- Tocar el subtítulo lo vuelve a reproducir.
-- Los diálogos no bloquean más de lo necesario y se pueden adelantar con un toque.
+- **Las frases avanzan con un clic**: cada una se queda en pantalla el tiempo que haga falta para
+  leerla. Cuando el personaje termina de hablar, una flecha que bota en la esquina del subtítulo
+  avisa de que se puede seguir. Sin subtítulos, las frases pasan solas al acabar la voz.
+- Tocar el retrato de quien habla repite la frase; tocar en cualquier otro sitio pasa a la siguiente
+  (también se puede adelantar mientras habla).
 
 ## Accesibilidad y bienestar
 

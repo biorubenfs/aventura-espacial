@@ -17,6 +17,7 @@ func _ready() -> void:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--demo"):
 			Dialogue.speed = 8.0
+			Dialogue.auto_advance = true
 			GameState.save_enabled = false
 	Audio.ambient("motor", -16.0)
 	await get_tree().create_timer(0.8, false).timeout
