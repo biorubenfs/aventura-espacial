@@ -21,6 +21,7 @@ const PORTRAITS := {
 	"DUNA": "res://assets/art/personajes/retratos/retrato_duna.svg",
 	"BLUB": "res://assets/art/personajes/retratos/retrato_blub.svg",
 	"TUERCA": "res://assets/art/personajes/retratos/retrato_tuerca.svg",
+	"GASOLIN": "res://assets/art/personajes/retratos/retrato_gasolin.svg",
 }
 const INK := Color("2b1d15")
 

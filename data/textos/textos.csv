@@ -139,3 +139,67 @@ P2_VUELO_GOLPE_2,"¡Ups! No pasa nada, seguimos."
 P2_VUELO_GOLPE_3,Bip… nave… bien.
 P2_VUELO_RESERVA,"¡Bip, bip! Reserva."
 P2_VUELO_LLEGADA,¡Ahí está la estación de servicio! ¡Lo hemos conseguido!
+OBJETO_CEPILLO,Un cepillo con el palo muy largo.
+OBJETO_CABLE,Un cable para cargar baterías.
+OBJETO_MANGUERA,La manguera del surtidor.
+P2_ESTACION_LLEGADA,¿Hola? ¿Hay alguien?
+P2_ESTACION_VACIA,Qué raro. Está todo apagado.
+P2_ESTACION_POLVO,Bip… polvo. Paneles… sucios.
+P2_ESTACION_PANELES,Los paneles del tejado dan la luz. ¡Hay que limpiarlos!
+P2_ESTACION_CEPILLO,¡Un cepillo largo! Sirve para limpiar.
+P2_ESTACION_NO_LLEGO,"No llego al tejado. ¿Me ayudas, Tuerca?"
+P2_ESTACION_TUERCA_ESTIRA,¡Brazos largos! ¡Ñiiic!
+P2_ESTACION_LIMPIO,"¡Bip! ¡Limpio!"
+P2_ESTACION_LUZ,¡Ha vuelto la luz! ¡Y la puerta se ha abierto!
+P2_ESTACION_PUERTA_CERRADA,La puerta no se abre. No hay luz.
+P2_ESTACION_TANQUES,¿Cuál de los tres tendrá combustible?
+P2_ESTACION_BOOONG,Booong… vacío.
+P2_ESTACION_PLOF,¡Plof! ¡Este!
+P2_ESTACION_TANQUE_BUENO,¡En este tanque queda combustible! Se mueve por la ventanita.
+P2_ESTACION_SURTIDOR_APAGADO,El surtidor está apagado. No sale nada.
+P2_ESTACION_MANGUERA,¡El surtidor ya funciona! Cojo la manguera.
+P2_ESTACION_NAVE,Nuestra nave tiene el depósito vacío.
+P2_ESTACION_LLENAR,"¡Glu, glu, glu! ¡El depósito está lleno!"
+P2_ESTACION_TUNEL,"¡Bip! ¡Tuerca, limpito!"
+P2_ESTACION_BLUB,"¡Ya casi está, Blub! Espéranos en la nave."
+P2_ESTACION_PISTA_CEPILLO,Necesito algo largo para llegar al tejado.
+P2_ESTACION_PISTA_PANELES,Los paneles están llenos de polvo.
+P2_ESTACION_PISTA_TUERCA_PANEL,Tuerca… brazos… largos.
+P2_ESTACION_PISTA_PUERTA,¿Habrá alguien dentro de la estación?
+P2_ESTACION_PISTA_TUERCA_TANQUE,"Toc, toc… ¿Este?"
+P2_ESTACION_PISTA_MANGUERA,Hay que coger la manguera del surtidor.
+P2_ESTACION_PISTA_NAVE,La manguera va en la tapa del depósito de la nave.
+P2_GASOLIN_PISTA_TAPA,La tapa del depósito está aquí. ¡Glu-glu!
+P2_GASOLIN_REGALO,"Esto es para ti, Tuerca. Una luz de colores para el viaje."
+P2_TUERCA_LUZ,"¡Bip! ¡Rojo, amarillo, azul! ¡Gracias, Gasolin!"
+P2_GASOLIN_ADIOS,"¡Buen viaje, amigos! ¡Volved cuando queráis!"
+P2_ESTACION_DESPEDIDA,"¡Adiós, Gasolin! ¡Gracias por todo!"
+P2_TIENDA_HOLA,"¡Hola, señor robot! ¿Está dormido?"
+P2_TIENDA_PILA,Pobrecito. Se ha quedado sin batería.
+P2_TIENDA_CABLE,¡Un cable para cargar baterías!
+P2_TIENDA_ENCHUFAR,Un poco de energía y estarás como nuevo.
+P2_GASOLIN_DESPIERTA,¡Uaaah! ¡Clientes! ¡Bienvenidos a mi estación!
+P2_GASOLIN_PRESENTA,Me llamo Gasolin. ¡Glu-glu!
+P2_TIENDA_PRESENTA,Yo soy Duna. Y este es mi amigo Tuerca.
+P2_GASOLIN_TORMENTA,La tormenta lo llenó todo de polvo. Y yo me quedé dormido.
+P2_GASOLIN_GRACIAS,Me habéis despertado. ¡Muchas gracias!
+P2_TIENDA_PIDE,Necesitamos combustible para llevar a Blub a su casa.
+P2_GASOLIN_TUBERIAS,Solo queda combustible en un tanque. Hay que llevarlo por las tuberías hasta el surtidor.
+P2_GASOLIN_NO_ME_ACUERDO,¿Qué tanque tenía combustible? No me acuerdo…
+P2_TIENDA_AVERIGUAR,¡Yo lo averiguo! Voy a mirar los tanques.
+P2_GASOLIN_ESE,¿El tanque amarillo de la estrella? ¡Claro! ¡Ese es!
+P2_TIENDA_TUBERIAS,Hay que hacer un camino con las tuberías.
+P2_TIENDA_TABLERO_CERRADO,Está cerrado con tornillos.
+P2_GASOLIN_COMBUSTIBLE,¡Ya corre el combustible! ¡Glu-glu!
+P2_GASOLIN_A_REPOSTAR,¡Vamos fuera a llenar el depósito!
+P2_GASOLIN_CHARLA,¡Qué alegría tener visita!
+P2_TIENDA_CHICLE,¡Una pompa de chicle gigante!
+P2_TIENDA_PISTA_CABLE,Ese robot necesita energía. ¿Hay algo para cargarlo?
+P2_TIENDA_PISTA_TABLERO,Hay que girar las tuberías del tablero.
+P2_TIENDA_PISTA_SALIR,¡Ahora a llenar el depósito de la nave!
+P2_TIENDA_PISTA_TUERCA_CABLE,Bip… cable… enchufe.
+P2_GASOLIN_PISTA_GIRAR,Mira. Se gira así.
+P2_DESPEGUE_CUENTA,Tres… dos… uno… ¡Despegue!
+P2_DESPEGUE_ADIOS,"¡Adiós, Gasolin! ¡Rumbo a la casa de Blub!"
+P2_DESPEGUE_ESTRELLA,¡Mira! ¡Se ha encendido la segunda estrella del mapa!
+P2_DESPEGUE_FIN,¡Segunda parte terminada!

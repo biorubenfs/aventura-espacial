@@ -1,0 +1,531 @@
+[gd_scene load_steps=50 format=3]
+
+[ext_resource type="Script" path="res://scripts/parte2/estacion.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/art/parte2/fondo_estacion.svg" id="2"]
+[ext_resource type="Texture2D" path="res://assets/art/parte2/tunel_lavado.svg" id="3"]
+[ext_resource type="Texture2D" path="res://assets/art/parte2/rodillo.svg" id="4"]
+[ext_resource type="Texture2D" path="res://assets/art/parte2/patas_nave.svg" id="5"]
+[ext_resource type="Texture2D" path="res://assets/art/parte1/nave_exterior.svg" id="6"]
+[ext_resource type="Texture2D" path="res://assets/art/parte2/tapa_deposito.svg" id="7"]
+[ext_resource type="Texture2D" path="res://assets/art/parte2/marquesina.svg" id="8"]
+[ext_resource type="Texture2D" path="res://assets/art/parte2/surtidor.svg" id="9"]
+[ext_resource type="Texture2D" path="res://assets/art/parte2/pantalla_surtidor.svg" id="10"]
+[ext_resource type="Texture2D" path="res://assets/art/parte2/manguera.svg" id="11"]
+[ext_resource type="Texture2D" path="res://assets/art/parte2/letrero.svg" id="12"]
+[ext_resource type="Texture2D" path="res://assets/art/parte2/letrero_luces.svg" id="13"]
+[ext_resource type="Texture2D" path="res://assets/art/parte2/estrella_colgando.svg" id="14"]
+[ext_resource type="Texture2D" path="res://assets/art/parte2/tanque_rojo.svg" id="15"]
+[ext_resource type="Texture2D" path="res://assets/art/parte2/tanque_amarillo.svg" id="16"]
+[ext_resource type="Texture2D" path="res://assets/art/parte2/tanque_azul.svg" id="17"]
+[ext_resource type="Texture2D" path="res://assets/art/parte2/liquido.svg" id="18"]
+[ext_resource type="Shader" path="res://shaders/grime.gdshader" id="19"]
+[ext_resource type="Texture2D" path="res://assets/art/parte2/edificio.svg" id="20"]
+[ext_resource type="Texture2D" path="res://assets/art/parte2/puerta_hoja.svg" id="21"]
+[ext_resource type="Texture2D" path="res://assets/art/parte2/panel_solar.svg" id="22"]
+[ext_resource type="Texture2D" path="res://assets/art/parte2/polvo_panel.svg" id="23"]
+[ext_resource type="Texture2D" path="res://assets/art/parte2/cepillo.svg" id="24"]
+[ext_resource type="Texture2D" path="res://assets/art/parte2/muneco.svg" id="25"]
+[ext_resource type="PackedScene" path="res://scenes/comun/gasolin.tscn" id="26"]
+[ext_resource type="PackedScene" path="res://scenes/comun/duna.tscn" id="27"]
+[ext_resource type="Texture2D" path="res://assets/art/comun/vineta.svg" id="28"]
+[ext_resource type="Script" path="res://scripts/componentes/hotspot.gd" id="29"]
+
+[sub_resource type="CanvasItemMaterial" id="s1"]
+blend_mode = 1
+
+[sub_resource type="FastNoiseLite" id="s2"]
+noise_type = 1
+frequency = 0.012
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="s3"]
+width = 512
+height = 512
+seamless = true
+noise = SubResource("s2")
+
+[sub_resource type="ShaderMaterial" id="s4"]
+shader = ExtResource("19")
+shader_parameter/noise_tex = SubResource("s3")
+
+[sub_resource type="RectangleShape2D" id="s5"]
+size = Vector2(260, 330)
+
+[sub_resource type="RectangleShape2D" id="s6"]
+size = Vector2(100, 260)
+
+[sub_resource type="RectangleShape2D" id="s7"]
+size = Vector2(150, 380)
+
+[sub_resource type="CircleShape2D" id="s8"]
+radius = 60
+
+[sub_resource type="RectangleShape2D" id="s9"]
+size = Vector2(480, 240)
+
+[sub_resource type="RectangleShape2D" id="s10"]
+size = Vector2(170, 290)
+
+[sub_resource type="RectangleShape2D" id="s11"]
+size = Vector2(90, 170)
+
+[sub_resource type="RectangleShape2D" id="s12"]
+size = Vector2(190, 140)
+
+[sub_resource type="RectangleShape2D" id="s13"]
+size = Vector2(100, 260)
+
+[sub_resource type="RectangleShape2D" id="s14"]
+size = Vector2(100, 260)
+
+[sub_resource type="RectangleShape2D" id="s15"]
+size = Vector2(100, 260)
+
+[sub_resource type="RectangleShape2D" id="s16"]
+size = Vector2(170, 320)
+
+[sub_resource type="RectangleShape2D" id="s17"]
+size = Vector2(140, 200)
+
+[sub_resource type="RectangleShape2D" id="s18"]
+size = Vector2(140, 100)
+
+[sub_resource type="RectangleShape2D" id="s19"]
+size = Vector2(140, 100)
+
+[sub_resource type="RectangleShape2D" id="s20"]
+size = Vector2(140, 100)
+
+[node name="Estacion" type="Node2D"]
+script = ExtResource("1")
+
+[node name="Fondo" type="Sprite2D" parent="."]
+position = Vector2(960, 540)
+texture = ExtResource("2")
+
+[node name="TunelLavado" type="Sprite2D" parent="."]
+position = Vector2(150, 870)
+texture = ExtResource("3")
+centered = false
+offset = Vector2(-150, -396)
+unique_name_in_owner = true
+
+[node name="Rodillo0" type="Sprite2D" parent="."]
+position = Vector2(70, 730)
+texture = ExtResource("4")
+unique_name_in_owner = true
+region_enabled = true
+region_rect = Rect2(0, 0, 50, 240)
+texture_repeat = 2
+
+[node name="Rodillo1" type="Sprite2D" parent="."]
+position = Vector2(230, 730)
+texture = ExtResource("4")
+unique_name_in_owner = true
+region_enabled = true
+region_rect = Rect2(0, 0, 50, 240)
+texture_repeat = 2
+
+[node name="Nave" type="Node2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(640, 690)
+
+[node name="Patas" type="Sprite2D" parent="Nave"]
+position = Vector2(0, 140)
+texture = ExtResource("5")
+
+[node name="Cuerpo" type="Sprite2D" parent="Nave"]
+position = Vector2(0, 0)
+texture = ExtResource("6")
+
+[node name="Tapa" type="Sprite2D" parent="Nave"]
+position = Vector2(-10, 70)
+texture = ExtResource("7")
+unique_name_in_owner = true
+
+[node name="Marquesina" type="Sprite2D" parent="."]
+position = Vector2(1000, 870)
+texture = ExtResource("8")
+centered = false
+offset = Vector2(-160, -466)
+
+[node name="Surtidor" type="Sprite2D" parent="."]
+position = Vector2(1000, 875)
+texture = ExtResource("9")
+centered = false
+offset = Vector2(-85, -296)
+unique_name_in_owner = true
+
+[node name="PantallaSurtidor" type="Sprite2D" parent="."]
+position = Vector2(1000, 649)
+texture = ExtResource("10")
+unique_name_in_owner = true
+visible = false
+
+[node name="Manguera" type="Sprite2D" parent="."]
+position = Vector2(1072, 690)
+texture = ExtResource("11")
+centered = false
+offset = Vector2(-14, 0)
+unique_name_in_owner = true
+
+[node name="Letrero" type="Sprite2D" parent="."]
+position = Vector2(1000, 520)
+texture = ExtResource("12")
+unique_name_in_owner = true
+
+[node name="LetreroLuces" type="Sprite2D" parent="."]
+position = Vector2(1000, 520)
+texture = ExtResource("13")
+unique_name_in_owner = true
+material = SubResource("s1")
+visible = false
+
+[node name="EstrellaColgando" type="Sprite2D" parent="."]
+position = Vector2(940, 576)
+texture = ExtResource("14")
+centered = false
+offset = Vector2(-35, -4)
+unique_name_in_owner = true
+rotation = 0.5
+
+[node name="Tanque0" type="Sprite2D" parent="."]
+position = Vector2(1230, 800)
+texture = ExtResource("15")
+centered = false
+offset = Vector2(-50, -266)
+unique_name_in_owner = true
+
+[node name="Tanque1" type="Sprite2D" parent="."]
+position = Vector2(1335, 800)
+texture = ExtResource("16")
+centered = false
+offset = Vector2(-50, -266)
+unique_name_in_owner = true
+
+[node name="Tanque2" type="Sprite2D" parent="."]
+position = Vector2(1440, 800)
+texture = ExtResource("17")
+centered = false
+offset = Vector2(-50, -266)
+unique_name_in_owner = true
+
+[node name="Liquido" type="Sprite2D" parent="."]
+position = Vector2(1335, 686)
+texture = ExtResource("18")
+unique_name_in_owner = true
+
+[node name="Edificio" type="Sprite2D" parent="."]
+position = Vector2(1710, 850)
+texture = ExtResource("20")
+centered = false
+offset = Vector2(-210, -556)
+material = SubResource("s4")
+
+[node name="PuertaIzq" type="Sprite2D" parent="."]
+position = Vector2(1602, 754)
+texture = ExtResource("21")
+unique_name_in_owner = true
+
+[node name="PuertaDer" type="Sprite2D" parent="."]
+position = Vector2(1658, 754)
+texture = ExtResource("21")
+unique_name_in_owner = true
+flip_h = true
+
+[node name="Panel0" type="Sprite2D" parent="."]
+position = Vector2(1570, 330)
+texture = ExtResource("22")
+unique_name_in_owner = true
+
+[node name="Polvo0" type="Sprite2D" parent="."]
+position = Vector2(1570, 330)
+texture = ExtResource("23")
+unique_name_in_owner = true
+
+[node name="Panel1" type="Sprite2D" parent="."]
+position = Vector2(1710, 330)
+texture = ExtResource("22")
+unique_name_in_owner = true
+
+[node name="Polvo1" type="Sprite2D" parent="."]
+position = Vector2(1710, 330)
+texture = ExtResource("23")
+unique_name_in_owner = true
+
+[node name="Panel2" type="Sprite2D" parent="."]
+position = Vector2(1840, 330)
+texture = ExtResource("22")
+unique_name_in_owner = true
+
+[node name="Polvo2" type="Sprite2D" parent="."]
+position = Vector2(1840, 330)
+texture = ExtResource("23")
+unique_name_in_owner = true
+
+[node name="Profundidad" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Cepillo" type="Sprite2D" parent="Profundidad"]
+position = Vector2(330, 875)
+texture = ExtResource("24")
+centered = false
+offset = Vector2(-35, -276)
+unique_name_in_owner = true
+rotation = 0.12
+
+[node name="Muneco" type="Sprite2D" parent="Profundidad"]
+position = Vector2(440, 890)
+texture = ExtResource("25")
+centered = false
+offset = Vector2(-75, -396)
+unique_name_in_owner = true
+
+[node name="Gasolin" parent="Profundidad" instance=ExtResource("26")]
+unique_name_in_owner = true
+position = Vector2(1190, 905)
+visible = false
+
+[node name="Duna" parent="Profundidad" instance=ExtResource("27")]
+unique_name_in_owner = true
+position = Vector2(760, 950)
+
+[node name="Manguerazo" type="Line2D" parent="."]
+unique_name_in_owner = true
+visible = false
+width = 12.0
+default_color = Color(0.24, 0.23, 0.19, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="Vineta" type="Sprite2D" parent="."]
+position = Vector2(960, 540)
+texture = ExtResource("28")
+
+[node name="Luz" type="CanvasModulate" parent="."]
+unique_name_in_owner = true
+color = Color(0.78, 0.78, 0.86, 1)
+
+[node name="WalkArea" type="Polygon2D" parent="."]
+unique_name_in_owner = true
+color = Color(0.2, 1, 0.4, 0.25)
+polygon = PackedVector2Array(60, 880, 1860, 880, 1900, 1010, 20, 1010)
+
+[node name="Entradas" type="Node2D" parent="."]
+unique_name_in_owner = true
+
+[node name="Inicio" type="Marker2D" parent="Entradas"]
+position = Vector2(760, 950)
+
+[node name="DesdeTienda" type="Marker2D" parent="Entradas"]
+position = Vector2(1630, 920)
+scale = Vector2(-1, 1)
+
+[node name="Puntos" type="Node2D" parent="."]
+
+[node name="Tunel" type="Area2D" parent="Puntos"]
+position = Vector2(150, 700)
+script = ExtResource("29")
+highlight = NodePath("../../TunelLavado")
+facing = -1
+stand = NodePath("Espera")
+
+[node name="Forma" type="CollisionShape2D" parent="Puntos/Tunel"]
+shape = SubResource("s5")
+
+[node name="Espera" type="Marker2D" parent="Puntos/Tunel"]
+position = Vector2(180, 235)
+
+[node name="Cepillo" type="Area2D" parent="Puntos"]
+position = Vector2(330, 760)
+script = ExtResource("29")
+highlight = NodePath("../../Profundidad/Cepillo")
+facing = -1
+stand = NodePath("Espera")
+pick_priority = 1
+
+[node name="Forma" type="CollisionShape2D" parent="Puntos/Cepillo"]
+shape = SubResource("s6")
+
+[node name="Espera" type="Marker2D" parent="Puntos/Cepillo"]
+position = Vector2(90, 170)
+
+[node name="Muneco" type="Area2D" parent="Puntos"]
+position = Vector2(440, 700)
+script = ExtResource("29")
+highlight = NodePath("../../Profundidad/Muneco")
+facing = 1
+instant = true
+
+[node name="Forma" type="CollisionShape2D" parent="Puntos/Muneco"]
+shape = SubResource("s7")
+
+[node name="Blub" type="Area2D" parent="Puntos"]
+position = Vector2(780, 680)
+script = ExtResource("29")
+highlight = NodePath("../../Nave/Cuerpo")
+facing = 1
+pick_priority = 1
+instant = true
+
+[node name="Forma" type="CollisionShape2D" parent="Puntos/Blub"]
+shape = SubResource("s8")
+
+[node name="Nave" type="Area2D" parent="Puntos"]
+position = Vector2(640, 720)
+script = ExtResource("29")
+highlight = NodePath("../../Nave")
+facing = -1
+stand = NodePath("Espera")
+
+[node name="Forma" type="CollisionShape2D" parent="Puntos/Nave"]
+shape = SubResource("s9")
+
+[node name="Espera" type="Marker2D" parent="Puntos/Nave"]
+position = Vector2(60, 215)
+
+[node name="Surtidor" type="Area2D" parent="Puntos"]
+position = Vector2(1000, 730)
+script = ExtResource("29")
+highlight = NodePath("../../Surtidor")
+facing = 1
+stand = NodePath("Espera")
+
+[node name="Forma" type="CollisionShape2D" parent="Puntos/Surtidor"]
+shape = SubResource("s10")
+
+[node name="Espera" type="Marker2D" parent="Puntos/Surtidor"]
+position = Vector2(-100, 205)
+
+[node name="Manguera" type="Area2D" parent="Puntos"]
+position = Vector2(1078, 770)
+script = ExtResource("29")
+highlight = NodePath("../../Manguera")
+facing = -1
+stand = NodePath("Espera")
+pick_priority = 1
+
+[node name="Forma" type="CollisionShape2D" parent="Puntos/Manguera"]
+shape = SubResource("s11")
+
+[node name="Espera" type="Marker2D" parent="Puntos/Manguera"]
+position = Vector2(52, 165)
+
+[node name="Letrero" type="Area2D" parent="Puntos"]
+position = Vector2(1000, 530)
+script = ExtResource("29")
+highlight = NodePath("../../Letrero")
+facing = 1
+instant = true
+
+[node name="Forma" type="CollisionShape2D" parent="Puntos/Letrero"]
+shape = SubResource("s12")
+
+[node name="Tanque0" type="Area2D" parent="Puntos"]
+position = Vector2(1230, 670)
+script = ExtResource("29")
+highlight = NodePath("../../Tanque0")
+facing = 1
+stand = NodePath("Espera")
+pick_priority = 1
+
+[node name="Forma" type="CollisionShape2D" parent="Puntos/Tanque0"]
+shape = SubResource("s13")
+
+[node name="Espera" type="Marker2D" parent="Puntos/Tanque0"]
+position = Vector2(-70, 255)
+
+[node name="Tanque1" type="Area2D" parent="Puntos"]
+position = Vector2(1335, 670)
+script = ExtResource("29")
+highlight = NodePath("../../Tanque1")
+facing = 1
+stand = NodePath("Espera")
+pick_priority = 1
+
+[node name="Forma" type="CollisionShape2D" parent="Puntos/Tanque1"]
+shape = SubResource("s14")
+
+[node name="Espera" type="Marker2D" parent="Puntos/Tanque1"]
+position = Vector2(-70, 255)
+
+[node name="Tanque2" type="Area2D" parent="Puntos"]
+position = Vector2(1440, 670)
+script = ExtResource("29")
+highlight = NodePath("../../Tanque2")
+facing = 1
+stand = NodePath("Espera")
+pick_priority = 1
+
+[node name="Forma" type="CollisionShape2D" parent="Puntos/Tanque2"]
+shape = SubResource("s15")
+
+[node name="Espera" type="Marker2D" parent="Puntos/Tanque2"]
+position = Vector2(-70, 255)
+
+[node name="Gasolin" type="Area2D" parent="Puntos"]
+position = Vector2(1190, 760)
+script = ExtResource("29")
+highlight = NodePath("../../Profundidad/Gasolin")
+facing = 1
+stand = NodePath("Espera")
+pick_priority = 2
+
+[node name="Forma" type="CollisionShape2D" parent="Puntos/Gasolin"]
+shape = SubResource("s16")
+
+[node name="Espera" type="Marker2D" parent="Puntos/Gasolin"]
+position = Vector2(-130, 175)
+
+[node name="Puerta" type="Area2D" parent="Puntos"]
+position = Vector2(1630, 754)
+script = ExtResource("29")
+highlight = NodePath("../../PuertaIzq")
+facing = 1
+stand = NodePath("Espera")
+
+[node name="Forma" type="CollisionShape2D" parent="Puntos/Puerta"]
+shape = SubResource("s17")
+
+[node name="Espera" type="Marker2D" parent="Puntos/Puerta"]
+position = Vector2(0, 151)
+
+[node name="Panel0" type="Area2D" parent="Puntos"]
+position = Vector2(1570, 330)
+script = ExtResource("29")
+highlight = NodePath("../../Polvo0")
+facing = 1
+stand = NodePath("Espera")
+
+[node name="Forma" type="CollisionShape2D" parent="Puntos/Panel0"]
+shape = SubResource("s18")
+
+[node name="Espera" type="Marker2D" parent="Puntos/Panel0"]
+position = Vector2(-130, 605)
+
+[node name="Panel1" type="Area2D" parent="Puntos"]
+position = Vector2(1710, 330)
+script = ExtResource("29")
+highlight = NodePath("../../Polvo1")
+facing = 1
+stand = NodePath("Espera")
+
+[node name="Forma" type="CollisionShape2D" parent="Puntos/Panel1"]
+shape = SubResource("s19")
+
+[node name="Espera" type="Marker2D" parent="Puntos/Panel1"]
+position = Vector2(-130, 605)
+
+[node name="Panel2" type="Area2D" parent="Puntos"]
+position = Vector2(1840, 330)
+script = ExtResource("29")
+highlight = NodePath("../../Polvo2")
+facing = 1
+stand = NodePath("Espera")
+
+[node name="Forma" type="CollisionShape2D" parent="Puntos/Panel2"]
+shape = SubResource("s20")
+
+[node name="Espera" type="Marker2D" parent="Puntos/Panel2"]
+position = Vector2(-130, 605)

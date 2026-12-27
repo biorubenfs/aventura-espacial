@@ -28,6 +28,7 @@ el siguiente paso de cuidarlo: devolverlo a casa.
 | **Duna** | Protagonista. Niña astronauta de pelo rubio ondulado (media melena con horquilla de estrella), casco de cristal tipo pecera. Carácter: curiosa, valiente y cariñosa; habla con todo el mundo, también con las plantas y las máquinas. | Decidido |
 | **Tuerca** | Robot compañero (el del prototipo). Torpe y entrañable, muy servicial. Habla con pitidos y palabras sueltas + subtítulo. Desde que aparece (P1E2), es quien da las pistas de nivel 3. | Decidido |
 | **Blub** | Criatura rosa de un solo ojo con antenas; vive en agua. No habla: se expresa con burbujas, colores y risitas. | Decidido |
+| Gasolin | Robot encargado de la estación de servicio (P2E2/P2E3). Viejecito, amable y algo despistado: un surtidor con ruedas, gorra de visera, una manguera por brazo y una pantallita por cara. Habla despacio y se ríe con un «glu-glu». | Parte 2 |
 | Familia de Blub | Criaturas como Blub, con sus mismas manchas. Mamá, papá y hermanitos. Tímidos y asustadizos al principio. | Parte 4 |
 | Abuelo Blub | Abuelo de la familia. Desconfía de los visitantes hasta que ve lo que Duna ha hecho por el planeta; entonces pide perdón. | Parte 4 |
 | Guardián de la aldea | Criatura grande y tranquila que recibe a los visitantes y explica las costumbres. | Parte 4 |
@@ -56,11 +57,12 @@ el siguiente paso de cuidarlo: devolverlo a casa.
   escotilla. Detalle en la sección «Parte 1 en detalle».
 
 ### Parte 2 — Rumbo a la gasolinera espacial
-- Valor: perseverancia (pendiente de confirmar con la estación de servicio).
+- Valor: ayudar a los demás.
 - Resumen: el planeta de Blub está muy lejos y la nave no tiene combustible suficiente. Duna pilota
   la nave a través del espacio, esquivando peligros, hasta una estación de servicio interplanetaria
-  cercana. Allí algo ha pasado y no hay nadie para ayudarles a repostar: tendrán que arreglárselas
-  para llenar el depósito y volver al espacio.
+  cercana. Parece abandonada: la tormenta de polvo la dejó sin luz y su encargado, el robot
+  Gasolin, se quedó sin batería. Duna y Tuerca devuelven la luz a la estación, despiertan a Gasolin
+  y, entre todos, llenan el depósito con lo que queda en uno de los tanques.
 - Escenarios: P2E1 El vuelo (simulador de pilotaje) · P2E2 La estación de servicio, por fuera ·
   P2E3 La estación de servicio, por dentro. Detalle en la sección «Parte 2 en detalle».
 
@@ -269,12 +271,140 @@ P2E1 El vuelo ──► P2E2 Estación por fuera ◄──► P2E3 Estación por
   - `P2_VUELO_RESERVA` — Tuerca: «¡Bip, bip! Reserva.»
   - `P2_VUELO_LLEGADA` — Duna: «¡Ahí está la estación de servicio! ¡Lo hemos conseguido!»
 
-### P2E2 y P2E3 — La estación de servicio (idea, sin diseñar)
-- Una estación de servicio interplanetaria. Algo ha pasado y no hay nadie que les ayude a repostar.
-- Dos vistas: la **parte delantera** (surtidores, la nave aparcada) y el **interior** de la
-  estación.
-- Puzles sencillos, por inventar, para conseguir llenar el depósito y volver al espacio.
-- **No se implementa todavía**: se diseñará cuando esté terminado el vuelo.
+### P2E2 y P2E3 — La estación de servicio
+
+La estación parece abandonada, pero no lo está: la tormenta de polvo del vuelo tapó sus paneles
+solares, se quedó sin luz y su encargado, el robot **Gasolin**, se quedó «dormido» sin batería.
+Solo queda combustible en uno de sus tres tanques. Ayudar a Gasolin es lo que permite repostar.
+
+Orden de dependencias (las dos vistas están conectadas por la puerta; como mucho 2 salas abiertas):
+
+```
+E2·1 Paneles solares ──► (luz y puerta) ──► E3·1 Despertar a Gasolin
+                                                   │
+E2·2 ¿Qué tanque tiene combustible? ──► E3·2 Conectar las tuberías ──► E2·3 ¡A repostar! ──► FIN DE LA PARTE 2
+```
+
+E2·2 se puede hacer en cualquier momento. Si se intenta algo antes de tiempo, Duna, Tuerca o
+Gasolin dicen qué falta (por ejemplo, Gasolin no se acuerda de qué tanque tiene combustible y manda
+a comprobarlo).
+
+### P2E2 — La estación de servicio, por fuera
+- **Lugar y ambiente**: una gasolinera espacial sobre un asteroide pequeño. Surtidores apagados, la
+  nave de Duna aparcada al lado, un letrero luminoso apagado y torcido, y detrás tres tanques
+  grandes. Todo tiene una capa de polvo de colores de la tormenta.
+- **Qué cuenta**: llegan, la estación parece abandonada y le devuelven la luz.
+- **Personajes**: Duna, Tuerca; Blub en su pecera dentro de la nave (se le ve por la ventanilla);
+  Gasolin sale al final.
+- **Juguetes**: un **túnel de lavado de naves** con rodillos que giran (Tuerca entra y sale
+  brillando), un **muñeco hinchable** de propaganda que baila con el viento solar (más cuando vuelve
+  la luz) y se desinfla y vuelve a hincharse al tocarlo, el **letrero luminoso** del surtidor con
+  una estrellita colgando que se balancea, Blub en la ventanilla de la nave, que hace burbujas.
+- **Escena de entrada**: la nave aterriza sin combustible con un «puf-puf». Duna llama: «¿Hola?».
+  Nadie contesta; el letrero hace «chisss» y se apaga.
+- **Puzles**:
+  1. **Limpiar los paneles solares** · Los tres paneles del tejado están tapados de polvo. Coger el
+     cepillo largo del túnel de lavado y tocar un panel: Duna le da el cepillo a Tuerca, que estira
+     los brazos hasta el tejado (cooperar: Duna no llega sola). Cada panel se enciende al limpiarlo;
+     con los tres, la estación se enciende y la puerta automática se abre con un «fiuuu».
+     · Pistas: (1) brilla el cepillo, luego un panel sucio; (2) Duna piensa en el cepillo y luego en
+     el panel; (3) Tuerca dice «Tuerca… brazos… largos.» y señala el panel. · Recompensa: vuelve la
+     luz.
+  2. **¿Qué tanque tiene combustible?** · Tres tanques de colores, cada uno con su forma
+     (rojo ●, amarillo ★, azul ■). Al tocar uno, Duna le da golpecitos y Tuerca dice lo que oye:
+     los vacíos suenan «booong» con eco; el bueno (el **amarillo ★**) suena «plof». Además, cada
+     tanque tiene una ventanita: en la del bueno se mueve el líquido (se resuelve también sin oír).
+     El bueno queda marcado con una chispa que brilla. · Pistas: (1) brilla el tanque bueno;
+     (2) Duna piensa en el tanque amarillo; (3) Tuerca señala el bueno: «Toc, toc… ¿Este?».
+     · Recompensa: se sabe de dónde sacar el combustible.
+  3. **¡A repostar!** · Con las tuberías conectadas (P2E3), el surtidor se enciende. Coger la
+     manguera y tocar la nave: la manguera llega hasta la tapa del depósito y suena «glu-glu-glu»
+     hasta que está lleno. Gasolin espera fuera, junto al surtidor. · Pistas: (1) brilla la manguera; (2) Duna piensa en la manguera en la nave;
+     (3) Gasolin señala la tapa del depósito. · Recompensa: escena de despedida: Gasolin da las
+     gracias y regala algo para el viaje (ver «El regalo de Gasolin»); despegue y se enciende la
+     segunda estrella del mapa. **Fin de la Parte 2.**
+- **Salidas**: puerta de la estación (P2E3), abierta tras limpiar los paneles.
+- **Frases**: las principales (todas, con pistas y juguetes, en `data/textos/textos.csv`,
+  claves `P2_ESTACION_*`):
+  - `P2_ESTACION_LLEGADA` — Duna: «¿Hola? ¿Hay alguien?»
+  - `P2_ESTACION_VACIA` — Duna: «Qué raro. Está todo apagado.»
+  - `P2_ESTACION_POLVO` — Tuerca: «Bip… polvo. Paneles… sucios.»
+  - `P2_ESTACION_CEPILLO` — Duna: «¡Un cepillo largo! Sirve para limpiar.»
+  - `P2_ESTACION_NO_LLEGO` — Duna: «No llego al tejado. ¿Me ayudas, Tuerca?»
+  - `P2_ESTACION_TUERCA_ESTIRA` — Tuerca: «¡Brazos largos! ¡Ñiiic!»
+  - `P2_ESTACION_LUZ` — Duna: «¡Ha vuelto la luz! ¡Y la puerta se ha abierto!»
+  - `P2_ESTACION_TANQUES` — Duna: «¿Cuál de los tres tendrá combustible?»
+  - `P2_ESTACION_BOOONG` — Tuerca: «Booong… vacío.»
+  - `P2_ESTACION_PLOF` — Tuerca: «¡Plof! ¡Este!»
+  - `P2_ESTACION_TANQUE_BUENO` — Duna: «¡En este tanque queda combustible! Se mueve por la ventanita.»
+  - `P2_ESTACION_MANGUERA` — Duna: «¡El surtidor ya funciona! Cojo la manguera.»
+  - `P2_ESTACION_LLENAR` — Duna: «¡Glu, glu, glu! ¡El depósito está lleno!»
+  - `P2_GASOLIN_ADIOS` — Gasolin: «¡Buen viaje, amigos! ¡Volved cuando queráis!»
+  - `P2_ESTACION_DESPEDIDA` — Duna: «¡Adiós, Gasolin! ¡Gracias por todo!»
+
+### P2E3 — La estación de servicio, por dentro
+- **Lugar y ambiente**: una tiendecita con mostrador, estantes con latas y repuestos, fotos de
+  naves en la pared y, al fondo, la sala de bombas con un tablero de tuberías. Gasolin está detrás
+  del mostrador, apagado.
+- **Qué cuenta**: conocen a Gasolin, le ayudan a despertar y juntos llevan el combustible hasta el
+  surtidor.
+- **Personajes**: Duna, Tuerca, Gasolin.
+- **Juguetes**: una **máquina de chucherías espaciales** que suelta una burbuja de chicle, un
+  **reloj de cuco espacial** del que sale un pajarito-cohete, una **radio** con música de ascensor
+  (Tuerca baila), una campanita en el mostrador que hace «¡tilín!».
+- **Escena de entrada**: Duna ve a Gasolin quieto, con una pila vacía en la pantalla y una «Z» de
+  dormir: «¡Hola, señor robot! ¿Está dormido?» · «Pobrecito. Se ha quedado sin batería.»
+- **Puzles**:
+  1. **Despertar a Gasolin** · Gasolin no responde: su pantallita muestra una pila vacía. Coger el
+     cable de cargar del estante y tocar a Gasolin: Duna lo enchufa, la pila de su pantalla se
+     llena, bosteza y se alegra mucho de tener visita. · Pistas: (1) brilla el cable; (2) Duna
+     piensa en el cable; (3) Tuerca dice «Bip… cable… enchufe.» y lo señala. · Recompensa:
+     Gasolin cuenta lo que pasó y abre la tapa del tablero de tuberías.
+  2. **Conectar las tuberías** · Primer plano del tablero: 4 trozos de tubería (2×2) que giran un
+     cuarto de vuelta con cada toque. Entra por la izquierda desde el tanque amarillo ★ y sale por
+     la derecha hacia el dibujo del surtidor; el camino es codo → codo → recta y el cuarto trozo
+     sobra. El combustible se ve correr, en verde, por los trozos a los que ya llega. Si aún no se
+     sabe qué tanque es el bueno, Gasolin dice que no se acuerda y Duna sale a comprobarlo.
+     · Pistas: (1) brilla el tablero; (2) Duna piensa en un trozo de tubería; (3) Gasolin dice
+     «Mira. Se gira así.» y señala el tablero. · Recompensa: el combustible corre hasta el
+     surtidor; Gasolin sale a esperar fuera, junto a él.
+- **Salidas**: puerta a la parte de fuera (P2E2).
+- **Frases**: las principales (todas en `data/textos/textos.csv`, claves `P2_TIENDA_*` y
+  `P2_GASOLIN_*`):
+  - `P2_TIENDA_HOLA` — Duna: «¡Hola, señor robot! ¿Está dormido?»
+  - `P2_TIENDA_PILA` — Duna: «Pobrecito. Se ha quedado sin batería.»
+  - `P2_TIENDA_ENCHUFAR` — Duna: «Un poco de energía y estarás como nuevo.»
+  - `P2_GASOLIN_DESPIERTA` — Gasolin: «¡Uaaah! ¡Clientes! ¡Bienvenidos a mi estación!»
+  - `P2_GASOLIN_PRESENTA` — Gasolin: «Me llamo Gasolin. ¡Glu-glu!»
+  - `P2_TIENDA_PRESENTA` — Duna: «Yo soy Duna. Y este es mi amigo Tuerca.»
+  - `P2_GASOLIN_TORMENTA` — Gasolin: «La tormenta lo llenó todo de polvo. Y yo me quedé dormido.»
+  - `P2_GASOLIN_GRACIAS` — Gasolin: «Me habéis despertado. ¡Muchas gracias!»
+  - `P2_TIENDA_PIDE` — Duna: «Necesitamos combustible para llevar a Blub a su casa.»
+  - `P2_GASOLIN_TUBERIAS` — Gasolin: «Solo queda combustible en un tanque. Hay que llevarlo por las
+    tuberías hasta el surtidor.»
+  - `P2_GASOLIN_NO_ME_ACUERDO` — Gasolin: «¿Qué tanque tenía combustible? No me acuerdo…»
+  - `P2_TIENDA_AVERIGUAR` — Duna: «¡Yo lo averiguo! Voy a mirar los tanques.»
+  - `P2_GASOLIN_ESE` — Gasolin: «¿El tanque amarillo de la estrella? ¡Claro! ¡Ese es!»
+  - `P2_TIENDA_TUBERIAS` — Duna: «Hay que hacer un camino con las tuberías.»
+  - `P2_GASOLIN_COMBUSTIBLE` — Gasolin: «¡Ya corre el combustible! ¡Glu-glu!»
+  - `P2_GASOLIN_A_REPOSTAR` — Gasolin: «¡Vamos fuera a llenar el depósito!»
+
+### El regalo de Gasolin
+Al despedirse, Gasolin le regala a Tuerca una **luz de colores para el pecho**, de las que avisan a
+las naves desde los surtidores. Se usa en **P4E1 «Hablar en su idioma»**: Duna responde al saludo de
+colores de las criaturitas tocando los colores en el pecho de Tuerca. Así la Parte 4 ya no depende de
+la linterna que Tuerca prestaba a Topi en la Parte 2 descartada.
+- `P2_GASOLIN_REGALO` — Gasolin: «Esto es para ti, Tuerca. Una luz de colores para el viaje.»
+- `P2_TUERCA_LUZ` — Tuerca: «¡Bip! ¡Rojo, amarillo, azul! ¡Gracias, Gasolin!»
+
+Queda guardado con la bandera `tuerca_luz_colores`.
+
+### Despegue (fin de la Parte 2)
+La misma escena de despegue que en la Parte 1, con la estación de servicio de fondo: cuenta atrás,
+la nave se aleja y se enciende la **segunda estrella** del mapa.
+- `P2_DESPEGUE_CUENTA` — Tuerca: «Tres… dos… uno… ¡Despegue!»
+- `P2_DESPEGUE_ADIOS` — Duna: «¡Adiós, Gasolin! ¡Rumbo a la casa de Blub!»
+- `P2_DESPEGUE_ESTRELLA` — Duna: «¡Mira! ¡Se ha encendido la segunda estrella del mapa!»
 
 ## Parte 3 en detalle
 
@@ -402,7 +532,7 @@ un saludo, el álbum cuenta todo lo hecho y vuelven todos los amigos.
 
 Detalles que enlazan con partes anteriores:
 - **El saludo**: la secuencia de colores que Blub enseñó en P1E1 era su forma de decir «hola». Duna
-  contesta con la luz del pecho de Tuerca, que puede cambiar de color (su linterna se la prestó a Topi).
+  contesta con la luz de colores del pecho de Tuerca, el regalo de Gasolin en la Parte 2.
 - **La fruta de algas**: queda una en la despensa de la nave desde la Parte 1.
 - **El casco de pecera** de Duna le permite bucear: así entra en la aldea bajo el lago.
 

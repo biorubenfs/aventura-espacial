@@ -32,7 +32,8 @@ scripts/
   autoload/             singletons (ver abajo)
   componentes/          hotspot, personaje, inventario, bocadillo, subtítulos
   parte1/<escenario>.gd lógica de cada escenario
-  parte2/               vuelo (P2E1): vuelo.gd, FlightPlan (reglas puras), StarField
+  parte2/               vuelo (P2E1): vuelo.gd, FlightPlan (reglas puras), StarField;
+                        estación (P2E2 estacion.gd, P2E3 tienda.gd) y PipeBoard (reglas del tablero)
 shaders/
 tests/                  pruebas sin gráficos + pruebas de interfaz
 tools/                  generadores y utilidades (Python estándar, sin dependencias)
@@ -129,6 +130,20 @@ con pruebas en `tests/test_vuelo.gd`. Las estrellas y el polvo se dibujan con `_
 (`StarField`). Los peligros son `Sprite2D` que escalan según su profundidad; sus SVG se importan a
 más resolución (`svg/scale` en los `.import`) para que no se vean borrosos de cerca. Los juguetes del
 panel se detectan por el rectángulo del sprite, sin `Hotspot`.
+
+## Estación de servicio (P2E2 y P2E3)
+
+Dos `Scenario` normales unidos por la puerta: `scenes/parte2/estacion.tscn` (fuera) y
+`scenes/parte2/tienda.tscn` (dentro). Gasolin es un `Character` (`scenes/comun/gasolin.tscn`, voz
+`GASOLIN`): las ruedas hacen de piernas y la pantalla del pecho (`Chest`) parpadea al hablar; además
+tiene `PilaVacia`, `PilaLlena` y `Zeta` para cuando duerme. El tablero de tuberías es un primer plano
+(`CanvasLayer`) que crea `tienda.gd`; sus reglas están en `PipeBoard`
+(`scripts/parte2/pipe_board.gd`, pruebas en `tests/test_tuberias.gd`). En las dos escenas Tuerca
+acompaña siempre (activan `tuerca_acompana` al entrar).
+
+El **despegue** del final de cada parte es una sola escena con parámetros: `scripts/parte1/despegue.gd`
+tiene `@export` para la escena siguiente, la estrella del mapa que se enciende y las frases. La usan
+`scenes/parte1/despegue.tscn` y `scenes/parte2/despegue.tscn`.
 
 ## Rendimiento
 

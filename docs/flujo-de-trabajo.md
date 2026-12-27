@@ -39,6 +39,15 @@ Notas:
   FALLO). Las demos van a ×3; `--rapido=<x>` cambia la velocidad y `--desde=<tramo>` empieza en
   meteoritos, asteroides, basura, tormenta o llegada. Al terminar imprime `DEMO_OK golpes=<n>`.
   Ejemplo: `./jugar.sh res://scenes/parte2/vuelo.tscn -- --desde=tormenta --shot=/tmp/x.png --shot-delay=8`
+- Estación de servicio (P2E2 y P2E3). La demo no pasa de una escena a otra, así que cada tramo se
+  prueba con sus banderas:
+  - Fuera, hasta la luz y el tanque: `./jugar.sh res://scenes/parte2/estacion.tscn -- --demo=Cepillo,paneles,Tanque0,Tanque1`
+  - Dentro: `./jugar.sh res://scenes/parte2/tienda.tscn -- --flags=p2_estacion_luz,p2_tanque_encontrado --demo=Cable,Gasolin,tuberias`
+  - Final y despegue: `./jugar.sh res://scenes/parte2/estacion.tscn -- --flags=p2_estacion_vista,p2_estacion_luz,p2_panel0_limpio,p2_panel1_limpio,p2_panel2_limpio,p2_cepillo_cogido,p2_tanque_encontrado,p2_gasolin_despierto,p2_tuberias_conectadas --demo=Manguera,Nave`
+  - El vuelo usa los argumentos pero no aplica `--flags`: si se encadena vuelo → estación, la
+    estación los ignora.
+- Si una captura (`--shot`) no llega nunca y la ventana se queda colgada, suele ser que el escritorio
+  ha dejado de dibujar la ventana (otra ventana encima, otro escritorio…): repetir la prueba.
 - Guardar capturas y temporales en el directorio temporal de la sesión, no en el proyecto.
 - Para comprobar un detalle pequeño, recortar y ampliar la captura (`convert x.png -crop WxH+X+Y +repage -resize 300% y.png`).
 

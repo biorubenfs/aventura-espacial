@@ -192,6 +192,7 @@ def main():
     save("radio", song[: int(len(melody) * beat * SR)], .6)
 
     parte1_sonidos()
+    estacion_sonidos()
     print("Sonidos generados en", os.path.normpath(OUT))
 
 
@@ -274,6 +275,57 @@ def parte1_sonidos():
     thud = synth(.55, lambda t: 120 - 50 * t, expdec(9), ((1, 1), (1.6, .5), (2.7, .25)))
     thud = mix_at(thud, [x * math.exp(-60 * i / SR) for i, x in enumerate(lowpass(noise(.12), .25))], 0, .6)
     save("golpe", thud, .6)
+
+
+
+def estacion_sonidos():
+    """Estación de servicio (P2E2, P2E3)."""
+    # golpecito en un tanque vacío: «booong» con eco
+    bong = synth(1.6, lambda t: 140 - 6 * t, expdec(2.2), ((1, 1), (2.02, .5), (3.1, .3), (4.4, .15)), vib=.004, vibf=5)
+    knock = [x * math.exp(-90 * i / SR) for i, x in enumerate(lowpass(noise(.04), .5))]
+    bong = mix_at(bong, knock, 0, .8)
+    bong = mix_at(bong, [x * .35 for x in bong[: int(.9 * SR)]], .28, 1)
+    save("booong", bong, .6)
+    # golpecito en el tanque lleno: «plof» sordo
+    plof = synth(.35, lambda t: 95 - 60 * t, expdec(14), ((1, 1), (1.5, .3)))
+    plof = mix_at(plof, synth(.25, lambda t: 260 + 500 * t, expdec(18)), .05, .35)
+    save("plof", plof, .6)
+    # glu-glu-glu del combustible que entra en el depósito (2,4 s)
+    glu = [0.0] * int(2.4 * SR)
+    for i in range(14):
+        glu = mix_at(glu, synth(.12, lambda t, b=180 + (i % 3) * 30 + i * 8: b + 700 * t, expdec(22)), .06 + i * .16, .8)
+    glu = mix_at(glu, lowpass(noise(2.4), .05), 0, .25)
+    save("glugluglu", glu, .5)
+    # cuco del reloj: dos notas
+    cuc = [0.0] * int(1.1 * SR)
+    for at, f in [(0, 784), (.32, 622)]:
+        cuc = mix_at(cuc, synth(.3, f, adsr(.3, .02, .12), ((1, 1), (2, .15))), at, .8)
+    cuc = mix_at(cuc, cuc[: int(.62 * SR)], .5, .5)
+    save("cuco", cuc, .5)
+    # campanita del mostrador
+    save("tilin", synth(1.2, 1760, expdec(4), ((1, 1), (2.4, .4), (4.1, .15))), .45)
+    # pompa de chicle que explota
+    pop = synth(.5, lambda t: 300 + 400 * t, lambda t: min(1, t / .3), ((1, .4),))
+    pop = mix_at(pop, [x * math.exp(-60 * i / SR) for i, x in enumerate(noise(.08))], .42, 1.4)
+    save("pop", pop, .55)
+    # cepillo frotando
+    brush = lowpass(noise(1.2), .6)
+    save("frotar", [x * (.5 + .5 * abs(math.sin(TAU * 4 * i / SR))) * min(1, (1.2 - i / SR) / .2)
+                    for i, x in enumerate(brush)], .4)
+    # bostezo de robot: glissando que baja
+    yawn = synth(1.3, lambda t: 420 * 2 ** (-t * 1.4) + 40 * math.sin(TAU * 3 * t), adsr(1.3, .2, .4),
+                 [(h, 1 / h) for h in range(1, 7)], vib=.02, vibf=6)
+    save("bostezo", yawn, .45)
+    # motor sin combustible: «puf-puf»
+    puf = [0.0] * int(1.6 * SR)
+    for i, at in enumerate([0, .35, .8, 1.25]):
+        p = [x * math.exp(-14 * j / SR) for j, x in enumerate(lowpass(noise(.3), .12))]
+        puf = mix_at(puf, p, at, 1 - i * .15)
+    save("petardeo", puf, .6)
+    # algo se enciende: zumbido que sube
+    on = synth(1.0, lambda t: 80 + 300 * t ** 2, adsr(1.0, .05, .25), ((1, 1), (2, .5), (3, .25)))
+    on = mix_at(on, synth(.6, 1320, expdec(5), ((1, 1), (2, .2))), .55, .5)
+    save("encendido", on, .45)
 
 
 if __name__ == "__main__":

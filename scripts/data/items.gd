@@ -8,6 +8,9 @@ const DATA := {
 	"llave": {"icon": "res://assets/art/parte1/llave_inglesa.svg", "desc": "OBJETO_LLAVE"},
 	"regadera": {"icon": "res://assets/art/parte1/regadera.svg", "desc": "OBJETO_REGADERA"},
 	"frutas": {"icon": "res://assets/art/parte1/frutas.svg", "desc": "OBJETO_FRUTAS"},
+	"cepillo": {"icon": "res://assets/art/parte2/cepillo.svg", "desc": "OBJETO_CEPILLO"},
+	"cable": {"icon": "res://assets/art/parte2/cable.svg", "desc": "OBJETO_CABLE"},
+	"manguera": {"icon": "res://assets/art/parte2/manguera.svg", "desc": "OBJETO_MANGUERA"},
 }
 
 
