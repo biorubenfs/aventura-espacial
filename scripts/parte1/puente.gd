@@ -20,6 +20,7 @@ const MAQUINAS := "res://scenes/parte1/maquinas.tscn"
 const INVERNADERO := "res://scenes/parte1/invernadero.tscn"
 const DARK := Color(0.5, 0.55, 0.75)
 const BLUB_Y := -140.0
+const RADIO_SONG := "radio"
 
 @onready var blub: Sprite2D = %Blub
 @onready var tarro: Node2D = %Tarro
@@ -178,7 +179,7 @@ func _process(delta: float) -> void:
 		var sad := not _f("p1_revelacion")
 		blub.position.y = BLUB_Y + sin(t * (1.0 if sad else 1.7)) * (2.0 if sad else 4.0)
 		blub.rotation = lerpf(blub.rotation, -0.12 if sad else 0.0, delta * 3.0)
-	if Audio.is_music_playing("radio"):
+	if Audio.is_music_playing(RADIO_SONG):
 		%Radio.scale = Vector2.ONE * (1.0 + 0.04 * absf(sin(t * TAU)))
 	else:
 		%Radio.scale = %Radio.scale.lerp(Vector2.ONE, delta * 8.0)
@@ -520,11 +521,11 @@ func _trampilla() -> void:
 
 # -------------------------------------------------------------- juguetes
 func _radio() -> void:
-	if Audio.is_music_playing("radio"):
+	if Audio.is_music_playing(RADIO_SONG):
 		Audio.stop_music()
 		Audio.sfx("tap", -6.0)
 		return
-	Audio.music("radio", -6.0)
+	Audio.music(RADIO_SONG, -6.0)
 	await _say_once("P1_PUENTE_RADIO")
 	if _f("p1_revelacion"):
 		_blub_bounce(5)
@@ -688,3 +689,10 @@ func demo_step(step: String) -> bool:
 	while busy:
 		await get_tree().process_frame
 	return true
+
+
+## La radio solo suena en el puente: al salir de la sala se apaga.
+func _exit_tree() -> void:
+	super._exit_tree()
+	if Audio.is_music_playing(RADIO_SONG):
+		Audio.stop_music(0.3)

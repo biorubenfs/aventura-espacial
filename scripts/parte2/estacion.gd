@@ -12,6 +12,7 @@ extends Scenario
 ##           p2_tanque_encontrado, p2_manguera_cogida, p2_deposito_lleno, tuerca_luz_colores.
 ##           De P2E3: p2_gasolin_despierto, p2_tuberias_conectadas.
 
+const SHIP_READY_PRIORITY := 4  # más que la zona de toque de Tuerca (3)
 const TIENDA := "res://scenes/parte2/tienda.tscn"
 const DESPEGUE := "res://scenes/parte2/despegue.tscn"
 const GOOD_TANK := 1
@@ -69,7 +70,15 @@ func update_visuals() -> void:
 	%Manguera.visible = not GameState.has_item("manguera")
 	%Gasolin.visible = connected
 	hotspot("Gasolin").enabled = %Gasolin.visible
+	_update_ship_priority()
 	_update_mark()
+
+
+## Cuando ya toca ir a la nave (con la manguera o con el depósito lleno), la nave gana a lo que tiene
+## delante: Tuerca, el muñeco y Blub tapan buena parte de ella y no debe costar encontrarla.
+func _update_ship_priority() -> void:
+	var ready := GameState.has_item("manguera") or _f("p2_deposito_lleno")
+	hotspot("Nave").pick_priority = SHIP_READY_PRIORITY if ready else 0
 
 
 func _update_mark() -> void:
@@ -376,12 +385,15 @@ func _manguera() -> void:
 	player.lower_arms()
 	await pick_up("manguera", %Manguera)
 	GameState.set_flag("p2_manguera_cogida")
+	_update_ship_priority()
 	await say("P2_ESTACION_MANGUERA")
 	progress()
 
 
 func _nave() -> void:
 	if _f("p2_deposito_lleno"):
+		# la partida se cerró tras repostar, antes de despegar: se retoma la despedida
+		await _despedida()
 		return
 	if not GameState.has_item("manguera"):
 		await say("P2_ESTACION_NAVE")
@@ -627,7 +639,10 @@ func _hint_state() -> String:
 
 
 func hint(level: int) -> void:
-	if busy or Dialogue.active or _f("p2_deposito_lleno"):
+	if busy or Dialogue.active:
+		return
+	if _f("p2_deposito_lleno"):
+		await hotspot("Nave").pulse()
 		return
 	busy = true
 	var state := _hint_state()
