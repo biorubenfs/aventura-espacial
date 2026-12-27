@@ -12,6 +12,9 @@ var _ambient := {}
 var _music: AudioStreamPlayer
 var _music_name := ""
 var _music_db := 0.0
+## Fundido de la música en curso: se corta si llega otra orden antes de que acabe (si no, el
+## fundido de apagar pararía una canción que se acaba de volver a encender).
+var _music_fade: Tween
 
 
 func _ready() -> void:
@@ -93,7 +96,7 @@ func music(sound: String, vol_db := 0.0, fade := 0.6) -> void:
 	_music.stream = _looped(sound)
 	_music.volume_db = -40.0
 	_music.play()
-	create_tween().tween_property(_music, "volume_db", vol_db, fade)
+	_new_music_fade().tween_property(_music, "volume_db", vol_db, fade)
 
 
 func is_music_playing(sound := "") -> bool:
@@ -102,9 +105,16 @@ func is_music_playing(sound := "") -> bool:
 
 func stop_music(fade := 0.6) -> void:
 	_music_name = ""
-	var tw := create_tween()
+	var tw := _new_music_fade()
 	tw.tween_property(_music, "volume_db", -60.0, fade)
 	tw.tween_callback(_music.stop)
+
+
+func _new_music_fade() -> Tween:
+	if _music_fade:
+		_music_fade.kill()
+	_music_fade = create_tween()
+	return _music_fade
 
 
 ## Baja la música mientras alguien habla.

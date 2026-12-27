@@ -39,6 +39,7 @@ func _f(flag: String) -> bool:
 func update_visuals() -> void:
 	var freed := _f("p1_tuerca_libre")
 	%Aceitera.visible = not GameState.has_item("aceitera") and not freed
+	hotspot("Aceitera").enabled = %Aceitera.visible
 	hotspot("TuercaSentado").enabled = not freed
 	companion.get_node("Toque").enabled = freed
 	companion_free = freed

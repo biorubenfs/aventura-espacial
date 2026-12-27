@@ -186,8 +186,14 @@ func progress() -> void:
 	GameState.save_game()
 
 
+## Coge un objeto del escenario: lo esconde, desactiva los puntos calientes que lo iluminan (para
+## que no se pueda coger otra vez) y lo hace volar al inventario.
 func pick_up(id: String, from: Node2D) -> void:
 	from.visible = false
+	for n in get_tree().get_nodes_in_group(&"hotspots"):
+		var h := n as Hotspot
+		if is_ancestor_of(h) and h.target() == from:
+			h.enabled = false
 	Audio.sfx("pickup", -4.0)
 	await inventory.fly_in(id, from.global_position)
 

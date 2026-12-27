@@ -36,6 +36,7 @@ func _power() -> bool:
 func update_visuals() -> void:
 	%Luz.color = LIT if _power() else DARK
 	%Regadera.visible = not _f("p1_regadera_cogida")
+	hotspot("Regadera").enabled = %Regadera.visible
 	var open := _f("p1_persiana_abierta")
 	%Persiana.scale.y = 0.08 if open else 1.0
 	%RayoLuz.visible = open

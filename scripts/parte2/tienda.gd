@@ -16,6 +16,8 @@ const ESTACION := "res://scenes/parte2/estacion.tscn"
 const TILE := 220.0
 const TANK_COLOR := Color("e9c46a")
 
+const RADIO_SONG := "radio"
+
 var _said := {}
 var _cuckoo_busy := false
 var _gum_busy := false
@@ -78,6 +80,11 @@ func _draw_cable() -> void:
 
 func _process(delta: float) -> void:
 	super._process(delta)
+	var radio: Node2D = %Radio
+	if Audio.is_music_playing(RADIO_SONG):
+		radio.scale = Vector2.ONE * (1.0 + 0.04 * absf(sin(Time.get_ticks_msec() / 1000.0 * TAU)))
+	else:
+		radio.scale = radio.scale.lerp(Vector2.ONE, delta * 8.0)
 	var z: Sprite2D = (%Gasolin as Node2D).get_node("%Zeta")
 	if z.visible:
 		var t := Time.get_ticks_msec() / 1000.0
@@ -407,8 +414,14 @@ func _salir() -> void:
 
 
 # -------------------------------------------------------------- juguetes
+## La radio se enciende y se apaga con cada toque (como la del puente). La canción suena en bucle
+## hasta que se apaga o se sale de la tienda.
 func _radio() -> void:
-	Audio.sfx("radio", -8.0)
+	if Audio.is_music_playing(RADIO_SONG):
+		Audio.stop_music()
+		Audio.sfx("tap", -6.0)
+		return
+	Audio.music(RADIO_SONG, -8.0)
 	if companion and companion_free:
 		companion_free = false
 		await companion.dance(3.5)
@@ -537,3 +550,9 @@ func demo_step(step: String) -> bool:
 	while busy:
 		await get_tree().process_frame
 	return true
+
+
+func _exit_tree() -> void:
+	super._exit_tree()
+	if Audio.is_music_playing(RADIO_SONG):
+		Audio.stop_music(0.3)
