@@ -63,7 +63,8 @@ python3 tools/generar_sonidos.py             # sonidos provisionales (WAV)
 
 **Parte 1 completa y jugable**: menú principal (jugar/continuar, nueva partida, opciones, salir) →
 P1E1 puente → P1E2 sala de máquinas (Tuerca se une) → P1E3 invernadero → despegue (se enciende la
-primera estrella) → pantalla «¡Continuará!». Menú de pausa (`PauseMenu`) accesible en todo momento.
+primera estrella) → **P2E1 vuelo** (simulador de pilotaje hasta la estación de servicio) →
+pantalla «¡Continuará!». Menú de pausa (`PauseMenu`) accesible en todo momento.
 Arquitectura definitiva (autoloads, `Hotspot`, `Character`, `Scenario` con compañero,
 `InventoryBar`, componentes de menú). Código de referencia: `scripts/parte1/*.gd`; escenas
 generadas con `tools/escenas/*.py`.
@@ -71,6 +72,6 @@ generadas con `tools/escenas/*.py`.
 La primera versión de la Parte 2 se descartó (rama `parte2-descartada`); no continuar con ella
 sin hablarlo antes con el usuario.
 
-Siguiente: Parte 2 (`docs/historia.md`, «Parte 2 en detalle»): la nave como mapa para viajar entre
-lugares, P2E1 faro, P2E2 mina, P2E3 paso de las rocas. Pendiente también: voces sintéticas (más
+Siguiente: Parte 2 (`docs/historia.md`, «Parte 2 en detalle»): la estación de servicio (P2E2/P2E3),
+que de momento solo está como idea. Pendiente también: voces sintéticas (más
 adelante, decisión del usuario) y el álbum de la nave. Arte y sonidos provisionales (`tools/`).

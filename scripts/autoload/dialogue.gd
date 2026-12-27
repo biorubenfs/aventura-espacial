@@ -8,6 +8,9 @@ extends CanvasLayer
 ## que se hace clic (aparece una flecha que bota cuando termina de hablar), para leer sin
 ## prisa. Sin subtítulos, o en las demos (auto_advance), pasa sola al acabar la voz.
 ## Tocar el retrato repite la frase; tocar en cualquier otro sitio pasa a la siguiente.
+##
+## Con `passive = true` (minijuegos como el vuelo) la frase no bloquea el ratón ni espera un
+## clic: sale arriba, dura un poco más para dar tiempo a leerla y pasa sola.
 
 signal line_started(speaker: String, key: String)
 signal line_finished(speaker: String, key: String)
@@ -103,7 +106,7 @@ func _ready() -> void:
 	add_child(_voice)
 
 
-func say(speaker: String, key: String) -> void:
+func say(speaker: String, key: String, passive := false) -> void:
 	var gen := _generation
 	while active:  # una frase cada vez
 		await line_finished
@@ -116,7 +119,8 @@ func say(speaker: String, key: String) -> void:
 	_portrait.visible = _portrait.texture != null
 	_panel.visible = Settings.subtitles
 	_blocker.visible = true
-	_layout()
+	_blocker.mouse_filter = Control.MOUSE_FILTER_IGNORE if passive else Control.MOUSE_FILTER_STOP
+	_layout(passive)
 
 	var voice := _voice_stream(key)
 	var duration := clampf(1.0 + text.length() * 0.06, 1.8, 8.0)
@@ -127,7 +131,9 @@ func say(speaker: String, key: String) -> void:
 	line_started.emit(speaker, key)
 	talking_changed.emit(speaker, true)
 	_pop_in()
-	var wait_click := Settings.subtitles and not auto_advance
+	if passive and voice == null and Settings.subtitles:
+		duration *= 1.4
+	var wait_click := Settings.subtitles and not auto_advance and not passive
 	var arrow_at := duration if voice else minf(ARROW_DELAY, duration)
 	var talking := true
 	_arrow.modulate.a = 0.0
@@ -181,11 +187,12 @@ func _voice_stream(key: String) -> AudioStream:
 	return null
 
 
-func _layout() -> void:
+func _layout(top := false) -> void:
 	_panel.reset_size()
 	await get_tree().process_frame
 	var vp := Vector2(1920, 1080)
-	_panel.position = Vector2((vp.x - _panel.size.x) / 2.0, vp.y - _panel.size.y - 40)
+	var y := 40.0 if top else vp.y - _panel.size.y - 40
+	_panel.position = Vector2((vp.x - _panel.size.x) / 2.0, y)
 	_panel.pivot_offset = _panel.size / 2.0
 
 

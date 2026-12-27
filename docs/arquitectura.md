@@ -32,6 +32,7 @@ scripts/
   autoload/             singletons (ver abajo)
   componentes/          hotspot, personaje, inventario, bocadillo, subtítulos
   parte1/<escenario>.gd lógica de cada escenario
+  parte2/               vuelo (P2E1): vuelo.gd, FlightPlan (reglas puras), StarField
 shaders/
 tests/                  pruebas sin gráficos + pruebas de interfaz
 tools/                  generadores y utilidades (Python estándar, sin dependencias)
@@ -44,7 +45,7 @@ docs/
 |---|---|
 | `GameState` | Estado persistente: parte/escenario actual, inventario, banderas de puzles (`flags`), pegatinas. Serializable a `Dictionary`. Guardado en `user://partida.json`. |
 | `Audio` | Música (con fundidos), efectos (grupo de reproductores), bucles ambientales y volúmenes por bus (`Master`, `Musica`, `Voz`, `Efectos`). |
-| `Dialogue` | `await Dialogue.say(&"NINA", "P1_NAVE_HOLA")`: reproduce la voz, muestra el subtítulo y espera a que acabe o a que se toque. |
+| `Dialogue` | `await Dialogue.say(&"NINA", "P1_NAVE_HOLA")`: reproduce la voz, muestra el subtítulo y espera a que acabe o a que se toque. Con `say(..., true)` (pasiva, para minijuegos) sale arriba, no bloquea el ratón y pasa sola. |
 | `Scenes` | Cambio de escenario con transición y pantalla de carga; coloca a la protagonista en el punto de entrada. |
 | `Hints` | Temporizador de inactividad y pistas escalonadas; cada escenario registra sus pistas según su estado. |
 | `PauseMenu` | Botón de pausa (arriba a la derecha) en cualquier escena que no sea el menú principal; Esc también lo abre. Pausa el árbol (`get_tree().paused`) y ofrece seguir, opciones, menú principal y salir. Al volver al menú corta la frase en curso (`Dialogue.stop()`). |
@@ -118,6 +119,16 @@ Ejemplo completo: `scripts/parte1/puente.gd`.
 - Las banderas se nombran `p<parte>_<cosa>_<estado>`: `p1_tuberia_arreglada`.
 - Lógica pura (reglas de inventario, guardado, pistas) separada de la presentación y cubierta por
   pruebas en `tests/`.
+
+## Minijuego de vuelo (P2E1)
+
+`scenes/parte2/vuelo.tscn` no es un `Scenario` (no hay protagonista que camine): su raíz usa
+`scripts/parte2/vuelo.gd`. Las reglas (tramos, combustible, proyección en falso 3D, choques,
+dirección para esquivar) están en `FlightPlan` (`scripts/parte2/flight_plan.gd`), sin gráficos y
+con pruebas en `tests/test_vuelo.gd`. Las estrellas y el polvo se dibujan con `_draw`
+(`StarField`). Los peligros son `Sprite2D` que escalan según su profundidad; sus SVG se importan a
+más resolución (`svg/scale` en los `.import`) para que no se vean borrosos de cerca. Los juguetes del
+panel se detectan por el rectángulo del sprite, sin `Hotspot`.
 
 ## Rendimiento
 

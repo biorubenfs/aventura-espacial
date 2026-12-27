@@ -31,8 +31,8 @@ el siguiente paso de cuidarlo: devolverlo a casa.
 | Familia de Blub | Criaturas como Blub, con sus mismas manchas. Mamá, papá y hermanitos. Tímidos y asustadizos al principio. | Parte 4 |
 | Abuelo Blub | Abuelo de la familia. Desconfía de los visitantes hasta que ve lo que Duna ha hecho por el planeta; entonces pide perdón. | Parte 4 |
 | Guardián de la aldea | Criatura grande y tranquila que recibe a los visitantes y explica las costumbres. | Parte 4 |
-| Abuela Caracola | Caracola espacial muy viejecita que cuida el faro del cinturón. Habla despacio y con cariño. | Parte 2 |
-| Topi y su familia | Topos estelares mineros con casco y linterna. Topi es el más pequeño y se pierde. | Parte 2 |
+| Abuela Caracola | Caracola espacial muy viejecita que cuida el faro del cinturón. Habla despacio y con cariño. | Sin parte: salía en la Parte 2 descartada; aún la nombran las partes 3 y 4 |
+| Topi y su familia | Topos estelares mineros con casco y linterna. Topi es el más pequeño y se pierde. | Sin parte: salían en la Parte 2 descartada; aún los nombran las partes 3 y 4 |
 | Pato-medusa | Criatura del lago de Blub, mitad pato y mitad medusa, que flota y hace «cuac» con eco. Agradecida y parlanchina. | Parte 3 |
 
 ## Valores por parte
@@ -55,12 +55,14 @@ el siguiente paso de cuidarlo: devolverlo a casa.
 - Escenarios: P1E1 El puente de mando · P1E2 La sala de máquinas · P1E3 El invernadero y la
   escotilla. Detalle en la sección «Parte 1 en detalle».
 
-### Parte 2 — El cinturón de asteroides
-- Valor: ayudar.
-- Resumen: una roca golpea la nave al entrar en el cinturón y tienen que aterrizar. Duna ayuda a la
-  Abuela Caracola y a la familia de topos; al final, esos amigos les ayudan a cruzar. La ayuda vuelve.
-- Escenarios: P2E1 El asteroide del faro · P2E2 La mina de los topos estelares · P2E3 El paso de
-  las grandes rocas. Detalle en la sección «Parte 2 en detalle».
+### Parte 2 — Rumbo a la gasolinera espacial
+- Valor: perseverancia (pendiente de confirmar con la estación de servicio).
+- Resumen: el planeta de Blub está muy lejos y la nave no tiene combustible suficiente. Duna pilota
+  la nave a través del espacio, esquivando peligros, hasta una estación de servicio interplanetaria
+  cercana. Allí algo ha pasado y no hay nadie para ayudarles a repostar: tendrán que arreglárselas
+  para llenar el depósito y volver al espacio.
+- Escenarios: P2E1 El vuelo (simulador de pilotaje) · P2E2 La estación de servicio, por fuera ·
+  P2E3 La estación de servicio, por dentro. Detalle en la sección «Parte 2 en detalle».
 
 ### Parte 3 — El planeta de Blub
 - Valor: cuidado de la naturaleza.
@@ -201,119 +203,78 @@ o Tuerca reaccionan con una pista de qué falta.
 
 ## Parte 2 en detalle
 
-Al salir de la estación, la nave entra en el cinturón de asteroides. Una roca pequeña le da un
-golpe y Duna aterriza en el asteroide del faro. Nuevos tipos de reto: escuchar, encajar por forma,
-equilibrar y contar hasta cinco. Eco con la historia principal: Topi, perdido, vuelve con su
-familia, como volverá Blub.
+Sustituye al plan anterior (faro, mina y paso de las rocas), que se descartó; está en el historial
+de git si se quiere recuperar algo.
 
-Orden de dependencias:
+Tras el despegue, Tuerca avisa de que el combustible no llega hasta el planeta de Blub. Hay que parar
+a repostar en una estación de servicio interplanetaria cercana. Nuevo tipo de reto: un pequeño
+simulador de vuelo en primera persona; después, puzles en la estación.
 
 ```
-E1·1 Luciérnagas ──► E1·2 Ascensor del faro (el faro se enciende)
-                                │
-E2·1 ¿Por dónde fue Topi? ──► E2·2 Rocas y vagoneta ──► E2·3 Topi tiene miedo (familia reunida)
-                                │                                   │
-                                └──────────► E3·1 Radio ◄───────────┘ (hay que haber ayudado a ambos)
-                                                 │
-                                        E3·2 Une las luces ──► FIN DE LA PARTE 2
+P2E1 El vuelo ──► P2E2 Estación por fuera ◄──► P2E3 Estación por dentro ──► despegue ──► Parte 3
 ```
 
-La nave hace de «mapa»: desde la cabina se puede viajar entre los tres lugares. El paso de las
-grandes rocas solo se intenta tras ayudar a la Abuela Caracola y a los topos; antes, Tuerca dice
-que es muy peligroso ir solos.
+### P2E1 — El vuelo (simulador de pilotaje)
+- **Qué es**: vista en primera persona desde la cabina. La parte de abajo y los lados de la pantalla
+  son el panel de mandos, dibujado a mano; por el cristal se ve el espacio. Los peligros nacen al
+  fondo, pequeños, y crecen al acercarse a la pantalla (falso 3D en 2D: sprites que escalan, sin
+  motor 3D). Hay que apartar la nave para esquivarlos.
+- **Duración**: unos **2 minutos** de vuelo. El viaje no se puede alargar ni acortar por jugar
+  mejor o peor: no hay contrarreloj.
+- **Controles** (los dos sirven siempre, sin elegir):
+  - **Flechas del teclado**: mueven la nave arriba, abajo, izquierda y derecha.
+  - **Ratón o dedo**: la nave se va hacia donde está el puntero (sin necesidad de clic).
+  - El movimiento es suave y la nave nunca se sale de la zona de vuelo.
+- **No se puede perder**: si algo nos da, la cabina se sacude, saltan unas chispas o polvo, suena
+  un «¡clonc!» suave y Tuerca o Duna dicen algo tranquilo. No hay vidas, ni daño, ni repetir: se
+  sigue volando y siempre se llega.
+- **Indicador de combustible**: una aguja en el panel que baja poco a poco durante el viaje y llega
+  a la reserva (luz roja parpadeando) justo al ver la estación. Es solo narrativo: los choques no
+  gastan combustible.
+- **Progreso visible sin leer**: la estación de servicio aparece al fondo como un puntito que va
+  creciendo; además, en el panel, una nave de juguete avanza por una línea hacia un dibujo de la
+  estación.
+- **Peligros**, por tramos (pocos y lentos al principio, nunca muchos a la vez):
+  1. Salida tranquila (≈15 s): solo estrellas pasando; Duna explica cómo pilotar.
+  2. **Meteoritos** (≈25 s): piedras pequeñas y rápidas con estela.
+  3. **Asteroides** (≈25 s): rocas grandes y lentas, que giran.
+  4. **Basura espacial** (≈20 s): chatarra flotante (tuercas gigantes, una lavadora, un satélite
+     viejo). Enlaza con el cuidado de la naturaleza de la Parte 3.
+  5. **Tormenta de polvo** (≈20 s): una nube de polvo de colores tapa la vista; se ve menos y
+     algunas rocas aparecen entre el polvo. Sin sustos: colores suaves y sonido de viento.
+  6. Llegada (≈15 s): espacio despejado y la estación cada vez más grande.
+  - **De fondo**, sin peligro: algún **cometa** que cruza a lo lejos (Blub lo señala), planetas y
+    nebulosas que pasan despacio.
+- **Pista (siempre disponible)**: en el radar del panel se enciende, con un pitido, la luz del lado
+  por el que viene el peligro que chocaría. Tras un choque, o si se pasa un rato sin pilotar (pistas
+  por inactividad), durante 15 s sale además una flecha grande que dice hacia dónde apartarse.
+- **Juguetes del panel** (se pueden tocar en cualquier momento; no influyen en el pilotaje):
+  botones de colores que pitan y se iluminan, una palanca que hace «clac», un claxon «mec-mec»,
+  un muñequito de muelle en el salpicadero que se balancea (también con los giros de la nave), y
+  Blub en su pecera, que da un saltito y hace burbujas al tocarlo. La palanca de mando del centro
+  se inclina sola al pilotar. Con el ratón, tocar el panel no mueve la nave
+  (solo se pilota con el puntero sobre el cristal).
+- **Frases** (provisionales):
+  - `P2_VUELO_COMBUSTIBLE` — Tuerca: «Bip… combustible… poco. Casa de Blub… lejos.»
+  - `P2_VUELO_GASOLINERA` — Duna: «¡Pararemos en la estación de servicio a llenar el depósito!»
+  - `P2_VUELO_PILOTAR` — Duna: «¡Agárrate, Blub! Yo piloto la nave.»
+  - `P2_VUELO_METEORITOS` — Tuerca: «¡Bip! ¡Meteoritos!»
+  - `P2_VUELO_ASTEROIDES` — Duna: «¡Qué rocas tan grandes! Hay que ir con cuidado.»
+  - `P2_VUELO_BASURA` — Duna: «¡Cuánta basura! Alguien ha tirado sus cosas al espacio.»
+  - `P2_VUELO_TORMENTA` — Tuerca: «Polvo… mucho polvo. Despacito.»
+  - `P2_VUELO_COMETA` — Duna: «¡Mira, Blub! ¡Un cometa!»
+  - `P2_VUELO_GOLPE_1` — Tuerca: «¡Uy! ¡Agárrate!»
+  - `P2_VUELO_GOLPE_2` — Duna: «¡Ups! No pasa nada, seguimos.»
+  - `P2_VUELO_GOLPE_3` — Tuerca: «Bip… nave… bien.»
+  - `P2_VUELO_RESERVA` — Tuerca: «¡Bip, bip! Reserva.»
+  - `P2_VUELO_LLEGADA` — Duna: «¡Ahí está la estación de servicio! ¡Lo hemos conseguido!»
 
-### P2E1 — El asteroide del faro
-- **Lugar y ambiente**: una roca gris azulada con un faro hecho de chatarra y latón. Es de noche y
-  todo está apagado; solo brillan las estrellas.
-- **Qué cuenta**: Duna conoce a la Abuela Caracola y le devuelve la luz a su faro.
-- **Personajes**: Duna, Tuerca, Abuela Caracola.
-- **Juguetes**: la Abuela Caracola (si la tocas se esconde en su concha y vuelve a asomar), un
-  buzón espacial que escupe cartas de colores, piedras que rebotan como pelotas.
-- **Puzles**:
-  1. **Llamar a las luciérnagas** · Cada luciérnaga escondida (detrás de una roca, en una grieta,
-     en el buzón) suena con una nota al tocarla. Hay que repetir en las campanas del faro el orden
-     en que suenan (3 notas; cada campana tiene un color y suena igual que su luciérnaga).
-     · Pistas: (1) brillan las campanas; (2) Duna piensa en una luciérnaga con una nota musical;
-     (3) Tuerca toca la primera campana y señala la siguiente. · Recompensa: las luciérnagas
-     vuelan hacia el faro.
-  2. **Subir a la linterna** · Al ascensor le faltan 3 engranajes. Hay que encontrarlos y colocarlos
-     en sus ejes, que tienen el contorno de cada tamaño y forma. · Pistas: (1) brillan los ejes
-     vacíos; (2) Duna piensa en un engranaje; (3) Tuerca recoge uno y lo acerca a su sitio.
-     · Recompensa: el ascensor sube, las luciérnagas entran en la linterna y el faro ilumina el
-     cinturón.
-- **Salidas**: la nave (viajar a P2E2 o P2E3).
-- **Frases**:
-  - `P2_FARO_ATERRIZAJE` — Tuerca: «¡Bip! ¡Golpe! Aterrizar… ya.»
-  - `P2_FARO_HOLA_ABUELA` — Abuela Caracola: «Hola, pequeña. Hace mucho que no viene nadie.»
-  - `P2_FARO_PROBLEMA` — Abuela Caracola: «Mis luciérnagas se asustaron y se fueron. Sin ellas, el faro no da luz.»
-  - `P2_FARO_AYUDO` — Duna: «¡Yo te ayudo, Abuela Caracola!»
-  - `P2_FARO_CAMPANAS` — Abuela Caracola: «Cada luciérnaga tiene su canción. Las campanas las llaman.»
-  - `P2_FARO_ENGRANAJES` — Duna: «Al ascensor le faltan piezas.»
-  - `P2_FARO_LUZ` — Abuela Caracola: «¡Qué luz tan bonita! Muchas gracias, Duna.»
-  - `P2_FARO_REGALO` — Abuela Caracola: «Si alguna vez te pierdes, mi faro te enseñará el camino.»
-
-### P2E2 — La mina de los topos estelares
-- **Lugar y ambiente**: un asteroide hueco lleno de túneles, raíles, vagonetas y cristales que
-  brillan. Luz cálida de farolillos.
-- **Qué cuenta**: la familia de topos busca a Topi; Duna lo encuentra y le da su luz.
-- **Personajes**: Duna, Tuerca, Mamá Topo y los hermanos, Topi.
-- **Juguetes**: la vagoneta vacía (da un paseíto), un topo que ronca en una hamaca, cristales que
-  suenan como un xilófono.
-- **Puzles**:
-  1. **¿Por dónde se fue Topi?** · Hay 3 túneles. Mamá Topo enseña el silbido de Topi. Al acercarse
-     a cada túnel se oye un sonido distinto (goteo, viento y el silbido). Hay que elegir el del
-     silbido. Si se elige otro, Duna escucha y dice lo que oye. · Pistas: (1) brillan las bocas de
-     los túneles; (2) Duna piensa en una oreja; (3) Tuerca repite el silbido y gira la cabeza hacia
-     el túnel correcto. · Recompensa: se oye a Topi más cerca.
-  2. **Las rocas que tapan el túnel** · Hay que cargar las rocas en una vagoneta con dos cestos;
-     solo arranca si los dos pesan lo mismo (una roca grande = dos pequeñas). La balanza dibujada
-     en la vagoneta muestra si está equilibrada. Tuerca empuja. · Pistas: (1) brilla la balanza;
-     (2) Duna piensa en una roca grande frente a dos pequeñas; (3) Tuerca pone la roca grande y
-     señala las pequeñas. · Recompensa: el túnel queda libre.
-  3. **Topi tiene miedo** · Topi está a oscuras al fondo y no quiere salir. Tocar a Topi con la
-     linterna del casco de Duna (está en el inventario desde el principio de la parte): se la
-     presta y Topi sale. · Pistas: (1) brilla el icono de la linterna; (2) Duna piensa en una
-     linterna; (3) Tuerca dice «oscuro… miedo… ¿luz?». · Recompensa: la familia se reúne.
-- **Salidas**: la nave.
-- **Frases**:
-  - `P2_MINA_MAMA_TOPO` — Mamá Topo: «¡Mi pequeño Topi se ha perdido en los túneles!»
-  - `P2_MINA_SILBIDO` — Mamá Topo: «Topi silba así cuando está asustado.»
-  - `P2_MINA_ESCUCHAR` — Duna: «Escucha, Tuerca… ¿Eso es Topi?»
-  - `P2_MINA_GOTEO` — Duna: «Esto es agua que gotea.»
-  - `P2_MINA_VIENTO` — Duna: «Esto es el viento.»
-  - `P2_MINA_ROCAS` — Duna: «La vagoneta tiene que estar igual de llena por los dos lados.»
-  - `P2_MINA_TOPI_MIEDO` — Topi: «Está muy oscuro… Tengo miedo.»
-  - `P2_MINA_LINTERNA` — Duna: «Toma mi linterna, Topi. Te la presto.»
-  - `P2_MINA_REUNIDOS` — Mamá Topo: «¡Topi! ¡Gracias, gracias, Duna!»
-  - `P2_MINA_ECO_BLUB` — Duna: «¿Ves, Blub? Tú también volverás con los tuyos.»
-  - `P2_MINA_PROMESA` — Mamá Topo: «Si necesitas ayuda, llámanos. Somos buenos cavando.»
-
-### P2E3 — El paso de las grandes rocas
-- **Lugar y ambiente**: la cabina de la nave frente a la zona más densa del cinturón; una roca
-  gigante tapa el paso. Por la ventana se ven rocas flotando despacio.
-- **Qué cuenta**: los amigos que Duna ha ayudado le devuelven la ayuda.
-- **Personajes**: Duna, Tuerca, Blub; por radio y en pantalla, la Abuela Caracola y los topos.
-- **Juguetes**: los muñequitos del salpicadero, que se balancean; Blub, que hace burbujas de
-  nervios; un claxon que hace «mec-mec».
-- **Puzles**:
-  1. **Pedir ayuda por radio** · La radio tiene una rueda con dibujos. Hay que girarla hasta el
-     símbolo de la caracola y pulsar el botón, y luego hasta el del topo. · Pistas: (1) brilla la
-     rueda; (2) Duna piensa en la Abuela Caracola y en Topi; (3) Tuerca dice «¡Radio! ¡Amigos!».
-     · Recompensa: los amigos responden y acuden.
-  2. **Une las luces del camino** · El faro ilumina 5 rocas con números del 1 al 5 (número y
-     puntos). Hay que tocarlas en orden; al tocar cada una se dibuja el camino. Mientras, los topos
-     excavan un túnel en la roca gigante. · Pistas: (1) brilla la roca que toca; (2) Duna piensa en
-     ese número; (3) Tuerca cuenta despacio y señala. · Recompensa: la nave cruza el túnel, todos
-     se despiden y se enciende la segunda estrella del mapa. **Fin de la Parte 2.**
-- **Salidas**: ninguna; al terminar se pasa a la Parte 3.
-- **Frases**:
-  - `P2_PASO_ROCA_GIGANTE` — Duna: «¡Una roca enorme! No podemos pasar.»
-  - `P2_PASO_PELIGRO` — Tuerca: «Bip… peligroso… solos no.»
-  - `P2_PASO_IDEA` — Duna: «¡Ya sé! Vamos a llamar a nuestros amigos.»
-  - `P2_PASO_ABUELA_RADIO` — Abuela Caracola: «Enciendo el faro para ti, Duna.»
-  - `P2_PASO_TOPOS_RADIO` — Mamá Topo: «¡Allá vamos! ¡A cavar!»
-  - `P2_PASO_CRUZAR` — Duna: «¡Lo conseguimos! ¡Gracias, amigos!»
-  - `P2_PASO_LECCION` — Duna: «Cuando ayudas a alguien, luego te ayudan a ti.»
+### P2E2 y P2E3 — La estación de servicio (idea, sin diseñar)
+- Una estación de servicio interplanetaria. Algo ha pasado y no hay nadie que les ayude a repostar.
+- Dos vistas: la **parte delantera** (surtidores, la nave aparcada) y el **interior** de la
+  estación.
+- Puzles sencillos, por inventar, para conseguir llenar el depósito y volver al espacio.
+- **No se implementa todavía**: se diseñará cuando esté terminado el vuelo.
 
 ## Parte 3 en detalle
 

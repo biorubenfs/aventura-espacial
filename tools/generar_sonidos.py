@@ -259,6 +259,21 @@ def parte1_sonidos():
     for i, f in enumerate([1047, 1319, 1568, 2093]):
         star = mix_at(star, synth(1.2, f, expdec(3), ((1, 1), (3, .15))), i * .09, .6)
     save("estrella", star, .45)
+    # --- simulador de vuelo (P2E1)
+    # claxon de pera: «mec-mec»
+    honk = [0.0] * int(.75 * SR)
+    for at in (0.0, .34):
+        honk = mix_at(honk, synth(.26, lambda t: 330 - 40 * t, adsr(.26, .015, .06),
+                                  [(h, 1 / h ** .6) for h in range(1, 12)], vib=.03, vibf=28), at, .8)
+    save("claxon", honk, .55)
+    # viento de la tormenta de polvo (bucle de 4 s)
+    wind = lowpass(noise(4.4), lambda t: .04 + .03 * math.sin(TAU * .5 * t) + .02 * math.sin(TAU * 1.3 * t))
+    wind = [x * (.7 + .3 * math.sin(TAU * .25 * i / SR)) for i, x in enumerate(wind)]
+    save("viento", seamless(wind, .4), .5)
+    # golpe suave contra el casco: «clonc» grave y amortiguado
+    thud = synth(.55, lambda t: 120 - 50 * t, expdec(9), ((1, 1), (1.6, .5), (2.7, .25)))
+    thud = mix_at(thud, [x * math.exp(-60 * i / SR) for i, x in enumerate(lowpass(noise(.12), .25))], 0, .6)
+    save("golpe", thud, .6)
 
 
 if __name__ == "__main__":

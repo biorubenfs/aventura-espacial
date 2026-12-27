@@ -34,6 +34,11 @@ Notas:
   impreso es el que se ha quedado bloqueado.
 - Ejemplo, P1E1 completo:
   `./jugar.sh res://scenes/parte1/puente.tscn -- --demo=Perchero,Telescopio,Blub,consola:0-1-3 --shot=/tmp/x.png --shot-delay=50`
+- Vuelo (P2E1): `--demo` (o `--demo=esquivar`) pilota solo y esquiva; `--demo=quieto` no se mueve
+  (prueba los choques); `--demo=raton` pilota con eventos de ratón y toca los juguetes (imprime OK o
+  FALLO). Las demos van a ×3; `--rapido=<x>` cambia la velocidad y `--desde=<tramo>` empieza en
+  meteoritos, asteroides, basura, tormenta o llegada. Al terminar imprime `DEMO_OK golpes=<n>`.
+  Ejemplo: `./jugar.sh res://scenes/parte2/vuelo.tscn -- --desde=tormenta --shot=/tmp/x.png --shot-delay=8`
 - Guardar capturas y temporales en el directorio temporal de la sesión, no en el proyecto.
 - Para comprobar un detalle pequeño, recortar y ampliar la captura (`convert x.png -crop WxH+X+Y +repage -resize 300% y.png`).
 

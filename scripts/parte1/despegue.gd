@@ -2,7 +2,7 @@ extends Node2D
 ## Fin de la Parte 1: la nave suelta amarras, sale de la estación y se enciende la primera
 ## estrella del mapa. Después empieza la Parte 2 (o la pantalla de fin si aún no existe).
 
-const NEXT := "res://scenes/parte2/faro.tscn"
+const NEXT := "res://scenes/parte2/vuelo.tscn"
 const FIN_DEMO := "res://scenes/comun/fin_demo.tscn"
 ## Estrella del mapa de esta parte (lienzo del mapa: 90 + 40 * i, 42).
 const STAR_INDEX := 0

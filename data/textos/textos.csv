@@ -126,3 +126,16 @@ P1_DESPEGUE_CUENTA,Tres… dos… uno… ¡Despegue!
 P1_DESPEGUE_ADIOS,"¡Adiós, estación! ¡Allá vamos, Blub!"
 P1_DESPEGUE_ESTRELLA,¡Mira! ¡Se ha encendido la primera estrella del mapa!
 P1_DESPEGUE_FIN,¡Primera parte terminada!
+P2_VUELO_COMBUSTIBLE,Bip… combustible… poco. Casa de Blub… lejos.
+P2_VUELO_GASOLINERA,¡Pararemos en la estación de servicio a llenar el depósito!
+P2_VUELO_PILOTAR,"¡Agárrate, Blub! Yo piloto la nave."
+P2_VUELO_METEORITOS,¡Bip! ¡Meteoritos!
+P2_VUELO_ASTEROIDES,¡Qué rocas tan grandes! Hay que ir con cuidado.
+P2_VUELO_BASURA,¡Cuánta basura! Alguien ha tirado sus cosas al espacio.
+P2_VUELO_TORMENTA,Polvo… mucho polvo. Despacito.
+P2_VUELO_COMETA,"¡Mira, Blub! ¡Un cometa!"
+P2_VUELO_GOLPE_1,¡Uy! ¡Agárrate!
+P2_VUELO_GOLPE_2,"¡Ups! No pasa nada, seguimos."
+P2_VUELO_GOLPE_3,Bip… nave… bien.
+P2_VUELO_RESERVA,"¡Bip, bip! Reserva."
+P2_VUELO_LLEGADA,¡Ahí está la estación de servicio! ¡Lo hemos conseguido!

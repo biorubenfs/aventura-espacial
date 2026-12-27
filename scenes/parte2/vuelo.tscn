@@ -1,0 +1,225 @@
+[gd_scene load_steps=29 format=3]
+
+[ext_resource type="Script" path="res://scripts/parte2/vuelo.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/art/parte1/espacio.svg" id="2"]
+[ext_resource type="Texture2D" path="res://assets/art/parte1/planeta.svg" id="3"]
+[ext_resource type="Texture2D" path="res://assets/art/parte2/estacion_servicio.svg" id="4"]
+[ext_resource type="Texture2D" path="res://assets/art/comun/cometa.svg" id="5"]
+[ext_resource type="Script" path="res://scripts/parte2/starfield.gd" id="6"]
+[ext_resource type="Texture2D" path="res://assets/art/parte2/flecha_pista.svg" id="7"]
+[ext_resource type="Texture2D" path="res://assets/art/parte2/cabina.svg" id="8"]
+[ext_resource type="Texture2D" path="res://assets/art/parte2/indicador_combustible.svg" id="9"]
+[ext_resource type="Texture2D" path="res://assets/art/parte2/aguja_combustible.svg" id="10"]
+[ext_resource type="Texture2D" path="res://assets/art/parte2/luz_radar.svg" id="11"]
+[ext_resource type="Texture2D" path="res://assets/art/parte2/pecera_agua.svg" id="12"]
+[ext_resource type="Texture2D" path="res://assets/art/personajes/blub/blub.svg" id="13"]
+[ext_resource type="Texture2D" path="res://assets/art/parte2/pecera_cristal.svg" id="14"]
+[ext_resource type="Texture2D" path="res://assets/art/parte2/radar.svg" id="15"]
+[ext_resource type="Texture2D" path="res://assets/art/parte2/ruta_vuelo.svg" id="16"]
+[ext_resource type="Texture2D" path="res://assets/art/parte2/navecita.svg" id="17"]
+[ext_resource type="Texture2D" path="res://assets/art/parte2/mando.svg" id="18"]
+[ext_resource type="Texture2D" path="res://assets/art/parte2/muneco_muelle.svg" id="19"]
+[ext_resource type="Texture2D" path="res://assets/art/parte2/boton_rojo.svg" id="20"]
+[ext_resource type="Texture2D" path="res://assets/art/parte2/boton_verde.svg" id="21"]
+[ext_resource type="Texture2D" path="res://assets/art/parte2/boton_amarillo.svg" id="22"]
+[ext_resource type="Texture2D" path="res://assets/art/parte2/palanca_panel.svg" id="23"]
+[ext_resource type="Texture2D" path="res://assets/art/parte2/claxon.svg" id="24"]
+[ext_resource type="Texture2D" path="res://assets/art/parte2/controles_teclas.svg" id="25"]
+[ext_resource type="Texture2D" path="res://assets/art/parte2/controles_raton.svg" id="26"]
+[ext_resource type="Texture2D" path="res://assets/art/comun/vineta.svg" id="27"]
+
+[sub_resource type="CanvasItemMaterial" id="s1"]
+blend_mode = 1
+
+[node name="Vuelo" type="Node2D"]
+script = ExtResource("1")
+
+[node name="Fondo" type="Sprite2D" parent="."]
+position = Vector2(960, 540)
+texture = ExtResource("2")
+unique_name_in_owner = true
+scale = Vector2(1.08, 1.08)
+
+[node name="Planeta" type="Sprite2D" parent="."]
+position = Vector2(1550, 470)
+texture = ExtResource("3")
+unique_name_in_owner = true
+scale = Vector2(0.3, 0.3)
+modulate = Color(0.85, 0.85, 0.9, 1)
+
+[node name="Estacion" type="Sprite2D" parent="."]
+position = Vector2(960, 360)
+texture = ExtResource("4")
+unique_name_in_owner = true
+scale = Vector2(0.06, 0.06)
+
+[node name="Cometa" type="Sprite2D" parent="."]
+position = Vector2(-200, 200)
+texture = ExtResource("5")
+unique_name_in_owner = true
+visible = false
+material = SubResource("s1")
+
+[node name="Mundo" type="Node2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(960, 380)
+
+[node name="Estrellas" type="Node2D" parent="Mundo"]
+unique_name_in_owner = true
+script = ExtResource("6")
+
+[node name="Peligros" type="Node2D" parent="Mundo"]
+unique_name_in_owner = true
+
+[node name="Niebla" type="ColorRect" parent="."]
+unique_name_in_owner = true
+offset_right = 1920.0
+offset_bottom = 720.0
+mouse_filter = 2
+color = Color(0.86, 0.66, 0.5, 0)
+
+[node name="Flecha" type="Sprite2D" parent="."]
+position = Vector2(960, 380)
+texture = ExtResource("7")
+unique_name_in_owner = true
+visible = false
+
+[node name="Cabina" type="Node2D" parent="."]
+unique_name_in_owner = true
+
+[node name="Marco" type="Sprite2D" parent="Cabina"]
+position = Vector2(960, 540)
+texture = ExtResource("8")
+
+[node name="Indicador" type="Sprite2D" parent="Cabina"]
+position = Vector2(250, 900)
+texture = ExtResource("9")
+
+[node name="Aguja" type="Sprite2D" parent="Cabina"]
+position = Vector2(250, 900)
+texture = ExtResource("10")
+centered = false
+offset = Vector2(-15, -105)
+unique_name_in_owner = true
+
+[node name="LuzReserva" type="Sprite2D" parent="Cabina"]
+position = Vector2(345, 805)
+texture = ExtResource("11")
+unique_name_in_owner = true
+material = SubResource("s1")
+modulate = Color(1, 0.35, 0.25, 1)
+scale = Vector2(0.7, 0.7)
+
+[node name="PeceraAgua" type="Sprite2D" parent="Cabina"]
+position = Vector2(500, 935)
+texture = ExtResource("12")
+
+[node name="Blub" type="Sprite2D" parent="Cabina"]
+position = Vector2(500, 925)
+texture = ExtResource("13")
+unique_name_in_owner = true
+scale = Vector2(0.8, 0.8)
+
+[node name="PeceraCristal" type="Sprite2D" parent="Cabina"]
+position = Vector2(500, 935)
+texture = ExtResource("14")
+
+[node name="Radar" type="Sprite2D" parent="Cabina"]
+position = Vector2(730, 905)
+texture = ExtResource("15")
+
+[node name="LuzArriba" type="Sprite2D" parent="Cabina"]
+position = Vector2(730, 835)
+texture = ExtResource("11")
+unique_name_in_owner = true
+material = SubResource("s1")
+scale = Vector2(0.6, 0.6)
+
+[node name="LuzAbajo" type="Sprite2D" parent="Cabina"]
+position = Vector2(730, 975)
+texture = ExtResource("11")
+unique_name_in_owner = true
+material = SubResource("s1")
+scale = Vector2(0.6, 0.6)
+
+[node name="LuzIzq" type="Sprite2D" parent="Cabina"]
+position = Vector2(660, 905)
+texture = ExtResource("11")
+unique_name_in_owner = true
+material = SubResource("s1")
+scale = Vector2(0.6, 0.6)
+
+[node name="LuzDer" type="Sprite2D" parent="Cabina"]
+position = Vector2(800, 905)
+texture = ExtResource("11")
+unique_name_in_owner = true
+material = SubResource("s1")
+scale = Vector2(0.6, 0.6)
+
+[node name="Ruta" type="Sprite2D" parent="Cabina"]
+position = Vector2(960, 778)
+texture = ExtResource("16")
+
+[node name="Navecita" type="Sprite2D" parent="Cabina"]
+position = Vector2(790, 778)
+texture = ExtResource("17")
+unique_name_in_owner = true
+
+[node name="Mando" type="Sprite2D" parent="Cabina"]
+position = Vector2(960, 1020)
+texture = ExtResource("18")
+centered = false
+offset = Vector2(-55, -205)
+unique_name_in_owner = true
+
+[node name="Muneco" type="Sprite2D" parent="Cabina"]
+position = Vector2(1180, 700)
+texture = ExtResource("19")
+centered = false
+offset = Vector2(-55, -182)
+unique_name_in_owner = true
+
+[node name="BotonRojo" type="Sprite2D" parent="Cabina"]
+position = Vector2(1290, 905)
+texture = ExtResource("20")
+unique_name_in_owner = true
+
+[node name="BotonVerde" type="Sprite2D" parent="Cabina"]
+position = Vector2(1395, 905)
+texture = ExtResource("21")
+unique_name_in_owner = true
+
+[node name="BotonAmarillo" type="Sprite2D" parent="Cabina"]
+position = Vector2(1500, 905)
+texture = ExtResource("22")
+unique_name_in_owner = true
+
+[node name="Palanca" type="Sprite2D" parent="Cabina"]
+position = Vector2(1610, 990)
+texture = ExtResource("23")
+centered = false
+offset = Vector2(-35, -175)
+unique_name_in_owner = true
+rotation = 0.45
+
+[node name="Claxon" type="Sprite2D" parent="Cabina"]
+position = Vector2(1795, 862)
+texture = ExtResource("24")
+unique_name_in_owner = true
+scale = Vector2(0.85, 0.85)
+
+[node name="Controles" type="Node2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(960, 400)
+
+[node name="Teclas" type="Sprite2D" parent="Controles"]
+position = Vector2(-220, 0)
+texture = ExtResource("25")
+
+[node name="Raton" type="Sprite2D" parent="Controles"]
+position = Vector2(230, 0)
+texture = ExtResource("26")
+
+[node name="Vineta" type="Sprite2D" parent="."]
+position = Vector2(960, 540)
+texture = ExtResource("27")

@@ -13,6 +13,7 @@ Módulos:
   arte_nave.py        interior de la nave (paredes, muebles, objetos)
   arte_puente.py      objetos de P1E1 y piezas de interfaz nuevas
   arte_menu.py        botones del menú principal y de pausa
+  arte_vuelo.py       simulador de vuelo (P2E1)
 
 Uso (desde la raíz del proyecto):  python3 tools/generar_arte.py
 """
@@ -26,6 +27,7 @@ import arte_puente
 import arte_maquinas
 import arte_invernadero
 import arte_menu
+import arte_vuelo
 from arte_base import BIG_PORT, SMALL_PORT, set_folder
 
 
@@ -77,6 +79,9 @@ def main():
     arte_maquinas.todo()
     # invernadero (P1E3), trampilla del puente y despegue
     arte_invernadero.todo()
+    # simulador de vuelo (P2E1)
+    set_folder("parte2")
+    arte_vuelo.todo()
     print("Arte generado en", os.path.normpath(arte_base.OUT))
 
 
