@@ -198,7 +198,7 @@ script = ExtResource("20")
 highlight = NodePath("../../Cable")
 facing = 1
 stand = NodePath("Espera")
-pick_priority = 1
+pick_priority = 4
 
 [node name="Forma" type="CollisionShape2D" parent="Puntos/Cable"]
 shape = SubResource("s2")

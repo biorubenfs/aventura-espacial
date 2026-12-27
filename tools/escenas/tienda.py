@@ -34,7 +34,8 @@ e.entries({"Inicio": ((420, 950), 1), "DesdeEstacion": ((300, 940), 1)})
 e.node("Puntos", "Node2D")
 P = "../../"
 e.spot("Puerta", (190, 650), ("rect", 200, 440), "", (260, 930), -1)
-e.spot("Cable", (520, 702), ("rect", 120, 100), P + "Cable", (440, 930), 1, pick_priority="1")
+# El cable es pequeño y Tuerca suele quedarse delante del estante: gana a su zona de toque (3).
+e.spot("Cable", (520, 702), ("rect", 120, 100), P + "Cable", (440, 930), 1, pick_priority="4")
 e.spot("Gasolin", (1010, 580), ("rect", 210, 250), P + "Profundidad/Gasolin", (880, 935), 1, pick_priority="1")
 e.spot("Radio", (830, 630), ("rect", 140, 100), P + "Profundidad/Mostrador/Radio", None, 1, pick_priority="2",
        instant="true")
